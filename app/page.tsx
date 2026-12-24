@@ -1,69 +1,199 @@
-import Image from "next/image";
+import { DefinitionPassage } from "@/components/DefinitionPassage";
+import { HoverDefinition } from "@/components/HoverDefinition";
+import { LookSwitcher } from "@/components/LookSwitcher";
+import { NewsletterForm } from "@/components/NewsletterForm";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { sampleDefinitions } from "@/lib/definitions";
+
+const merchItems = [
+  "Webcam covers",
+  "T-shirts",
+  "Stickers",
+  "Water bottles",
+  "Hats",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <LookSwitcher />
+      <SiteHeader />
+      <main id="main">
+        <section className="hero site-shell" id="home" aria-labelledby="hero-heading">
+          <div>
+            <p className="eyebrow">Cyberhanu · Frisco, TX</p>
+            <h1 id="hero-heading">Cybersecurity & AI that actually make sense.</h1>
+            <p className="lede">
+              Stories and diagrams that help you follow cybersecurity and AI
+              without the jargon.
+            </p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#videos">
+                Watch the latest videos
+              </a>
+              <a className="btn btn-secondary" href="#club">
+                Club Cyberhanu
+              </a>
+            </div>
+          </div>
+          <div className="photo-placeholder" role="img" aria-label="Photo placeholder for Berhanu Jacob">
+            <div>
+              <strong>Photo placeholder</strong>
+              A portrait of BJ will go here.
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="videos" aria-labelledby="videos-heading">
+          <div className="site-shell">
+            <h2 id="videos-heading">Latest videos</h2>
+            <p className="section-intro">
+              Three recent videos will appear here. Titles, dates, and links are
+              placeholders until the channel details are confirmed.
+            </p>
+            <div className="video-grid">
+              {[1, 2, 3].map((slot) => (
+                <div className="video-placeholder" key={slot}>
+                  <div>
+                    <strong>Video placeholder {slot}</strong>
+                    16:9 thumbnail coming soon
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="vision" aria-labelledby="vision-heading">
+          <div className="site-shell">
+            <h2 id="vision-heading">Vision</h2>
+            <blockquote className="vision-panel vision-quote">
+              Telling the story of Cybersecurity through storytelling and
+              diagrams, one video at a time. Bridging the technical gap.
+            </blockquote>
+          </div>
+        </section>
+
+        <section className="section" id="brew" aria-labelledby="brew-heading">
+          <div className="site-shell">
+            <h2 id="brew-heading">The Cyber Brew</h2>
+            <div className="brew-panel">
+              <p className="section-intro">
+                A cybersecurity newsletter for people who want the story behind
+                the headline, in plain language.
+              </p>
+              <NewsletterForm />
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="definitions" aria-labelledby="definitions-heading">
+          <div className="site-shell">
+            <h2 id="definitions-heading">Hover definitions</h2>
+            <p className="section-intro">
+              A sample of a feature planned for newsletters and blog posts.
+              Hover, focus, or tap a marked term for a plain-English explanation
+              and a simple diagram.
+            </p>
+            <DefinitionPassage>
+              <span className="sample-kicker">Sample passage</span>
+              <p className="sample-passage">
+                A weekly recap might mention{" "}
+                <HoverDefinition definition={sampleDefinitions.xss} /> in a
+                comment box, or{" "}
+                <HoverDefinition definition={sampleDefinitions.domainHijacking} />{" "}
+                after someone takes over a registrar account. The goal is to
+                pause on the term, understand it, and keep reading.
+              </p>
+            </DefinitionPassage>
+          </div>
+        </section>
+
+        <section className="section" id="club" aria-labelledby="club-heading">
+          <div className="site-shell">
+            <h2 id="club-heading">Club Cyberhanu</h2>
+            <div className="club-panel">
+              <p className="section-intro">
+                A paid community with one membership tier. Payment is not open
+                yet.
+              </p>
+              <p className="club-price">$9.99 / month</p>
+              <ul className="benefit-list">
+                <li>Cyber Brew newsletters 24–72 hours early</li>
+                <li>Exclusive merch drops and discounts</li>
+                <li>Giveaways</li>
+              </ul>
+              <button className="btn btn-soon" type="button" disabled>
+                Coming soon
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="merch" aria-labelledby="merch-heading">
+          <div className="site-shell">
+            <h2 id="merch-heading">Merch</h2>
+            <p className="section-intro">
+              Webcam covers, T-shirts, stickers, water bottles, and hats are
+              planned. The shop is coming soon.
+            </p>
+            <div className="merch-grid">
+              {merchItems.map((item) => (
+                <div className="merch-card" key={item}>
+                  <strong>{item}</strong>
+                  <span>Coming soon</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="about" aria-labelledby="about-heading">
+          <div className="site-shell">
+            <h2 id="about-heading">About</h2>
+            <div className="about-grid">
+              <div
+                className="photo-placeholder"
+                role="img"
+                aria-label="Photo placeholder for the About section"
+              >
+                <div>
+                  <strong>Photo placeholder</strong>
+                  About photo coming soon.
+                </div>
+              </div>
+              <div className="about-copy">
+                <p>
+                  Berhanu Jacob (BJ) is a cybersecurity professional and
+                  YouTuber based in Frisco, TX. On his channel, Cyberhanu, he
+                  brings lessons from the field through explanations and deep
+                  dives into what&apos;s happening in cybersecurity and AI. His
+                  style blends motion graphics with cinematic videography to
+                  bridge the gap between technical concepts and non-technical
+                  audiences.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="contact" aria-labelledby="contact-heading">
+          <div className="site-shell">
+            <h2 id="contact-heading">Contact</h2>
+            <div className="contact-panel">
+              <p>
+                For notes, questions, or collaboration, write to{" "}
+                <a href="mailto:bj@cyberhanu.com">bj@cyberhanu.com</a>.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+      <SiteFooter />
+    </>
   );
 }
