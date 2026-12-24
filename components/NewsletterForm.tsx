@@ -7,6 +7,11 @@ export function NewsletterForm() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
+    if (!email || !email.includes("@")) {
+      setStatus("Enter an email address to preview the signup. Nothing will be sent.");
+      return;
+    }
     setStatus(
       "This signup form is a preview only. It is not connected yet, so nothing was sent.",
     );

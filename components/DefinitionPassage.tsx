@@ -113,7 +113,7 @@ export function DefinitionPassage({ children }: Props) {
   return (
     <PassageContext.Provider value={value}>
       <div
-        className="sample-panel"
+        className="sample-passage-block"
         ref={rootRef}
         onPointerLeave={(event) => {
           if (event.pointerType === "mouse") {

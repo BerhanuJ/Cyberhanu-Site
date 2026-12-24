@@ -27,7 +27,7 @@ export function HoverDefinition({ definition }: Props) {
         onFocus={() => passage.openDefinition(definition, "focus")}
         onBlur={(event) => {
           const next = event.relatedTarget as Node | null;
-          if (!event.currentTarget.closest(".sample-panel")?.contains(next)) {
+          if (!event.currentTarget.closest(".sample-passage-block")?.contains(next)) {
             passage.closeFocus(definition.id);
           }
         }}
