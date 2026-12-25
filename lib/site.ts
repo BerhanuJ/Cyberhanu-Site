@@ -8,9 +8,9 @@ export const socialLinks = [
 export const youtubeUrl = socialLinks[0].href;
 
 export const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#videos", label: "Videos" },
-  { href: "#club", label: "Club Cyberhanu" },
-  { href: "#merch", label: "Merch" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#videos", label: "Videos" },
+  { href: "/#club", label: "Club Cyberhanu" },
+  { href: "/#merch", label: "Merch" },
+  { href: "/#contact", label: "Contact" },
 ] as const;

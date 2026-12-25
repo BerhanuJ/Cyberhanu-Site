@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { navLinks } from "@/lib/site";
 
@@ -9,18 +10,18 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-shell header-inner">
-        <a className="wordmark" href="#home">
+        <Link className="wordmark" href="/#home">
           Cyberhanu
-        </a>
+        </Link>
         <nav className="nav-desktop" aria-label="Primary">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href}>
+            <Link key={link.href} href={link.href}>
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a className="btn btn-primary btn-small" href="#brew">
+          <Link className="btn btn-primary btn-small" href="/#brew">
             The Cyber Brew
-          </a>
+          </Link>
         </nav>
         <button
           className="nav-toggle"
@@ -38,10 +39,10 @@ export function SiteHeader() {
         aria-label="Primary"
         data-open={open ? "true" : "false"}
       >
-        {[...navLinks, { href: "#brew", label: "The Cyber Brew" }].map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+        {[...navLinks, { href: "/#brew", label: "The Cyber Brew" }].map((link) => (
+          <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
             {link.label}
-          </a>
+          </Link>
         ))}
       </nav>
     </header>

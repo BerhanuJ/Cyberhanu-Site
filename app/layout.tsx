@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Gochi_Hand, Source_Sans_3 } from "next/font/google";
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${fraunces.variable} ${sourceSans.variable} ${gochiHand.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <AnalyticsConsent />
+      </body>
     </html>
   );
 }

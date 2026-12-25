@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ConsentReset } from "@/components/ConsentReset";
 import { contactEmail, navLinks, socialLinks } from "@/lib/site";
 
 export function SiteFooter() {
@@ -14,9 +16,9 @@ export function SiteFooter() {
         <nav aria-label="Footer">
           <h2>Explore</h2>
           <ul>
-            {[...navLinks, { href: "#brew", label: "The Cyber Brew" }].map((link) => (
+            {[...navLinks, { href: "/#brew", label: "The Cyber Brew" }].map((link) => (
               <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
+                <Link href={link.href}>{link.label}</Link>
               </li>
             ))}
           </ul>
@@ -36,6 +38,10 @@ export function SiteFooter() {
       </div>
       <div className="site-shell footer-base">
         <p>© 2026 Cyberhanu. Made in Frisco, TX.</p>
+        <p className="footer-legal">
+          <Link href="/privacy">Privacy</Link>
+          <ConsentReset />
+        </p>
       </div>
     </footer>
   );
