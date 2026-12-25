@@ -3,11 +3,7 @@ import { ConsentReset } from "@/components/ConsentReset";
 import { SocialIcon } from "@/components/SocialIcon";
 import { contactEmail, navLinks, socialLinks } from "@/lib/site";
 
-const footerLinks = [
-  { href: "/#home", label: "Home" },
-  ...navLinks,
-  { href: "/#brew", label: "The Cyber Brew" },
-];
+const footerLinks = [{ href: "/#home", label: "Home" }, ...navLinks];
 
 export function SiteFooter() {
   return (
