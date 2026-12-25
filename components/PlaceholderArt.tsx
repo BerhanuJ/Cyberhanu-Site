@@ -1,56 +1,18 @@
-type PortraitProps = {
-  label: string;
-  caption: string;
-};
-
-export function PortraitPlaceholder({ label, caption }: PortraitProps) {
+export function PortraitPlaceholder() {
   return (
     <figure className="portrait-placeholder">
-      <svg
-        className="portrait-art"
-        viewBox="0 0 320 380"
-        role="img"
-        aria-label={label}
-      >
+      <svg viewBox="0 0 320 380" role="img" aria-label="Space reserved for a photo of BJ">
         <rect width="320" height="380" fill="#dce8f3" />
-        <circle cx="250" cy="70" r="46" fill="#f3e4d8" />
-        <circle cx="160" cy="148" r="62" fill="#1f4e79" />
+        <circle cx="160" cy="156" r="58" fill="#1f4e79" />
+        <path d="M40 380c8-98 56-142 120-142s112 44 120 142" fill="#1f4e79" />
         <path
-          d="M58 332c18-78 62-112 102-112s84 34 102 112"
-          fill="#1f4e79"
+          d="M24 60V24h36M260 24h36v36M296 320v36h-36M60 356H24v-36"
+          fill="none"
+          stroke="#1b2430"
+          strokeWidth="3"
         />
-        <rect x="24" y="24" width="272" height="332" fill="none" stroke="#1b2430" strokeWidth="2" />
       </svg>
-      <figcaption>
-        <strong>Photo placeholder</strong>
-        {caption}
-      </figcaption>
-    </figure>
-  );
-}
-
-type VideoProps = {
-  slot: number;
-};
-
-export function VideoPlaceholder({ slot }: VideoProps) {
-  return (
-    <figure className="video-placeholder">
-      <svg
-        className="video-art"
-        viewBox="0 0 320 180"
-        role="img"
-        aria-label={`Video placeholder ${slot}`}
-      >
-        <rect width="320" height="180" fill="#dce8f3" />
-        <rect x="18" y="18" width="284" height="144" fill="none" stroke="#1f4e79" strokeWidth="2" />
-        <circle cx="160" cy="90" r="28" fill="#1f4e79" />
-        <path d="M152 76v28l24-14z" fill="#ffffff" />
-      </svg>
-      <figcaption>
-        <strong>Video placeholder {slot}</strong>
-        16:9 thumbnail coming soon
-      </figcaption>
+      <figcaption>BJ&apos;s photo goes here</figcaption>
     </figure>
   );
 }

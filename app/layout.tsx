@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Fraunces, Gochi_Hand, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -14,6 +14,13 @@ const sourceSans = Source_Sans_3({
   display: "swap",
 });
 
+const gochiHand = Gochi_Hand({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-gochi",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Cyberhanu | Cybersecurity & AI that actually make sense",
   description:
@@ -24,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${sourceSans.variable}`}
+      className={`${fraunces.variable} ${sourceSans.variable} ${gochiHand.variable}`}
     >
       <body>{children}</body>
     </html>

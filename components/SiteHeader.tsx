@@ -1,14 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
-const links = [
-  { href: "#home", label: "Home" },
-  { href: "#merch", label: "Merch" },
-  { href: "#club", label: "Club Cyberhanu" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
-];
+import { navLinks } from "@/lib/site";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -20,11 +13,14 @@ export function SiteHeader() {
           Cyberhanu
         </a>
         <nav className="nav-desktop" aria-label="Primary">
-          {links.map((link) => (
+          {navLinks.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
             </a>
           ))}
+          <a className="btn btn-primary btn-small" href="#brew">
+            The Cyber Brew
+          </a>
         </nav>
         <button
           className="nav-toggle"
@@ -42,7 +38,7 @@ export function SiteHeader() {
         aria-label="Primary"
         data-open={open ? "true" : "false"}
       >
-        {links.map((link) => (
+        {[...navLinks, { href: "#brew", label: "The Cyber Brew" }].map((link) => (
           <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
             {link.label}
           </a>

@@ -133,7 +133,7 @@ export function DefinitionPassage({ children }: Props) {
             </div>
           ) : (
             <p className="define-hint">
-              Choose a marked term to see the plain-English explanation here.
+              The plain-English version shows up right here.
             </p>
           )}
         </div>

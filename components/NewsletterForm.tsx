@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 
 export function NewsletterForm() {
   const [status, setStatus] = useState<string | null>(null);
@@ -8,12 +8,10 @@ export function NewsletterForm() {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
-    if (!email || !email.includes("@")) {
-      setStatus("Enter an email address to preview the signup. Nothing will be sent.");
-      return;
-    }
     setStatus(
-      "This signup form is a preview only. It is not connected yet, so nothing was sent.",
+      email.includes("@")
+        ? "Signups aren't open yet, so your email was not saved. Check back soon."
+        : "Enter an email address, like you@example.com.",
     );
   }
 
@@ -28,21 +26,19 @@ export function NewsletterForm() {
           autoComplete="email"
           inputMode="email"
           placeholder="you@example.com"
+          aria-describedby="brew-note"
           required
         />
-        <button className="btn btn-primary" type="submit">
-          Preview signup
+        <button className="btn btn-warm" type="submit">
+          Subscribe
         </button>
       </div>
-      <p className="form-note">
-        Signup is not live. This draft will not collect or store an email
-        address.
+      <p className="form-note" id="brew-note">
+        Signups open soon. This form doesn&apos;t save emails yet.
       </p>
-      {status ? (
-        <p className="form-status" role="status">
-          {status}
-        </p>
-      ) : null}
+      <p className="form-status" role="status">
+        {status}
+      </p>
     </form>
   );
 }
