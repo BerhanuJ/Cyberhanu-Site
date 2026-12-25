@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useSyncExternalStore } from "react";
-import { startClarity, stopClarity } from "@/lib/clarity";
+import { startAnalytics, stopAnalytics } from "@/lib/analytics";
 import { readConsent, saveConsent, subscribeToConsent } from "@/lib/consent";
 
 export function AnalyticsConsent() {
@@ -14,10 +14,10 @@ export function AnalyticsConsent() {
 
   useEffect(() => {
     if (consent === "granted") {
-      startClarity();
+      startAnalytics();
     }
     if (consent === "denied") {
-      stopClarity();
+      stopAnalytics();
     }
   }, [consent]);
 
@@ -28,8 +28,8 @@ export function AnalyticsConsent() {
   return (
     <section className="consent" aria-label="Analytics choice">
       <p>
-        Can I use Microsoft Clarity to see how people use this site? It records
-        clicks, scrolling and page visits, and sets cookies.{" "}
+        Can I use Microsoft Clarity and Google Analytics to see how people use
+        this site? They record clicks, scrolling and page visits, and set cookies.{" "}
         <Link href="/privacy">Privacy details</Link>
       </p>
       <div className="consent-actions">

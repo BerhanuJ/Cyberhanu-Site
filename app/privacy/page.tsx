@@ -41,7 +41,22 @@ export default function Privacy() {
             explains how it collects and uses it.
           </p>
           <p>
-            If you decline, or don&apos;t answer, Clarity doesn&apos;t load. Your
+            Accepting also turns on Google Analytics, loaded through Google Tag
+            Manager. Google receives details such as the pages you visit, what
+            you click, how far you scroll, your device and browser type, and
+            your IP address. It sets cookies. Advertising cookies and ad personalization
+            are set to off. Google explains{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              how it uses information from sites that use its services
+            </a>
+            .
+          </p>
+          <p>
+            If you decline, or don&apos;t answer, neither one loads. Your
             answer is saved in your browser so you aren&apos;t asked on every
             visit.
           </p>

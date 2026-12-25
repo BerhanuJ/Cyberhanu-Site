@@ -1,7 +1,8 @@
 /** The visitor's analytics choice, kept in their own browser. */
 export type Consent = "granted" | "denied";
 
-const storageKey = "cyberhanu-analytics-consent";
+// Change this key when the tools or purposes change, so everyone is asked again.
+const storageKey = "cyberhanu-analytics-consent-2";
 const listeners = new Set<() => void>();
 let memory: Consent | null = null;
 
