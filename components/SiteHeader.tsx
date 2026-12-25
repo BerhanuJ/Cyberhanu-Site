@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { LogoMark } from "@/components/LogoMark";
 import { navLinks } from "@/lib/site";
 
 export function SiteHeader() {
@@ -12,7 +11,6 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-shell header-inner">
         <Link className="wordmark" href="/#home">
-          <LogoMark className="wordmark-logo" />
           Cyberhanu
         </Link>
         <nav className="nav-desktop" aria-label="Primary">
