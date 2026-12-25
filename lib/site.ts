@@ -1,12 +1,13 @@
-export const contactEmail = "bj@cyberhanu.com";
+export const contactEmail = "hello@cyberhanu.com";
 
-export type SocialNetwork = "Instagram" | "LinkedIn" | "YouTube";
+export type SocialNetwork = "Instagram" | "YouTube" | "Threads";
 
 export const youtubeUrl = "https://www.youtube.com/@cyberhanu";
 
 export const socialLinks: { label: SocialNetwork; href: string }[] = [
   { label: "Instagram", href: "https://www.instagram.com/cyberhanu/" },
   { label: "YouTube", href: youtubeUrl },
+  { label: "Threads", href: "https://www.threads.com/@cyberhanu" },
 ];
 
 export const navLinks = [
