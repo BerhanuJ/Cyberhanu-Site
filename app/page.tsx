@@ -1,7 +1,6 @@
 import { DefinitionPassage } from "@/components/DefinitionPassage";
 import { EncryptionBoard } from "@/components/EncryptionBoard";
 import { HoverDefinition } from "@/components/HoverDefinition";
-import { MerchArt } from "@/components/MerchArt";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PortraitPlaceholder } from "@/components/PlaceholderArt";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -42,20 +41,6 @@ const videoFormats = [
     body: "Conversations with experts, built around one specific question.",
   },
 ] as const;
-
-const merchItems = [
-  "Webcam covers",
-  "T-shirts",
-  "Stickers",
-  "Water bottles",
-  "Hats",
-] as const;
-
-const clubBenefits = [
-  "The Cyber Brew 24–72 hours early",
-  "Exclusive merch drops and discounts",
-  "Giveaways",
-];
 
 export default function Home() {
   return (
@@ -170,45 +155,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section club-section" id="club" aria-labelledby="club-heading">
-          <div className="site-shell club-layout">
-            <div>
-              <h2 id="club-heading">Club Cyberhanu</h2>
-              <p className="section-intro">
-                A paid community for people who want to get closer to the channel.
-              </p>
-              <ul className="benefit-list">
-                {clubBenefits.map((benefit) => (
-                  <li key={benefit}>{benefit}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="club-card">
-              <p className="club-price">
-                $9.99 <small>/ month</small>
-              </p>
-              <p>One membership. Everything included.</p>
-              <p className="soon">Opening soon</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="section" id="merch" aria-labelledby="merch-heading">
-          <div className="site-shell">
-            <h2 id="merch-heading">Merch</h2>
-            <p className="section-intro">The shop is coming soon. First up:</p>
-            <ul className="merch-grid">
-              {merchItems.map((item) => (
-                <li key={item}>
-                  <MerchArt kind={item} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="section section-white" id="contact" aria-labelledby="contact-heading">
+        <section className="section" id="contact" aria-labelledby="contact-heading">
           <div className="site-shell contact-layout">
             <h2 id="contact-heading">Work with me</h2>
             <div>

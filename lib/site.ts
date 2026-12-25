@@ -13,7 +13,5 @@ export const socialLinks: { label: SocialNetwork; href: string }[] = [
 export const navLinks = [
   { href: "/#about", label: "About" },
   { href: "/#videos", label: "Videos" },
-  { href: "/#club", label: "Club Cyberhanu" },
-  { href: "/#merch", label: "Merch" },
   { href: "/#contact", label: "Contact" },
 ] as const;
