@@ -20,13 +20,7 @@ export default function Home() {
           <HeroVideo />
           <div className="site-shell">
             <div className="hero-copy">
-              <p className="name-tag">
-                Hi, I&apos;m Berhanu Jacob!
-                <svg viewBox="0 0 101 45" aria-hidden="true">
-                  <path fillRule="evenodd" d="M100 22L29.2 24.1L34.3 32.3L26.1 27.2L24 44L21.9 27.2L13.7 32.3L18.8 24.1L2 22L18.8 19.9L13.7 11.7L21.9 16.8L24 0L26.1 16.8L34.3 11.7L29.2 19.9zM24 19a3 3 0 1 0 0 6 3 3 0 1 0 0-6z" />
-                  <path d="M90 36L58.3 37.4L60 42.9L56 38.7L52 42.9L53.7 37.4L45 36L53.7 34.6L52 29.1L56 33.3L60 29.1L58.3 34.6z" />
-                </svg>
-              </p>
+              <p className="name-tag">Hi, I&apos;m Berhanu Jacob!</p>
               <h1 id="hero-heading">
                 Cybersecurity and AI that actually{" "}
                 <span className="marked">

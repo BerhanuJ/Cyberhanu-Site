@@ -325,8 +325,8 @@ h3 {
   inset: 0;
   background: linear-gradient(
     to top,
-    var(--color-bg),
-    rgba(20, 20, 20, 0.84) 10rem,
+    var(--color-bg) var(--video-lift, 0%),
+    rgba(20, 20, 20, 0.84) max(10rem, var(--video-lift, 0%) + 4rem),
     rgba(20, 20, 20, 0.72) 19rem,
     rgba(20, 20, 20, 0.3) 25rem,
     transparent 31rem
@@ -343,27 +343,20 @@ h3 {
   min-width: 0;
 }
 
-/* White highlight block with a long-tailed star. Sizes follow the text. */
+/* White highlight block. Its padding follows the text size. */
 .name-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
+  display: inline-block;
   margin: 0 0 1.5rem;
   padding: 0.4em 0.7em 0.45em;
   rotate: -2deg;
   background: #ffffff;
   color: #141414;
   font-family: var(--font-display);
-  font-size: clamp(1rem, 5vw, 1.6rem);
+  font-size: clamp(1.1rem, min(7.4vw, 6.5vh), 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
   white-space: nowrap;
-}
-
-.name-tag svg {
-  width: 3.5em;
-  fill: currentColor;
 }
 
 .hero h1 {
@@ -1456,6 +1449,23 @@ h3 {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Lifts the person above the name tag. The gap this leaves is under the bottom fade. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero-media {
+    --video-lift: 9%;
+  }
+
+  .hero-media video {
+    translate: 0 calc(-1 * var(--video-lift));
+  }
+}
+
+@media (max-width: 899px) and (max-height: 700px) and (orientation: portrait) {
+  .hero-media {
+    --video-lift: 14%;
   }
 }
 
