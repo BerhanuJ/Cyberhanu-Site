@@ -66,7 +66,7 @@ export function SiteHeader({ overDark = false }: { overDark?: boolean }) {
         aria-label="Primary"
         data-open={open ? "true" : "false"}
       >
-        {[...navLinks, newsletterLink].map((link) => (
+        {[...navLinks, { href: newsletterLink.href, label: "Newsletter" }].map((link) => (
           <Link
             key={link.href}
             href={link.href}
