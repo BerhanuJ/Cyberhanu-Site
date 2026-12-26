@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ConsentReset } from "@/components/ConsentReset";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { PageFrame } from "@/components/PageFrame";
 import { contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,11 +10,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <SiteHeader />
+    <PageFrame>
       <main id="main" className="section section-white">
         <article className="site-shell prose policy">
           <h1>Privacy</h1>
@@ -76,7 +71,6 @@ export default function Privacy() {
           </p>
         </article>
       </main>
-      <SiteFooter />
-    </>
+    </PageFrame>
   );
 }

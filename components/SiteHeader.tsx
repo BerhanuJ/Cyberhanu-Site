@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
+import { MenuLink } from "@/components/MenuLink";
 import { navLinks, newsletterLink } from "@/lib/site";
 
 /** The dropdown lists the newsletter as a plain link, with Contact last. */
@@ -43,17 +44,17 @@ export function SiteHeader({ overDark = false }: { overDark?: boolean }) {
         </Link>
         <nav className="nav-desktop" aria-label="Primary">
           {navLinks.map((link) => (
-            <Link
+            <MenuLink
               key={link.href}
               href={link.href}
               aria-current={link.href === pathname ? "page" : undefined}
             >
               {link.label}
-            </Link>
+            </MenuLink>
           ))}
-          <Link className="btn btn-primary btn-small" href={newsletterLink.href}>
+          <MenuLink className="btn btn-primary btn-small" href={newsletterLink.href}>
             {newsletterLink.label}
-          </Link>
+          </MenuLink>
         </nav>
         <button
           className="nav-toggle"
@@ -72,14 +73,14 @@ export function SiteHeader({ overDark = false }: { overDark?: boolean }) {
         data-open={open ? "true" : "false"}
       >
         {menuLinks.map((link) => (
-          <Link
+          <MenuLink
             key={link.href}
             href={link.href}
             aria-current={link.href === pathname ? "page" : undefined}
             onClick={() => setOpen(false)}
           >
             {link.label}
-          </Link>
+          </MenuLink>
         ))}
       </nav>
     </header>

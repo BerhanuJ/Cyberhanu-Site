@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { PageFrame } from "@/components/PageFrame";
 
 type Props = {
   title: ReactNode;
@@ -13,11 +12,7 @@ type Props = {
 /** Frame for the inner pages: header, a black opening section, the content and the footer. */
 export function SitePage({ title, intro, action, children }: Props) {
   return (
-    <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <SiteHeader overDark />
+    <PageFrame overDark>
       <main id="main">
         <section className="page-hero" data-under-header aria-labelledby="page-heading">
           <div className="site-shell">
@@ -28,7 +23,6 @@ export function SitePage({ title, intro, action, children }: Props) {
         </section>
         {children}
       </main>
-      <SiteFooter />
-    </>
+    </PageFrame>
   );
 }

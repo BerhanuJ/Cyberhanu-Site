@@ -2,19 +2,14 @@ import Link from "next/link";
 import { BrandCarousel } from "@/components/BrandCarousel";
 import { EncryptionBoard } from "@/components/EncryptionBoard";
 import { HeroVideo } from "@/components/HeroVideo";
+import { PageFrame } from "@/components/PageFrame";
 import { PortraitPlaceholder } from "@/components/PlaceholderArt";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
 
 export default function Home() {
   return (
-    <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <SiteHeader overDark />
+    <PageFrame overDark>
       <main id="main">
         <section className="hero" id="home" data-under-header aria-labelledby="hero-heading">
           <HeroVideo />
@@ -124,7 +119,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <SiteFooter />
-    </>
+    </PageFrame>
   );
 }
