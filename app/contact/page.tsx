@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SitePage } from "@/components/SitePage";
 import { SocialIcon } from "@/components/SocialIcon";
-import { contactEmail, socialLinks } from "@/lib/site";
+import { contactWays, socialLinks } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact | Cyberhanu",
@@ -12,17 +12,20 @@ export default function Contact() {
   return (
     <SitePage
       title="Work with me"
-      intro="For speaking, sponsorships, partnerships, or a question about something you saw on the channel, send me a note."
+      intro="Have a question, or a brand that wants to team up? Pick the address that fits and send me a note."
     >
       <section className="section section-white" aria-label="Ways to reach me">
         <div className="site-shell contact-ways">
-          <div>
-            <h2>Email</h2>
-            <a className="contact-email" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
-          </div>
-          <div>
+          {contactWays.map((way) => (
+            <div key={way.email}>
+              <h2>{way.label}</h2>
+              <p>{way.detail}</p>
+              <a className="contact-email" href={`mailto:${way.email}`}>
+                {way.email}
+              </a>
+            </div>
+          ))}
+          <div className="contact-ways-social">
             <h2>Social</h2>
             <ul className="contact-social">
               {socialLinks.map((link) => (

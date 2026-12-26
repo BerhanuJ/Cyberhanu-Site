@@ -3,6 +3,19 @@ import { youtubeUrl } from "@/lib/youtube";
 export const contactEmail = "hello@cyberhanu.com";
 export const businessEmail = "business@cyberhanu.com";
 
+export const contactWays = [
+  {
+    email: contactEmail,
+    label: "General questions",
+    detail: "Questions, speaking inquiries, or something you saw on the channel.",
+  },
+  {
+    email: businessEmail,
+    label: "Brands and partnerships",
+    detail: "For brands and companies: sponsorships, partnerships and working together.",
+  },
+] as const;
+
 export type SocialNetwork = "Instagram" | "YouTube" | "Threads";
 
 export const socialLinks: { label: SocialNetwork; href: string }[] = [

@@ -1090,11 +1090,23 @@ h3 {
 
 .contact-ways {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 3rem;
+}
+
+.contact-ways-social {
+  grid-column: 1 / -1;
 }
 
 .contact-ways h2 {
   font-size: 1.9rem;
+}
+
+.contact-ways p {
+  margin: 0.75rem 0 0;
+  max-width: 28rem;
+  color: var(--color-ink-muted);
+  font-size: 1.1rem;
 }
 
 .contact-social {
@@ -1207,9 +1219,14 @@ h3 {
 }
 
 .footer-emails {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.footer-email-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
 }
 
 .footer-email {
