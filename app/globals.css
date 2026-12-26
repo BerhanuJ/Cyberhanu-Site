@@ -327,32 +327,6 @@ h3 {
   pointer-events: none;
 }
 
-.hero-toggle {
-  position: absolute;
-  right: 1rem;
-  bottom: 3.5rem;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  background: rgba(20, 20, 20, 0.72);
-  color: #ffffff;
-  cursor: pointer;
-}
-
-.hero-toggle:hover {
-  background: var(--color-bg);
-}
-
-.hero-toggle svg {
-  width: 1.4rem;
-  fill: currentColor;
-}
-
 .hero-copy {
   position: relative;
   z-index: 1;
@@ -1330,12 +1304,6 @@ h3 {
         rgba(20, 20, 20, 0.7) 48%,
         transparent 74%
       );
-  }
-
-  .hero-toggle {
-    right: auto;
-    left: 1.5rem;
-    bottom: 9rem;
   }
 
   .brand-band {
