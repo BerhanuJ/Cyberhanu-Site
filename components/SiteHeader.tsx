@@ -1,18 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { LogoTile } from "@/components/LogoTile";
+import { useState, useSyncExternalStore } from "react";
+import { LogoMark } from "@/components/LogoMark";
 import { navLinks } from "@/lib/site";
 
-export function SiteHeader() {
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  window.addEventListener("resize", onChange);
+  return () => {
+    window.removeEventListener("scroll", onChange);
+    window.removeEventListener("resize", onChange);
+  };
+}
+
+/** True once the hero video no longer sits behind the header. */
+function isPastHero() {
+  const hero = document.getElementById("home");
+  return !hero || hero.getBoundingClientRect().bottom < 90;
+}
+
+export function SiteHeader({ overVideo = false }: { overVideo?: boolean }) {
+  const solid = useSyncExternalStore(subscribeToScroll, isPastHero, () => !overVideo);
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-solid={solid}>
       <div className="site-shell header-inner">
         <Link className="wordmark" href="/#home">
-          <LogoTile />
+          <LogoMark />
           Cyberhanu
         </Link>
         <nav className="nav-desktop" aria-label="Primary">
@@ -22,7 +38,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link className="btn btn-primary btn-small" href="/#brew">
-            The Cyber Brew
+            Join Newsletter
           </Link>
         </nav>
         <button
@@ -41,7 +57,7 @@ export function SiteHeader() {
         aria-label="Primary"
         data-open={open ? "true" : "false"}
       >
-        {[...navLinks, { href: "/#brew", label: "The Cyber Brew" }].map((link) => (
+        {[...navLinks, { href: "/#brew", label: "Join Newsletter" }].map((link) => (
           <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
             {link.label}
           </Link>

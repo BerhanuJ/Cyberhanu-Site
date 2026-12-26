@@ -1,14 +1,17 @@
+import { BrandCarousel } from "@/components/BrandCarousel";
 import { DefinitionPassage } from "@/components/DefinitionPassage";
 import { EncryptionBoard } from "@/components/EncryptionBoard";
 import { HeroVideo } from "@/components/HeroVideo";
 import { HoverDefinition } from "@/components/HoverDefinition";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PortraitPlaceholder } from "@/components/PlaceholderArt";
+import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { VideoFormatArt } from "@/components/VideoFormatArt";
 import { sampleDefinitions } from "@/lib/definitions";
-import { contactEmail, youtubeUrl } from "@/lib/site";
+import { contactEmail } from "@/lib/site";
+import { youtubeUrl } from "@/lib/youtube";
 
 const approach = [
   {
@@ -49,19 +52,22 @@ export default function Home() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader overVideo />
       <main id="main">
         <section className="hero" id="home" aria-labelledby="hero-heading">
           <HeroVideo />
           <div className="site-shell">
             <div className="hero-copy">
-              <p className="hero-hello">Hi, I&apos;m BJ.</p>
+              <p className="hero-hello">
+                <span>Hi, I&apos;m BJ</span>
+                <span>Based in Frisco, TX</span>
+              </p>
               <h1 id="hero-heading">
-                Cybersecurity &amp; AI that actually{" "}
+                Cybersecurity and AI that actually{" "}
                 <span className="marked">
-                  make sense.
-                  <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M4 13C70 4 190 3 296 9" />
+                  make sense
+                  <svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M3 15C48 9 112 6 172 5c42-1 88 0 122 3 5 1 5 6 0 6-26 0-52 0-80 2 10 0 20 1 29 2 5 1 4 6-1 6-46-3-92-3-138-1-32 1-64 4-94 3-6 0-6-5-1-6 18-3 38-5 58-7-20 1-42 4-62 7-6 1-8-4-3-5z" />
                   </svg>
                 </span>
               </h1>
@@ -71,22 +77,27 @@ export default function Home() {
                 jargon.
               </p>
               <div className="hero-actions">
-                <a className="btn btn-warm" href="#brew">
-                  Get The Cyber Brew
-                </a>
-                <a className="btn btn-outline" href="#videos">
-                  See the videos
+                <a
+                  className="btn btn-primary"
+                  href="/latest-video"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Watch Latest Video
                 </a>
               </div>
             </div>
           </div>
         </section>
 
+        <BrandCarousel />
+
         <section className="vision-band" id="vision" aria-label="Vision">
           <div className="site-shell">
             <p>
-              Telling the story of cybersecurity through storytelling and
-              diagrams, one video at a time.
+              Telling the story of cybersecurity through{" "}
+              <span className="highlight">storytelling and diagrams</span>, one
+              video at a time.
             </p>
           </div>
         </section>
@@ -156,6 +167,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            <ShortsCarousel />
           </div>
         </section>
 

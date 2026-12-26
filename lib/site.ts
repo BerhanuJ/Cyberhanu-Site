@@ -1,8 +1,8 @@
+import { youtubeUrl } from "@/lib/youtube";
+
 export const contactEmail = "hello@cyberhanu.com";
 
 export type SocialNetwork = "Instagram" | "YouTube" | "Threads";
-
-export const youtubeUrl = "https://www.youtube.com/@cyberhanu";
 
 export const socialLinks: { label: SocialNetwork; href: string }[] = [
   { label: "Instagram", href: "https://www.instagram.com/cyberhanu/" },
@@ -11,6 +11,7 @@ export const socialLinks: { label: SocialNetwork; href: string }[] = [
 ];
 
 export const navLinks = [
+  { href: "/#home", label: "Home" },
   { href: "/#about", label: "About" },
   { href: "/#videos", label: "Videos" },
   { href: "/#contact", label: "Contact" },

@@ -9,10 +9,10 @@ import Image from "next/image";
  */
 const stagingLogo = process.env.NEXT_PUBLIC_STAGING_LOGO;
 
-export function LogoTile() {
+export function LogoMark() {
   if (!stagingLogo) return null;
   // Decorative: the name always sits right beside it.
   return (
-    <Image className="logo-tile" src={stagingLogo} alt="" width={44} height={44} unoptimized />
+    <Image className="logo-mark" src={stagingLogo} alt="" width={44} height={44} unoptimized />
   );
 }
