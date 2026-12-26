@@ -47,9 +47,9 @@ export default function Watch() {
         </div>
       }
     >
-      <section className="section section-white" aria-labelledby="videos-heading">
+      <section className="section section-white" aria-labelledby="formats-heading">
         <div className="site-shell">
-          <h2 id="videos-heading">Videos</h2>
+          <h2 id="formats-heading">What you can watch</h2>
           <div className="video-grid">
             {videoFormats.map((format) => (
               <article key={format.kind}>
