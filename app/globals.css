@@ -22,6 +22,7 @@
   --color-focus: #1f4e79;
   --color-band-ink: #f7fbff;
   --color-band-muted: #d5e4f2;
+  --color-night: #14202c;
   --shadow-card: 0 10px 30px rgba(27, 36, 48, 0.06);
   --radius-card: 1.25rem;
   --radius-pill: 999px;
@@ -135,11 +136,20 @@ h3 {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 650;
   letter-spacing: -0.03em;
   text-decoration: none;
+}
+
+.logo-tile {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.6rem;
 }
 
 .nav-desktop {
@@ -241,18 +251,66 @@ h3 {
 /* Hero --------------------------------------------------------------------- */
 
 .hero {
-  background: var(--color-accent);
+  position: relative;
+  background: var(--color-night);
   color: var(--color-band-ink);
-  padding: 3.25rem 0 4rem;
+  padding-bottom: 3.5rem;
   overflow: hidden;
 }
 
-.hero-layout {
-  display: grid;
-  gap: 3rem;
+.hero-media {
+  position: relative;
 }
 
-.hero-layout > *,
+.hero-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Fades the video into the hero background, toward the text. */
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--color-night), transparent 22%);
+  pointer-events: none;
+}
+
+.hero-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgba(247, 251, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(20, 32, 44, 0.72);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.hero-toggle:hover {
+  background: var(--color-night);
+}
+
+.hero-toggle svg {
+  width: 1.4rem;
+  fill: currentColor;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding-top: 1.25rem;
+}
+
 .brew-layout > * {
   min-width: 0;
 }
@@ -425,6 +483,7 @@ h3 {
 }
 
 .about-layout,
+.approach-layout,
 .club-layout,
 .contact-layout,
 .brew-layout {
@@ -789,7 +848,7 @@ h3 {
 /* Footer ------------------------------------------------------------------- */
 
 .site-footer {
-  background: #14202c;
+  background: var(--color-night);
   color: var(--color-band-muted);
   padding: 4.5rem 0 1.75rem;
 }
@@ -995,12 +1054,45 @@ h3 {
   }
 
   .hero {
-    padding: 5.5rem 0 6.5rem;
+    display: grid;
+    align-items: center;
+    min-height: min(48rem, calc(100svh - 4.5rem));
+    padding: 4rem 0;
   }
 
-  .hero-layout {
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 4rem;
+  .hero-media {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 68%;
+  }
+
+  .hero-media video {
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 50% 40%;
+  }
+
+  .hero-media::after {
+    background: linear-gradient(
+      to right,
+      var(--color-night),
+      rgba(20, 32, 44, 0.82) 24%,
+      transparent 56%
+    );
+  }
+
+  .hero-copy {
+    max-width: 35rem;
+    padding-top: 0;
+  }
+
+  .hero .lede {
+    max-width: min(28rem, 42vw);
+  }
+
+  .approach-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
     align-items: center;
   }
 
@@ -1018,7 +1110,6 @@ h3 {
     align-items: center;
   }
 
-  .approach-list,
   .video-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

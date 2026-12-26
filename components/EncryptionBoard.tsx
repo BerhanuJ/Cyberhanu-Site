@@ -1,4 +1,4 @@
-/** Hero whiteboard: encryption as a sealed envelope only the recipient can open. */
+/** Whiteboard: encryption as a sealed envelope only the recipient can open. */
 export function EncryptionBoard() {
   return (
     <figure className="board">

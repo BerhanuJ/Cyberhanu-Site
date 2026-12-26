@@ -1,5 +1,6 @@
 import { DefinitionPassage } from "@/components/DefinitionPassage";
 import { EncryptionBoard } from "@/components/EncryptionBoard";
+import { HeroVideo } from "@/components/HeroVideo";
 import { HoverDefinition } from "@/components/HoverDefinition";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PortraitPlaceholder } from "@/components/PlaceholderArt";
@@ -51,8 +52,9 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <section className="hero" id="home" aria-labelledby="hero-heading">
-          <div className="site-shell hero-layout">
-            <div>
+          <HeroVideo />
+          <div className="site-shell">
+            <div className="hero-copy">
               <p className="hero-hello">Hi, I&apos;m BJ.</p>
               <h1 id="hero-heading">
                 Cybersecurity &amp; AI that actually{" "}
@@ -77,7 +79,6 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <EncryptionBoard />
           </div>
         </section>
 
@@ -112,16 +113,19 @@ export default function Home() {
         </section>
 
         <section className="section" id="approach" aria-labelledby="approach-heading">
-          <div className="site-shell">
-            <h2 id="approach-heading">How I break it down</h2>
-            <ul className="approach-list">
-              {approach.map((item) => (
-                <li key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </li>
-              ))}
-            </ul>
+          <div className="site-shell approach-layout">
+            <div>
+              <h2 id="approach-heading">How I break it down</h2>
+              <ul className="approach-list">
+                {approach.map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <EncryptionBoard />
           </div>
         </section>
 
