@@ -44,7 +44,7 @@ export function SiteFooter() {
       <div className="site-shell footer-base">
         <p>© 2026 Cyberhanu. All rights reserved.</p>
         <p className="footer-legal">
-          <MenuLink href="/privacy">Privacy and Safety Statement</MenuLink>
+          <MenuLink href="/privacy">Privacy and Safety Notice</MenuLink>
           <ConsentReset />
         </p>
       </div>
