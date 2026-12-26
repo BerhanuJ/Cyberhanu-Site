@@ -27,7 +27,11 @@ export function HeroVideo() {
         height={960}
         aria-label="A man smiles outside a glass building, then the camera pulls back until the Earth is seen from space."
       >
-        <source src="/media/hero-small.mp4" type="video/mp4" media="(max-width: 640px)" />
+        <source
+          src="/media/hero-portrait.mp4"
+          type="video/mp4"
+          media="(max-width: 640px) and (orientation: portrait)"
+        />
         <source src="/media/hero.mp4" type="video/mp4" />
       </video>
     </div>

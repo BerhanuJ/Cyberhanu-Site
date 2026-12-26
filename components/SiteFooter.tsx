@@ -42,7 +42,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="site-shell footer-base">
-        <p>© 2026 Cyberhanu. Made in Frisco, TX.</p>
+        <p>© 2026 Cyberhanu</p>
         <p className="footer-legal">
           <Link href="/privacy">Privacy</Link>
           <ConsentReset />
