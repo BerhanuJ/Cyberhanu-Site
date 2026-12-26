@@ -1247,6 +1247,7 @@ h3 {
 
 .footer-base p {
   margin: 0;
+  max-width: none;
 }
 
 .footer-legal {

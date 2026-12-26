@@ -4,7 +4,7 @@ import { PageFrame } from "@/components/PageFrame";
 import { contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy | Cyberhanu",
+  title: "Privacy and Safety Statement | Cyberhanu",
   description: "What this site collects, why, and how to change your choice.",
 };
 
@@ -13,7 +13,7 @@ export default function Privacy() {
     <PageFrame>
       <main id="main" className="section section-white">
         <article className="site-shell prose policy">
-          <h1>Privacy</h1>
+          <h1>Privacy and Safety Statement</h1>
           <p>Last updated December 25, 2026.</p>
 
           <h2>Analytics</h2>

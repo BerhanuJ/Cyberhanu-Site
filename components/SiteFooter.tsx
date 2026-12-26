@@ -37,14 +37,14 @@ export function SiteFooter() {
           <h2>The Cyber Brew</h2>
           <p>The story behind the cybersecurity headlines, in your inbox.</p>
           <MenuLink className="btn btn-warm footer-join" href={newsletterLink.href}>
-            Join
+            {newsletterLink.label}
           </MenuLink>
         </div>
       </div>
       <div className="site-shell footer-base">
-        <p>© 2026 Cyberhanu</p>
+        <p>© 2026 Cyberhanu. All rights reserved.</p>
         <p className="footer-legal">
-          <MenuLink href="/privacy">Privacy</MenuLink>
+          <MenuLink href="/privacy">Privacy and Safety Statement</MenuLink>
           <ConsentReset />
         </p>
       </div>
