@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { brands } from "@/lib/brands";
 
 /** Enough repeats that one group is wider than a large screen, so the loop never shows a gap. */
@@ -24,23 +21,12 @@ function BrandGroup({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
+/** Slides on its own. Pointing at it pauses it, and it stays still for reduced motion. */
 export function BrandCarousel() {
-  const [paused, setPaused] = useState(false);
-
   return (
-    <section className="brand-band" aria-labelledby="brands-heading" data-paused={paused}>
-      <div className="site-shell brand-head">
+    <section className="brand-band" aria-labelledby="brands-heading">
+      <div className="site-shell">
         <h2 id="brands-heading">Brands I&apos;ve worked with</h2>
-        <button
-          className="round-button motion-only"
-          type="button"
-          aria-label={paused ? "Play brand carousel" : "Pause brand carousel"}
-          onClick={() => setPaused((value) => !value)}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={paused ? "M8 5l11 7-11 7z" : "M9 6v12M15 6v12"} />
-          </svg>
-        </button>
       </div>
       <div className="brand-window">
         <div className="brand-track">
