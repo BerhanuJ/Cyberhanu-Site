@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ConsentReset } from "@/components/ConsentReset";
 import { SocialIcon } from "@/components/SocialIcon";
-import { contactEmail, navLinks, socialLinks } from "@/lib/site";
+import { contactEmail, navLinks, newsletterLink, socialLinks } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -36,7 +36,7 @@ export function SiteFooter() {
         <div>
           <h2>The Cyber Brew</h2>
           <p>The story behind the cybersecurity headlines, in your inbox.</p>
-          <Link className="btn btn-warm footer-join" href="/#brew">
+          <Link className="btn btn-warm footer-join" href={newsletterLink.href}>
             Join
           </Link>
         </div>

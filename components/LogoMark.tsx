@@ -1,14 +1,7 @@
 import Image from "next/image";
+import { stagingLogo } from "@/lib/staging-logo";
 
-/**
- * Placeholder logo, shown on staging only.
- *
- * The artwork isn't cleared for public use, and this repository is public, so the
- * image is not committed. It comes from the NEXT_PUBLIC_STAGING_LOGO variable (a
- * data URL), set in Vercel for the staging branch. Without it, only the name shows.
- */
-const stagingLogo = process.env.NEXT_PUBLIC_STAGING_LOGO;
-
+/** Staging shows the placeholder logo. Elsewhere, only the name shows. */
 export function LogoMark() {
   if (!stagingLogo) return null;
   // Decorative: the name always sits right beside it.

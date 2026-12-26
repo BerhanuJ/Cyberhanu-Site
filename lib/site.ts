@@ -12,7 +12,9 @@ export const socialLinks: { label: SocialNetwork; href: string }[] = [
 
 export const navLinks = [
   { href: "/#home", label: "Home" },
-  { href: "/#about", label: "About" },
-  { href: "/#videos", label: "Videos" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/watch", label: "Watch" },
+  { href: "/contact", label: "Contact" },
 ] as const;
+
+export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;

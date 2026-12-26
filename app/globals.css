@@ -27,10 +27,11 @@
   --font-hand: var(--font-gochi), "Comic Sans MS", cursive;
 }
 
-/* The header, hero, brand strip, newsletter and footer sit on black. */
+/* The header, heroes, brand strip, newsletter and footer sit on black. */
 .site-header,
 .hero,
 .brand-band,
+.page-hero,
 .brew-section,
 .site-footer {
   color-scheme: dark;
@@ -200,9 +201,9 @@ h3 {
 }
 
 .nav-desktop a:not(.btn):hover,
-.nav-mobile a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+.nav-desktop a:not(.btn)[aria-current],
+.nav-mobile a:hover,
+.nav-mobile a[aria-current] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.35em;
@@ -392,6 +393,34 @@ h3 {
 
 .highlight {
   font-weight: 700;
+}
+
+.page-hero {
+  padding: 9.5rem 0 4rem;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.page-hero h1 {
+  max-width: 48rem;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  line-height: 1.04;
+}
+
+.page-intro {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.page-hero .newsletter-form {
+  max-width: 34rem;
+}
+
+.section-link {
+  margin-top: 1.75rem;
 }
 
 .hero-actions {
@@ -1057,6 +1086,41 @@ h3 {
   max-width: 34rem;
   color: var(--color-ink-muted);
   font-size: 1.2rem;
+}
+
+.contact-ways {
+  display: grid;
+  gap: 3rem;
+}
+
+.contact-ways h2 {
+  font-size: 1.9rem;
+}
+
+.contact-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.contact-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--color-field-line);
+  border-radius: var(--radius-pill);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.contact-social a:hover {
+  background: var(--color-button);
+  color: var(--color-button-ink);
 }
 
 .contact-email {
