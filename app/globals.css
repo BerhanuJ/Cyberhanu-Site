@@ -27,9 +27,10 @@
   --font-hand: var(--font-gochi), "Comic Sans MS", cursive;
 }
 
-/* The header, hero, newsletter and footer sit on black. */
+/* The header, hero, brand strip, newsletter and footer sit on black. */
 .site-header,
 .hero,
+.brand-band,
 .brew-section,
 .site-footer {
   color-scheme: dark;
@@ -144,15 +145,16 @@ h3 {
   margin-inline: auto;
   border: 1px solid var(--color-glass-line);
   border-radius: 2.1rem;
-  background: rgba(20, 20, 20, 0.5);
+  background: rgba(20, 20, 20, 0.36);
   color: var(--color-ink);
   transition: background-color 250ms ease;
   backdrop-filter: blur(18px) saturate(1.4);
 }
 
-/* More solid once the light sections pass underneath. */
-.site-header[data-solid="true"] {
-  background: rgba(20, 20, 20, 0.84);
+/* More solid over light sections and behind the open menu. */
+.site-header[data-solid="true"],
+.site-header:has(.nav-mobile[data-open="true"]) {
+  background: rgba(20, 20, 20, 0.72);
 }
 
 .site-header .site-shell {
@@ -297,7 +299,7 @@ h3 {
   inset: 0 0 auto;
   z-index: 1;
   height: 9rem;
-  background: linear-gradient(rgba(20, 20, 20, 0.45), transparent);
+  background: linear-gradient(rgba(20, 20, 20, 0.62), transparent);
   pointer-events: none;
 }
 
@@ -314,7 +316,14 @@ h3 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, var(--color-bg), transparent 22%);
+  background: linear-gradient(
+    to top,
+    var(--color-bg),
+    rgba(20, 20, 20, 0.86) 8%,
+    rgba(20, 20, 20, 0.5) 20%,
+    rgba(20, 20, 20, 0.18) 32%,
+    transparent 44%
+  );
   pointer-events: none;
 }
 
@@ -503,8 +512,8 @@ h3 {
 }
 
 .vision-band {
-  background: var(--color-bg-muted);
-  padding: 3.25rem 0;
+  background: var(--color-bg-elevated);
+  padding: 1.5rem 0;
 }
 
 .vision-band p {
@@ -645,9 +654,31 @@ h3 {
   stroke-linejoin: round;
 }
 
+/* Carries the end of the video into the page: black, then easing to white. */
 .brand-band {
-  padding: 2.25rem 0;
-  background: var(--color-bg-elevated);
+  --brand-fade: clamp(9rem, 16vw, 14rem);
+  --brand-overlap: 0rem;
+  position: relative;
+  z-index: 1;
+  padding: 0.5rem 0 calc(var(--brand-fade) + 1.5rem);
+  color: var(--color-ink);
+}
+
+.brand-band::before {
+  content: "";
+  position: absolute;
+  inset: var(--brand-overlap) 0 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    #ffffff,
+    #f3f3f3 calc(var(--brand-fade) * 0.14),
+    #cdcdcd calc(var(--brand-fade) * 0.32),
+    #868686 calc(var(--brand-fade) * 0.54),
+    #434343 calc(var(--brand-fade) * 0.76),
+    #1e1e1e calc(var(--brand-fade) * 0.92),
+    var(--color-bg) var(--brand-fade)
+  );
 }
 
 .brand-head {
@@ -655,15 +686,11 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .brand-head h2 {
-  color: var(--color-ink-muted);
-  font-family: var(--font-body);
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
 }
 
 .brand-window {
@@ -1274,8 +1301,9 @@ h3 {
   .hero {
     display: grid;
     align-items: center;
-    min-height: min(54rem, 100svh);
-    padding: 8rem 0 4rem;
+    min-height: min(58rem, 100svh);
+    /* Leaves room for the brand strip, which overlaps the end of the video. */
+    padding: 7rem 0 14.5rem;
   }
 
   .hero-media {
@@ -1290,12 +1318,19 @@ h3 {
     max-width: none;
     height: 100%;
     aspect-ratio: auto;
-    object-position: 50% 38%;
+    object-position: 50% 62%;
   }
 
   .hero-media::after {
     background:
-      linear-gradient(to top, var(--color-bg), transparent 18%),
+      linear-gradient(
+        to top,
+        var(--color-bg) 4rem,
+        rgba(20, 20, 20, 0.86) 8rem,
+        rgba(20, 20, 20, 0.5) 12rem,
+        rgba(20, 20, 20, 0.16) 17rem,
+        transparent 22rem
+      ),
       linear-gradient(
         to right,
         rgba(20, 20, 20, 0.94),
@@ -1308,7 +1343,12 @@ h3 {
   .hero-toggle {
     right: auto;
     left: 1.5rem;
-    bottom: 1.5rem;
+    bottom: 10.5rem;
+  }
+
+  .brand-band {
+    --brand-overlap: 9rem;
+    margin-top: calc(var(--brand-overlap) * -1);
   }
 
   .hero-copy {
@@ -1331,7 +1371,7 @@ h3 {
   }
 
   .vision-band {
-    padding: 3.5rem 0;
+    padding: 1.5rem 0;
   }
 
   .about-layout {
@@ -1379,5 +1419,12 @@ h3 {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Keeps the person's face clear of the header on wide screens. */
+@media (min-width: 1600px) {
+  .hero-media video {
+    object-position: 50% 48%;
   }
 }
