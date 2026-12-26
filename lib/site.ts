@@ -1,8 +1,22 @@
+import { youtubeUrl } from "@/lib/youtube";
+
 export const contactEmail = "hello@cyberhanu.com";
+export const businessEmail = "business@cyberhanu.com";
+
+export const contactWays = [
+  {
+    email: contactEmail,
+    label: "General questions",
+    detail: "Questions, speaking inquiries, or something you saw on the channel.",
+  },
+  {
+    email: businessEmail,
+    label: "Brands and partnerships",
+    detail: "For brands and companies: sponsorships, partnerships and working together.",
+  },
+] as const;
 
 export type SocialNetwork = "Instagram" | "YouTube" | "Threads";
-
-export const youtubeUrl = "https://www.youtube.com/@cyberhanu";
 
 export const socialLinks: { label: SocialNetwork; href: string }[] = [
   { label: "Instagram", href: "https://www.instagram.com/cyberhanu/" },
@@ -11,7 +25,10 @@ export const socialLinks: { label: SocialNetwork; href: string }[] = [
 ];
 
 export const navLinks = [
-  { href: "/#about", label: "About" },
-  { href: "/#videos", label: "Videos" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#home", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/watch", label: "Watch" },
+  { href: "/contact", label: "Contact" },
 ] as const;
+
+export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;

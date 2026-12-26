@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import { Fraunces, Gochi_Hand, Source_Sans_3 } from "next/font/google";
+import { Familjen_Grotesk, Fraunces, Gochi_Hand, Source_Sans_3 } from "next/font/google";
 import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import "./globals.css";
+
+const familjen = Familjen_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-familjen",
+  display: "swap",
+});
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -23,7 +29,7 @@ const gochiHand = Gochi_Hand({
 });
 
 export const metadata: Metadata = {
-  title: "Cyberhanu | Cybersecurity & AI that actually make sense",
+  title: "Cyberhanu | Cybersecurity and AI that actually make sense",
   description:
     "Berhanu Jacob (BJ) tells the story of cybersecurity through storytelling and diagrams, one video at a time, for people who want cybersecurity and AI made understandable.",
 };
@@ -32,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${sourceSans.variable} ${gochiHand.variable}`}
+      className={`${familjen.variable} ${fraunces.variable} ${sourceSans.variable} ${gochiHand.variable}`}
     >
       <body>
         {children}
