@@ -97,8 +97,8 @@ a {
   left: 1rem;
   top: -4rem;
   z-index: 80;
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: var(--color-button);
+  color: var(--color-button-ink);
   padding: 0.6rem 0.9rem;
   border-radius: 0.4rem;
 }
