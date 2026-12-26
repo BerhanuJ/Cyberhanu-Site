@@ -28,6 +28,8 @@ export const navLinks = [
   { href: "/#home", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/watch", label: "Watch" },
+  { href: "/listen", label: "Listen" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

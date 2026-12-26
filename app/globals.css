@@ -642,6 +642,45 @@ h3 {
   fill: var(--color-bg-elevated);
 }
 
+.post-art {
+  background: var(--color-bg-muted);
+}
+
+.episode-list {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-field-line);
+}
+
+.episode-list li {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--color-field-line);
+}
+
+.episode-play {
+  flex: none;
+  width: 3.25rem;
+  fill: var(--color-ink);
+}
+
+.episode-play path {
+  fill: var(--color-bg-elevated);
+}
+
+.episode-wave {
+  display: none;
+  width: 12.5rem;
+  margin-left: auto;
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
 /* Carousels ---------------------------------------------------------------- */
 
 .round-button {
@@ -1330,6 +1369,10 @@ h3 {
 }
 
 @media (min-width: 640px) {
+  .episode-wave {
+    display: block;
+  }
+
   .flow-diagram {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
