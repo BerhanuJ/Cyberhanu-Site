@@ -1,6 +1,7 @@
 import { youtubeUrl } from "@/lib/youtube";
 
 export const contactEmail = "hello@cyberhanu.com";
+export const businessEmail = "business@cyberhanu.com";
 
 export type SocialNetwork = "Instagram" | "YouTube" | "Threads";
 

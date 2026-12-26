@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ConsentReset } from "@/components/ConsentReset";
 import { SocialIcon } from "@/components/SocialIcon";
-import { contactEmail, navLinks, newsletterLink, socialLinks } from "@/lib/site";
+import { businessEmail, contactEmail, navLinks, newsletterLink, socialLinks } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -19,9 +19,15 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <a className="footer-email" href={`mailto:${contactEmail}`}>
-            {contactEmail}
-          </a>
+          <ul className="footer-emails">
+            {[contactEmail, businessEmail].map((email) => (
+              <li key={email}>
+                <a className="footer-email" href={`mailto:${email}`}>
+                  {email}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <nav aria-label="Footer">
           <h2>Explore</h2>
