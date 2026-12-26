@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
-import { LogoMark } from "@/components/LogoMark";
 import { navLinks, newsletterLink } from "@/lib/site";
 
 /** The dropdown lists the newsletter as a plain link, with Contact last. */
@@ -40,7 +39,6 @@ export function SiteHeader({ overDark = false }: { overDark?: boolean }) {
     <header className="site-header" data-solid={solid}>
       <div className="site-shell header-inner">
         <Link className="wordmark" href="/#home">
-          <LogoMark />
           Cyberhanu
         </Link>
         <nav className="nav-desktop" aria-label="Primary">
