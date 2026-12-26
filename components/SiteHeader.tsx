@@ -6,6 +6,13 @@ import { useState, useSyncExternalStore } from "react";
 import { LogoMark } from "@/components/LogoMark";
 import { navLinks, newsletterLink } from "@/lib/site";
 
+/** The dropdown lists the newsletter as a plain link, with Contact last. */
+const menuLinks = [
+  ...navLinks.slice(0, -1),
+  { href: newsletterLink.href, label: "Newsletter" },
+  ...navLinks.slice(-1),
+];
+
 function subscribeToScroll(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
   window.addEventListener("resize", onChange);
@@ -66,7 +73,7 @@ export function SiteHeader({ overDark = false }: { overDark?: boolean }) {
         aria-label="Primary"
         data-open={open ? "true" : "false"}
       >
-        {[...navLinks, { href: newsletterLink.href, label: "Newsletter" }].map((link) => (
+        {menuLinks.map((link) => (
           <Link
             key={link.href}
             href={link.href}

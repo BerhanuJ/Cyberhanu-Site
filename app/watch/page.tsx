@@ -7,7 +7,7 @@ import { youtubeUrl } from "@/lib/youtube";
 
 export const metadata: Metadata = {
   title: "Watch | Cyberhanu",
-  description: "Explainers, reactions, interviews and shorts about cybersecurity and AI.",
+  description: "Explainers, reactions, shorts, and video and audio interviews about cybersecurity and AI.",
 };
 
 const videoFormats = [
@@ -24,7 +24,7 @@ const videoFormats = [
   {
     kind: "interviews",
     title: "Interviews",
-    body: "Conversations with experts, built around one specific question.",
+    body: "Conversations with experts, built around one specific question. On video and audio.",
   },
 ] as const;
 
@@ -32,7 +32,7 @@ export default function Watch() {
   return (
     <SitePage
       title="Watch"
-      intro="The first videos are on the way. Here's what to expect."
+      intro="The first videos and audio interviews are on the way. Here's what to expect."
       action={
         <div className="hero-actions">
           <WatchLatestButton />
@@ -49,7 +49,7 @@ export default function Watch() {
     >
       <section className="section section-white" aria-labelledby="formats-heading">
         <div className="site-shell">
-          <h2 id="formats-heading">What you can watch</h2>
+          <h2 id="formats-heading">What you&apos;ll find here</h2>
           <div className="video-grid">
             {videoFormats.map((format) => (
               <article key={format.kind}>
