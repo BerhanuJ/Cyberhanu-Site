@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/* Design tokens: warm, natural neutrals. Change colors and fonts here.       */
+/* Design tokens: black, white and grey. Change colors and fonts here.        */
 /* -------------------------------------------------------------------------- */
 
 :root {
   color-scheme: light;
-  --color-bg: #f4efe6;
-  --color-bg-elevated: #fcf9f4;
-  --color-bg-muted: #e9e1d4;
-  --color-ink: #2b241d;
-  --color-ink-muted: #5a4e43;
-  --color-line: #d8cdbd;
-  --color-accent: #865639;
-  --color-button: #3a2f26;
-  --color-button-hover: #54463a;
-  --color-button-ink: #fcf9f4;
-  --color-focus: #865639;
-  --color-field-line: #8d7f70;
+  --color-bg: #c8c8c8;
+  --color-bg-elevated: #ffffff;
+  --color-bg-muted: #dedede;
+  --color-ink: #141414;
+  --color-ink-muted: #404040;
+  --color-line: #cfcfcf;
+  --color-accent: #141414;
+  --color-detail: #5e5e5e;
+  --color-button: #141414;
+  --color-button-hover: #3d3d3d;
+  --color-button-ink: #ffffff;
+  --color-focus: #141414;
+  --color-field-line: #7a7a7a;
   --radius-card: 1.25rem;
   --radius-pill: 999px;
   --font-display: var(--font-familjen), "Segoe UI", sans-serif;
@@ -26,25 +27,25 @@
   --font-hand: var(--font-gochi), "Comic Sans MS", cursive;
 }
 
-/* The header, hero, newsletter and footer sit on dark earth tones. */
+/* The header, hero, newsletter and footer sit on black. */
 .site-header,
 .hero,
 .brew-section,
 .site-footer {
   color-scheme: dark;
-  --color-bg: #1d1813;
-  --color-bg-elevated: #2a231c;
-  --color-bg-muted: #352c24;
-  --color-ink: #faf6ef;
-  --color-ink-muted: #d3c7b7;
-  --color-line: #463b31;
-  --color-accent: #e6d1b0;
-  --color-button: #e6d1b0;
-  --color-button-hover: #f2e3ca;
-  --color-button-ink: #2b241d;
-  --color-focus: #f2e3ca;
-  --color-field-line: #978877;
-  --color-glass-line: rgba(250, 246, 239, 0.2);
+  --color-bg: #141414;
+  --color-bg-elevated: #212121;
+  --color-bg-muted: #2e2e2e;
+  --color-ink: #ffffff;
+  --color-ink-muted: #c6c6c6;
+  --color-line: #3d3d3d;
+  --color-accent: #ffffff;
+  --color-button: #ffffff;
+  --color-button-hover: #dcdcdc;
+  --color-button-ink: #141414;
+  --color-focus: #ffffff;
+  --color-field-line: #8c8c8c;
+  --color-glass-line: rgba(255, 255, 255, 0.2);
 }
 
 @theme inline {
@@ -143,7 +144,7 @@ h3 {
   margin-inline: auto;
   border: 1px solid var(--color-glass-line);
   border-radius: 2.1rem;
-  background: rgba(29, 24, 19, 0.5);
+  background: rgba(20, 20, 20, 0.5);
   color: var(--color-ink);
   transition: background-color 250ms ease;
   backdrop-filter: blur(18px) saturate(1.4);
@@ -151,7 +152,7 @@ h3 {
 
 /* More solid once the light sections pass underneath. */
 .site-header[data-solid="true"] {
-  background: rgba(29, 24, 19, 0.84);
+  background: rgba(20, 20, 20, 0.84);
 }
 
 .site-header .site-shell {
@@ -198,7 +199,8 @@ h3 {
 
 .nav-desktop a:not(.btn):hover,
 .nav-mobile a:hover {
-  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.35em;
@@ -208,7 +210,7 @@ h3 {
   min-height: 2.75rem;
   padding: 0.4rem 1rem;
   border: 1px solid var(--color-glass-line);
-  background: rgba(250, 246, 239, 0.1);
+  background: rgba(255, 255, 255, 0.1);
   color: inherit;
   border-radius: var(--radius-pill);
   font: inherit;
@@ -266,12 +268,12 @@ h3 {
 }
 
 .btn-outline {
-  border-color: rgba(250, 246, 239, 0.55);
+  border-color: rgba(255, 255, 255, 0.55);
   color: var(--color-ink);
 }
 
 .btn-outline:hover {
-  background: rgba(250, 246, 239, 0.12);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 /* Hero --------------------------------------------------------------------- */
@@ -295,7 +297,7 @@ h3 {
   inset: 0 0 auto;
   z-index: 1;
   height: 9rem;
-  background: linear-gradient(rgba(29, 24, 19, 0.45), transparent);
+  background: linear-gradient(rgba(20, 20, 20, 0.45), transparent);
   pointer-events: none;
 }
 
@@ -326,9 +328,9 @@ h3 {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid rgba(250, 246, 239, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 50%;
-  background: rgba(29, 24, 19, 0.72);
+  background: rgba(20, 20, 20, 0.72);
   color: #ffffff;
   cursor: pointer;
 }
@@ -362,11 +364,12 @@ h3 {
 
 .hero-hello span + span {
   padding-left: 0.9rem;
-  border-left: 1px solid rgba(250, 246, 239, 0.5);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
 }
 
 .hero h1 {
-  font-size: clamp(2.7rem, 6.2vw, 4.75rem);
+  /* Sized so the headline never runs past three lines. */
+  font-size: clamp(1.75rem, 9.4vw, 4.25rem);
   line-height: 1.04;
 }
 
@@ -390,17 +393,7 @@ h3 {
 }
 
 .highlight {
-  color: var(--color-accent);
-}
-
-
-
-.lede {
-  margin: 1.75rem 0 0;
-  max-width: 34rem;
-  color: var(--color-ink-muted);
-  font-size: 1.25rem;
-  line-height: 1.55;
+  font-weight: 700;
 }
 
 .hero-actions {
@@ -442,11 +435,11 @@ h3 {
 }
 
 .board .board-copper {
-  stroke: var(--color-accent);
+  stroke: var(--color-detail);
 }
 
 .board .board-copper-text {
-  fill: var(--color-accent);
+  fill: var(--color-detail);
 }
 
 .board .board-muted-text {
@@ -548,7 +541,7 @@ h3 {
   margin-top: 0.7rem;
   font-family: var(--font-hand);
   font-size: 1.35rem;
-  color: var(--color-accent);
+  color: var(--color-detail);
 }
 
 .prose p {
@@ -611,11 +604,11 @@ h3 {
 }
 
 .format-art .art-accent {
-  stroke: var(--color-accent);
+  stroke: var(--color-detail);
 }
 
 .format-interviews .art-accent {
-  stroke: var(--color-accent);
+  stroke: var(--color-detail);
 }
 
 .format-art .art-solid {
@@ -767,17 +760,17 @@ h3 {
   overflow: hidden;
   scroll-snap-align: start;
   border-radius: var(--radius-card);
-  background: linear-gradient(170deg, #b39c83, #5a4a3c);
+  background: linear-gradient(170deg, #8f8f8f, #3a3a3a);
   color: #ffffff;
   text-decoration: none;
 }
 
 .short-card:nth-child(3n + 2) {
-  background: linear-gradient(170deg, #a7846a, #4d3a2e);
+  background: linear-gradient(170deg, #6f6f6f, #1f1f1f);
 }
 
 .short-card:nth-child(3n) {
-  background: linear-gradient(170deg, #a39a8b, #4a443b);
+  background: linear-gradient(170deg, #808080, #2c2c2c);
 }
 
 .short-card img {
@@ -845,7 +838,7 @@ h3 {
 }
 
 .newsletter-row input::placeholder {
-  color: #a99b8b;
+  color: #a3a3a3;
 }
 
 .form-note,
@@ -1133,21 +1126,21 @@ h3 {
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  background: rgba(250, 246, 239, 0.1);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
 }
 
 .footer-social a:hover,
 .footer-email:hover {
-  background: rgba(250, 246, 239, 0.2);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .footer-email {
   display: inline-block;
   padding: 0.55rem 1.1rem;
-  border: 1px solid rgba(250, 246, 239, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--radius-pill);
-  background: rgba(250, 246, 239, 0.08);
+  background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
   font-weight: 650;
   text-decoration: none;
@@ -1167,7 +1160,7 @@ h3 {
 .footer-base {
   margin-top: 3.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(250, 246, 239, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .footer-base {
@@ -1237,7 +1230,7 @@ h3 {
   background: var(--color-bg-elevated);
   border-radius: 14px;
   border: 1px solid var(--color-line);
-  box-shadow: 0 18px 44px -10px rgba(43, 36, 29, 0.45);
+  box-shadow: 0 18px 44px -10px rgba(20, 20, 20, 0.45);
 }
 
 .consent p {
@@ -1305,9 +1298,9 @@ h3 {
       linear-gradient(to top, var(--color-bg), transparent 18%),
       linear-gradient(
         to right,
-        rgba(29, 24, 19, 0.94),
-        rgba(29, 24, 19, 0.9) 30%,
-        rgba(29, 24, 19, 0.7) 48%,
+        rgba(20, 20, 20, 0.94),
+        rgba(20, 20, 20, 0.9) 30%,
+        rgba(20, 20, 20, 0.7) 48%,
         transparent 74%
       );
   }
@@ -1323,8 +1316,8 @@ h3 {
     padding-top: 0;
   }
 
-  .hero .lede {
-    max-width: min(28rem, 42vw);
+  .hero h1 {
+    font-size: clamp(2.5rem, 4.7vw, 3.75rem);
   }
 
   .approach-layout {

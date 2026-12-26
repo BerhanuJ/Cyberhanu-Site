@@ -71,11 +71,6 @@ export default function Home() {
                   </svg>
                 </span>
               </h1>
-              <p className="lede">
-                I&apos;m a cybersecurity professional telling the stories behind
-                cybersecurity, AI and emerging tech, with diagrams instead of
-                jargon.
-              </p>
               <div className="hero-actions">
                 <a
                   className="btn btn-primary"
