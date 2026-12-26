@@ -1448,6 +1448,19 @@ h3 {
   }
 }
 
+/* Keeps both hero buttons on one row, so the text doesn't climb over the person. */
+@media (max-width: 429px) {
+  .hero .hero-actions {
+    gap: 0.5rem;
+  }
+
+  .hero .btn {
+    padding-inline: 0.8rem;
+    font-size: min(1em, 4.3vw);
+    white-space: nowrap;
+  }
+}
+
 /* Lifts the person above the name tag. The gap this leaves is under the bottom fade. */
 @media (max-width: 899px) and (orientation: portrait) {
   .hero-media {

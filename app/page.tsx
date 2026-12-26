@@ -6,6 +6,7 @@ import { PageFrame } from "@/components/PageFrame";
 import { PortraitPlaceholder } from "@/components/PlaceholderArt";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
+import { newsletterLink } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -27,6 +28,9 @@ export default function Home() {
               </h1>
               <div className="hero-actions">
                 <WatchLatestButton />
+                <Link className="btn btn-outline" href={newsletterLink.href}>
+                  {newsletterLink.label}
+                </Link>
               </div>
             </div>
           </div>
