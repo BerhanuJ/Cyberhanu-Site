@@ -21,7 +21,12 @@ function BrandGroup({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
-/** Slides on its own. Pointing at it pauses it, and it stays still for reduced motion. */
+/**
+ * Archived: not on the site. BJ hopes to work with these companies but hasn't yet, so
+ * check that the heading is true before rendering it again in app/page.tsx.
+ *
+ * Slides on its own. Pointing at it pauses it, and it stays still for reduced motion.
+ */
 export function BrandCarousel() {
   return (
     <section className="brand-band" aria-labelledby="brands-heading">

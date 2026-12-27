@@ -27,10 +27,11 @@
   --font-hand: var(--font-gochi), "Comic Sans MS", cursive;
 }
 
-/* The header, heroes, brand strip, newsletter and footer sit on black. */
+/* The header, heroes, vision line, newsletter and footer sit on black. */
 .site-header,
 .hero,
 .brand-band,
+.vision-band,
 .page-hero,
 .brew-section,
 .site-footer {
@@ -276,7 +277,7 @@ h3 {
 
 /* Hero --------------------------------------------------------------------- */
 
-/* The video fills the first screen; the brand strip starts just below it. */
+/* The video fills the first screen; the vision line starts just below it. */
 .hero {
   position: relative;
   display: grid;
@@ -517,9 +518,21 @@ h3 {
   justify-content: space-between;
 }
 
+/* Carries the end of the video into the page: black, then easing to white. */
 .vision-band {
-  background: var(--color-bg-elevated);
-  padding: 1.5rem 0;
+  --page-fade: clamp(9rem, 16vw, 14rem);
+  padding: 1.75rem 0 calc(var(--page-fade) + 1.5rem);
+  background: linear-gradient(
+    to top,
+    #ffffff,
+    #f3f3f3 calc(var(--page-fade) * 0.14),
+    #cdcdcd calc(var(--page-fade) * 0.32),
+    #868686 calc(var(--page-fade) * 0.54),
+    #434343 calc(var(--page-fade) * 0.76),
+    #1e1e1e calc(var(--page-fade) * 0.92),
+    var(--color-bg) var(--page-fade)
+  );
+  color: var(--color-ink);
 }
 
 .vision-band p {
@@ -672,30 +685,11 @@ h3 {
   stroke-linejoin: round;
 }
 
-/* Carries the end of the video into the page: black, then easing to white. */
+/* Archived with components/archived/BrandCarousel.tsx. */
 .brand-band {
-  --brand-fade: clamp(9rem, 16vw, 14rem);
-  position: relative;
-  z-index: 1;
-  padding: 1.75rem 0 calc(var(--brand-fade) + 1.5rem);
+  padding: 1.75rem 0;
+  background: var(--color-bg);
   color: var(--color-ink);
-}
-
-.brand-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    to top,
-    #ffffff,
-    #f3f3f3 calc(var(--brand-fade) * 0.14),
-    #cdcdcd calc(var(--brand-fade) * 0.32),
-    #868686 calc(var(--brand-fade) * 0.54),
-    #434343 calc(var(--brand-fade) * 0.76),
-    #1e1e1e calc(var(--brand-fade) * 0.92),
-    var(--color-bg) var(--brand-fade)
-  );
 }
 
 .brand-band h2 {
@@ -1393,10 +1387,6 @@ h3 {
     padding: 6.5rem 0;
   }
 
-  .vision-band {
-    padding: 1.5rem 0;
-  }
-
   .about-layout {
     grid-template-columns: 0.7fr 1.3fr;
     gap: 5rem;
@@ -1426,6 +1416,54 @@ h3 {
     gap: 5rem;
     align-items: start;
   }
+}
+
+/* Moving blue background (components/ArrowGlow.tsx) -------------------------- */
+
+/* The bottom padding is the bright part. The gradient shows until the canvas draws. */
+.glow {
+  --glow-fade: clamp(11rem, 20vw, 17rem);
+  --color-ink: #ffffff;
+  --color-ink-muted: #dfeafc;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: var(--glow-fade);
+  background: linear-gradient(
+    to top,
+    #ffffff,
+    #ccf0ff calc(var(--glow-fade) * 0.18),
+    #73b3ff calc(var(--glow-fade) * 0.45),
+    #215cd6 calc(var(--glow-fade) * 0.8),
+    #0d2e80 calc(var(--glow-fade) * 1.2),
+    #051238 78%,
+    var(--glow-top, #050c24)
+  );
+  color: var(--color-ink);
+}
+
+.arrow-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.glow-home {
+  --glow-top: #141414;
+}
+
+.glow-home .vision-band {
+  padding: clamp(4rem, 9vw, 7.5rem) 0 1.5rem;
+  background: none;
+}
+
+.glow-home .vision-band p {
+  max-width: 56rem;
+  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+  line-height: 1.14;
 }
 
 @media (prefers-reduced-motion: reduce) {

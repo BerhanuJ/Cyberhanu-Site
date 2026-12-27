@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { BrandCarousel } from "@/components/BrandCarousel";
+import { ArrowGlow } from "@/components/ArrowGlow";
 import { EncryptionBoard } from "@/components/EncryptionBoard";
 import { HeroVideo } from "@/components/HeroVideo";
 import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
+import { blueLook } from "@/lib/look";
 import { newsletterLink } from "@/lib/site";
 
 export default function Home() {
@@ -36,17 +37,18 @@ export default function Home() {
           </div>
         </section>
 
-        <BrandCarousel />
-
-        <section className="vision-band" id="vision" aria-label="Vision">
-          <div className="site-shell">
-            <p>
-              Telling the story of cybersecurity through{" "}
-              <span className="highlight">storytelling and diagrams</span>, one
-              video at a time.
-            </p>
-          </div>
-        </section>
+        <div className={blueLook ? "glow glow-home" : undefined}>
+          {blueLook ? <ArrowGlow startsBlack /> : null}
+          <section className="vision-band" id="vision" aria-label="Vision">
+            <div className="site-shell">
+              <p>
+                Telling the story of cybersecurity through{" "}
+                <span className="highlight">storytelling and diagrams</span>, one
+                video at a time.
+              </p>
+            </div>
+          </section>
+        </div>
 
         <section className="section section-white" id="about" aria-labelledby="about-heading">
           <div className="site-shell about-layout">

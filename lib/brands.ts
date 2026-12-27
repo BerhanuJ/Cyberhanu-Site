@@ -4,7 +4,7 @@ export type Brand = {
   mark?: string;
 };
 
-/** Brands BJ has worked with. Add one here and the carousel picks it up. */
+/** For the archived brand carousel. BJ hopes to work with these companies and hasn't yet. */
 export const brands: Brand[] = [
   {
     name: "Adobe",
