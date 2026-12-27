@@ -27,11 +27,27 @@ export const socialLinks: { label: SocialNetwork; href: string }[] = [
 /** The top bar leaves Home out: the name "Cyberhanu" links there. */
 export const homeLink = { href: "/#home", label: "Home" } as const;
 
-export const navLinks = [
+export type NavLink = {
+  href: string;
+  label: string;
+  /** Pages nested under this one in the menus. */
+  children?: { href: string; label: string }[];
+};
+
+export const resourcesLink: NavLink = {
+  href: "/resources",
+  label: "Resources",
+  children: [
+    { href: "/blog", label: "Blog" },
+    { href: "/newsletter", label: "Newsletter" },
+  ],
+};
+
+export const navLinks: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/watch", label: "Watch" },
-  { href: "/blog", label: "Blog" },
+  resourcesLink,
   { href: "/contact", label: "Contact" },
-] as const;
+];
 
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;

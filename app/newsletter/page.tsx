@@ -4,6 +4,7 @@ import { HoverDefinition } from "@/components/HoverDefinition";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { SitePage } from "@/components/SitePage";
 import { sampleDefinitions } from "@/lib/definitions";
+import { resourcesLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Join the newsletter | Cyberhanu",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function Newsletter() {
   return (
     <SitePage
+      parent={resourcesLink}
       title={<>Get The Cyber&nbsp;Brew in your inbox</>}
       intro="A cybersecurity newsletter for people who want the story behind the headline."
       action={<NewsletterForm />}

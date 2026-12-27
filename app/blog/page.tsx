@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SitePage } from "@/components/SitePage";
 import { posts } from "@/lib/posts";
+import { resourcesLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Blog | Cyberhanu",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function Blog() {
   return (
     <SitePage
+      parent={resourcesLink}
       title="Blog"
       intro="Cybersecurity and AI stories in writing. The first posts are on the way."
     >

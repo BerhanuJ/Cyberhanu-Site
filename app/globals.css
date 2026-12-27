@@ -212,6 +212,92 @@ h3 {
   display: none;
 }
 
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-chevron {
+  width: 0.7rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Underlines the word and its arrow together while the panel is open. */
+.nav-item:has(.nav-dropdown)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.3rem;
+  left: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--palette-ice);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 200ms var(--ease-out);
+}
+
+.nav-item:has(.nav-dropdown):hover::after,
+.nav-item:has(.nav-dropdown):focus-within::after,
+.nav-item:has(.nav-dropdown):has(> [aria-current])::after {
+  scale: 1;
+}
+
+.nav-desktop .nav-item:has(.nav-dropdown) > a {
+  text-decoration: none;
+}
+
+/* A white panel that laps over the bar. The padding lets the mouse cross from the link. */
+.nav-dropdown {
+  --color-ink: var(--palette-navy);
+  --color-focus: var(--palette-slate);
+  position: absolute;
+  top: 100%;
+  left: -1.25rem;
+  visibility: hidden;
+  padding-top: 0.5rem;
+  opacity: 0;
+  translate: 0 -0.4rem;
+  transition:
+    opacity 180ms ease,
+    translate 180ms ease,
+    visibility 180ms;
+}
+
+.nav-item:hover .nav-dropdown,
+.nav-item:focus-within .nav-dropdown {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+}
+
+.nav-dropdown ul {
+  min-width: 15rem;
+  margin: 0;
+  padding: 0.75rem 0.5rem;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 18px 40px -14px rgba(16, 24, 32, 0.55);
+  color: var(--color-ink);
+  list-style: none;
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.6rem;
+}
+
+.nav-dropdown a:hover {
+  background: var(--palette-mist);
+}
+
 .nav-desktop a,
 .nav-mobile a {
   text-decoration: none;
@@ -228,15 +314,43 @@ h3 {
 }
 
 .nav-toggle {
-  min-height: 2.75rem;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--color-glass-line);
-  background: rgba(255, 255, 255, 0.1);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: inherit;
-  border-radius: var(--radius-pill);
-  font: inherit;
-  font-weight: 600;
   cursor: pointer;
+}
+
+.nav-lines {
+  display: grid;
+  gap: 0.36rem;
+  width: 1.7rem;
+}
+
+.nav-lines span {
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    opacity 150ms ease,
+    transform 220ms var(--ease-out);
+}
+
+/* The lines turn into an X while the menu is open. */
+.nav-toggle[aria-expanded="true"] .nav-lines span:first-child {
+  transform: translateY(calc(0.36rem + 3px)) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-lines span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-lines span:last-child {
+  transform: translateY(calc(-0.36rem - 3px)) rotate(-45deg);
 }
 
 .nav-mobile {
@@ -252,6 +366,12 @@ h3 {
 .nav-mobile a {
   padding: 0.7rem 0;
   border-top: 1px solid var(--color-glass-line);
+}
+
+.nav-mobile .nav-nested {
+  padding: 0.55rem 0 0.55rem 1.25rem;
+  border-top: 0;
+  color: var(--color-ink-muted);
 }
 
 /* Buttons ------------------------------------------------------------------ */
@@ -410,6 +530,14 @@ h3 {
   padding: 9.5rem 0 4rem;
   background: var(--color-bg);
   color: var(--color-ink);
+}
+
+.page-parent {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: var(--color-ink-muted);
+  font-weight: 600;
+  text-underline-offset: 0.3em;
 }
 
 .page-hero h1 {
@@ -685,6 +813,21 @@ h3 {
 .layer-card {
   display: flex;
   flex-direction: column;
+}
+
+.resource-grid {
+  display: grid;
+  gap: 2.25rem 1.75rem;
+}
+
+.resource-grid h2 {
+  font-size: 1.9rem;
+}
+
+.resource-grid p {
+  margin: 0.6rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 1.1rem;
 }
 
 .layer-card .format-art {
@@ -1578,6 +1721,10 @@ h3 {
     margin: 7rem 0 0 -4.5rem;
     padding: 4rem;
     border-radius: 14px;
+  }
+
+  .resource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .video-grid {
