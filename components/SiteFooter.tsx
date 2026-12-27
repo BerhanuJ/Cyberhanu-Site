@@ -20,7 +20,7 @@ export function SiteFooter() {
             ))}
           </ul>
           <a className="footer-email" href={`mailto:${contactEmail}`}>
-            {contactEmail}
+            Contact Me
           </a>
         </div>
         <nav aria-label="Footer">
