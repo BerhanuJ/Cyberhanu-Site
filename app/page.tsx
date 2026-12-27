@@ -36,8 +36,8 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="glow glow-home">
-          <ArrowGlow variant="home" />
+        <div className="glow">
+          <ArrowGlow />
           <section className="vision-band" id="vision" aria-label="Vision">
             <div className="site-shell">
               <p>

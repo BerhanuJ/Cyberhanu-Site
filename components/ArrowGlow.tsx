@@ -9,12 +9,10 @@ const MAX_PIXELS = 4_000_000;
 
 /** Colors at each end, matching the sections above and below. Keep in step with .glow in globals.css. */
 const variants = {
-  /** Behind a page's heading: navy, then blue, then white. */
-  page: { dark: [5, 12, 36], light: [255, 255, 255], flip: false },
-  /** After the home video: starts black. */
-  home: { dark: [20, 20, 20], light: [255, 255, 255], flip: false },
+  /** Behind a page's heading: navy, then steel blue, then near white. */
+  page: { dark: [16, 24, 32], light: [240, 245, 247], flip: false },
   /** Before the black footer: starts pale blue and ends black. */
-  closing: { dark: [20, 20, 20], light: [230, 240, 255], flip: true },
+  closing: { dark: [20, 20, 20], light: [218, 230, 237], flip: true },
 };
 
 type Variant = keyof typeof variants;
@@ -69,12 +67,12 @@ float segment(vec2 p, vec2 a, vec2 b) {
 
 // Navy, then blue behind the text, then ice blue easing to the light color. up = distance from the bright end.
 vec3 sky(float up) {
-  vec3 color = mix(lightColor, vec3(0.80, 0.94, 1.0), smoothstep(0.0, 0.2, up / fade));
-  color = mix(color, vec3(0.45, 0.70, 1.0), smoothstep(0.12, 0.5, up / fade));
-  color = mix(color, vec3(0.13, 0.36, 0.84), smoothstep(0.38, 0.85, up / fade));
-  color = mix(color, vec3(0.05, 0.18, 0.50), smoothstep(0.75, 1.3, up / fade));
+  vec3 color = mix(lightColor, vec3(0.722, 0.816, 0.871), smoothstep(0.0, 0.2, up / fade));
+  color = mix(color, vec3(0.451, 0.580, 0.675), smoothstep(0.12, 0.5, up / fade));
+  color = mix(color, vec3(0.239, 0.353, 0.486), smoothstep(0.34, 0.76, up / fade));
+  color = mix(color, vec3(0.208, 0.294, 0.376), smoothstep(0.75, 1.3, up / fade));
   float rest = (up - fade) / max(size.y - fade, 1.0);
-  color = mix(color, vec3(0.02, 0.07, 0.22), smoothstep(0.1, 0.65, rest));
+  color = mix(color, vec3(0.106, 0.165, 0.227), smoothstep(0.1, 0.65, rest));
   return mix(color, darkColor, smoothstep(0.6, 1.0, rest));
 }
 
@@ -128,8 +126,8 @@ void main() {
 
   // Pale arrows on the dark part, blue ones on the bright part.
   float light = dot(color, vec3(0.299, 0.587, 0.114));
-  vec3 arrowColor = mix(vec3(0.72, 0.89, 1.0), vec3(0.10, 0.36, 0.88), smoothstep(0.5, 0.66, light));
-  color += near * vec3(0.03, 0.07, 0.14) * (1.0 - light);
+  vec3 arrowColor = mix(vec3(0.80, 0.90, 0.96), vec3(0.208, 0.294, 0.376), smoothstep(0.5, 0.66, light));
+  color += near * vec3(0.06, 0.09, 0.12) * (1.0 - light);
   color = mix(color, arrowColor, ink * glow);
 
   // Fine grain hides banding in the gradient.
