@@ -541,6 +541,32 @@ h3 {
   gap: 2.5rem;
 }
 
+.portrait-figure {
+  margin: 0;
+  max-width: 24rem;
+}
+
+.portrait-figure figcaption {
+  margin-top: 1rem;
+  color: var(--color-ink-muted);
+  font-size: 1.1rem;
+}
+
+.portrait-figure strong {
+  display: block;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
 .portrait-placeholder {
   margin: 0;
   max-width: 24rem;
