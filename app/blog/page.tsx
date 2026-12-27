@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SitePage } from "@/components/SitePage";
 import { posts } from "@/lib/posts";
-import { newsletterLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Blog | Cyberhanu",
@@ -14,13 +13,6 @@ export default function Blog() {
     <SitePage
       title="Blog"
       intro="Cybersecurity and AI stories in writing. The first posts are on the way."
-      action={
-        <div className="hero-actions">
-          <Link className="btn btn-primary" href={newsletterLink.href}>
-            {newsletterLink.label}
-          </Link>
-        </div>
-      }
     >
       <section className="section section-white" aria-labelledby="posts-heading">
         <div className="site-shell">
