@@ -50,14 +50,15 @@ export default function About() {
               Tech&apos;s most important conversations are getting lost in jargon.
             </h2>
             <p>
-              I&apos;m Berhanu Jacob, BJ for short. I work in cybersecurity,
-              and I grew up in Sacramento.
+              Berhanu Jacob (BJ) is a cybersecurity professional and YouTuber
+              based in Dallas, TX. Through Cyberhanu, he makes short and
+              long-form videos that explain and dive deep into what&apos;s
+              happening in cybersecurity and AI.
             </p>
             <p>
-              On Cyberhanu I bring lessons from the field and turn them into
-              stories anyone can understand, without dumbing them down. The
-              style mixes motion graphics with cinematic video, so you can see
-              how something works as well as hear about it.
+              His style blends motion graphics with cinematic videography to
+              make technical concepts click for non-technical audiences. BJ
+              holds a BS in Health Science from Sacramento State.
             </p>
           </div>
         </div>
