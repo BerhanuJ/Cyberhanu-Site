@@ -7,6 +7,18 @@ const TRAIL = 10;
 /** Largest canvas drawn, in device pixels, so big screens stay smooth. */
 const MAX_PIXELS = 4_000_000;
 
+/** Colors at each end, matching the sections above and below. Keep in step with .glow in globals.css. */
+const variants = {
+  /** Behind a page's heading: navy, then blue, then white. */
+  page: { dark: [5, 12, 36], light: [255, 255, 255], flip: false },
+  /** After the home video: starts black. */
+  home: { dark: [20, 20, 20], light: [255, 255, 255], flip: false },
+  /** Before the black footer: starts pale blue and ends black. */
+  closing: { dark: [20, 20, 20], light: [230, 240, 255], flip: true },
+};
+
+type Variant = keyof typeof variants;
+
 const vertexSource = `
 attribute vec2 corner;
 void main() { gl_Position = vec4(corner, 0.0, 1.0); }
@@ -17,8 +29,10 @@ precision highp float;
 
 uniform vec2 size;       // in CSS pixels
 uniform float scale;     // device pixels per CSS pixel
-uniform float fade;      // height of the bright part at the bottom, in CSS pixels
-uniform vec3 topColor;
+uniform float fade;      // height of the bright part, in CSS pixels
+uniform vec3 darkColor;  // meets the section at the dark end
+uniform vec3 lightColor; // meets the section at the bright end
+uniform float flip;      // 1 puts the bright part at the top
 uniform float time;
 uniform vec2 pointer;
 uniform float reach;     // 0 when the pointer is away, 1 when it is over the section
@@ -53,28 +67,29 @@ float segment(vec2 p, vec2 a, vec2 b) {
   return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0));
 }
 
-// Navy at the top, blue behind the text, then ice blue easing to white. up = height from the bottom.
+// Navy, then blue behind the text, then ice blue easing to the light color. up = distance from the bright end.
 vec3 sky(float up) {
-  vec3 color = mix(vec3(1.0), vec3(0.80, 0.94, 1.0), smoothstep(0.0, 0.2, up / fade));
+  vec3 color = mix(lightColor, vec3(0.80, 0.94, 1.0), smoothstep(0.0, 0.2, up / fade));
   color = mix(color, vec3(0.45, 0.70, 1.0), smoothstep(0.12, 0.5, up / fade));
   color = mix(color, vec3(0.13, 0.36, 0.84), smoothstep(0.38, 0.85, up / fade));
   color = mix(color, vec3(0.05, 0.18, 0.50), smoothstep(0.75, 1.3, up / fade));
   float rest = (up - fade) / max(size.y - fade, 1.0);
   color = mix(color, vec3(0.02, 0.07, 0.22), smoothstep(0.1, 0.65, rest));
-  return mix(color, topColor, smoothstep(0.6, 1.0, rest));
+  return mix(color, darkColor, smoothstep(0.6, 1.0, rest));
 }
 
 void main() {
   vec2 at = gl_FragCoord.xy / scale;
+  float up = mix(at.y, size.y - at.y, flip);
 
   // The light swells and sinks in slow waves, and patches brighten and dim.
   float wave = clouds(vec2(at.x / 420.0 - time * 0.07, time * 0.09)) - 0.5;
   float patches = clouds(at / 330.0 + vec2(time * 0.06, -time * 0.08)) - 0.5;
-  float upper = smoothstep(0.0, fade * 0.45, at.y);
-  float topEdge = smoothstep(0.0, 120.0, size.y - at.y);
-  vec3 color = sky(at.y + wave * fade * 0.55 * upper);
+  float upper = smoothstep(0.0, fade * 0.45, up);
+  float darkEdge = smoothstep(0.0, 120.0, size.y - up);
+  vec3 color = sky(up + wave * fade * 0.55 * upper);
   float pale = smoothstep(0.3, 0.8, dot(color, vec3(0.299, 0.587, 0.114)));
-  color *= 1.0 + patches * mix(0.8, 0.15, pale) * upper * topEdge;
+  color *= 1.0 + patches * mix(0.8, 0.15, pale) * upper * darkEdge;
 
   // One arrow per grid cell.
   vec2 cell = floor(at / CELL);
@@ -84,10 +99,11 @@ void main() {
   float twinkle = 0.5 + 0.5 * sin(time * (0.7 + hash(cell) * 1.3) + hash(cell + 3.0) * 6.283);
   float glow = 0.07 + band * (0.25 + 0.55 * twinkle);
 
-  // Quieter behind the text on the left, and below the edge that meets the section above.
+  // Quieter behind the text on the left, and near the dark edge.
+  float middleUp = mix(middle.y, size.y - middle.y, flip);
   float wide = smoothstep(700.0, 1100.0, size.x);
-  float open = max(mix(0.0, smoothstep(0.42, 0.72, middle.x / size.x), wide), 1.0 - smoothstep(fade * 0.7, fade * 1.05, middle.y));
-  glow *= mix(0.3, 1.0, open) * topEdge;
+  float open = max(mix(0.0, smoothstep(0.42, 0.72, middle.x / size.x), wide), 1.0 - smoothstep(fade * 0.7, fade * 1.05, middleUp));
+  glow *= mix(0.3, 1.0, open) * darkEdge;
 
   // Arrows near the pointer light up, grow and turn toward it, and its path keeps glowing.
   float near = 0.0;
@@ -140,7 +156,7 @@ function createProgram(gl: WebGLRenderingContext) {
 }
 
 /** Runs the background on a canvas and returns a function that stops it. */
-function start(canvas: HTMLCanvasElement, startsBlack: boolean) {
+function start(canvas: HTMLCanvasElement, variant: Variant) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
   const program = gl && createProgram(gl);
   if (!gl || !program) return;
@@ -161,8 +177,10 @@ function start(canvas: HTMLCanvasElement, startsBlack: boolean) {
   const corner = gl.getAttribLocation(program, "corner");
   gl.enableVertexAttribArray(corner);
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-  if (startsBlack) gl.uniform3f(uniform("topColor"), 20 / 255, 20 / 255, 20 / 255);
-  else gl.uniform3f(uniform("topColor"), 5 / 255, 12 / 255, 36 / 255);
+  const { dark, light, flip } = variants[variant];
+  gl.uniform3fv(uniform("darkColor"), dark.map((part) => part / 255));
+  gl.uniform3fv(uniform("lightColor"), light.map((part) => part / 255));
+  gl.uniform1f(uniform("flip"), flip ? 1 : 0);
 
   let quality = 1;
   let frame = 0;
@@ -188,7 +206,8 @@ function start(canvas: HTMLCanvasElement, startsBlack: boolean) {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(uniform("size"), width, height);
     gl.uniform1f(uniform("scale"), scale);
-    const bright = parseFloat(getComputedStyle(canvas.closest(".glow") ?? canvas).paddingBottom);
+    const style = getComputedStyle(canvas.closest(".glow") ?? canvas);
+    const bright = parseFloat(flip ? style.paddingTop : style.paddingBottom);
     gl.uniform1f(uniform("fade"), Math.max(bright, 1));
     draw();
   };
@@ -296,10 +315,10 @@ function start(canvas: HTMLCanvasElement, startsBlack: boolean) {
 
 /**
  * Moving blue gradient with small arrows that react to the pointer.
- * Fills the .glow element around it, whose bottom padding sets the height of the bright part.
+ * Fills the .glow element around it, whose padding sets the height of the bright part.
  * It stays still for reduced motion, and the element's own gradient shows if WebGL is missing.
  */
-export function ArrowGlow({ startsBlack = false }: { startsBlack?: boolean }) {
+export function ArrowGlow({ variant = "page" }: { variant?: Variant }) {
   const holderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -308,13 +327,13 @@ export function ArrowGlow({ startsBlack = false }: { startsBlack?: boolean }) {
     // A new canvas each time, because one that gave up its drawing context can't get it back.
     const canvas = document.createElement("canvas");
     holder.append(canvas);
-    const stop = start(canvas, startsBlack);
+    const stop = start(canvas, variant);
     if (!stop) canvas.remove();
     return () => {
       stop?.();
       canvas.remove();
     };
-  }, [startsBlack]);
+  }, [variant]);
 
   return <div ref={holderRef} className="arrow-glow" aria-hidden="true" />;
 }

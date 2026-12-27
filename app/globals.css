@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/* Design tokens: black, white and grey. Change colors and fonts here.        */
+/* Design tokens: black, white and blue. Change colors and fonts here.        */
 /* -------------------------------------------------------------------------- */
 
 :root {
   color-scheme: light;
-  --color-bg: #c8c8c8;
+  --color-bg: #e6f0ff;
   --color-bg-elevated: #ffffff;
-  --color-bg-muted: #dedede;
+  --color-bg-muted: #d6e6ff;
   --color-ink: #141414;
-  --color-ink-muted: #404040;
-  --color-line: #cfcfcf;
-  --color-accent: #141414;
-  --color-detail: #5e5e5e;
-  --color-button: #141414;
-  --color-button-hover: #3d3d3d;
+  --color-ink-muted: #3c4454;
+  --color-line: #c5d6f0;
+  --color-accent: #1d50c8;
+  --color-detail: #1d50c8;
+  --color-button: #1d50c8;
+  --color-button-hover: #143a96;
   --color-button-ink: #ffffff;
-  --color-focus: #141414;
-  --color-field-line: #7a7a7a;
+  --color-focus: #1d50c8;
+  --color-field-line: #6b7f9f;
   --radius-card: 1.25rem;
   --radius-pill: 999px;
   --font-display: var(--font-familjen), "Segoe UI", sans-serif;
@@ -156,7 +156,7 @@ h3 {
 /* More solid over light sections and behind the open menu. */
 .site-header[data-solid="true"],
 .site-header:has(.nav-mobile[data-open="true"]) {
-  background: rgba(20, 20, 20, 0.72);
+  background: rgba(7, 18, 52, 0.82);
 }
 
 .site-header .site-shell {
@@ -779,17 +779,17 @@ h3 {
   overflow: hidden;
   scroll-snap-align: start;
   border-radius: var(--radius-card);
-  background: linear-gradient(170deg, #8f8f8f, #3a3a3a);
+  background: linear-gradient(170deg, #5b9bff, #143a96);
   color: #ffffff;
   text-decoration: none;
 }
 
 .short-card:nth-child(3n + 2) {
-  background: linear-gradient(170deg, #6f6f6f, #1f1f1f);
+  background: linear-gradient(170deg, #2f6be6, #071a4d);
 }
 
 .short-card:nth-child(3n) {
-  background: linear-gradient(170deg, #808080, #2c2c2c);
+  background: linear-gradient(170deg, #5fa6ff, #1d50c8);
 }
 
 .short-card img {
@@ -1446,6 +1446,26 @@ h3 {
 
 .glow-home {
   --glow-top: #141414;
+}
+
+/* The other way up: the bright part is at the top, and it ends in the footer's black. */
+.glow-closing {
+  padding-top: var(--glow-fade);
+  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+  background: linear-gradient(
+    to bottom,
+    #e6f0ff,
+    #ccf0ff calc(var(--glow-fade) * 0.18),
+    #73b3ff calc(var(--glow-fade) * 0.45),
+    #215cd6 calc(var(--glow-fade) * 0.8),
+    #0d2e80 calc(var(--glow-fade) * 1.2),
+    #051238 78%,
+    #141414
+  );
+}
+
+main:has(> .glow-closing:last-child) + .site-footer {
+  border-top-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

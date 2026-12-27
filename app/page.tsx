@@ -37,7 +37,7 @@ export default function Home() {
         </section>
 
         <div className="glow glow-home">
-          <ArrowGlow startsBlack />
+          <ArrowGlow variant="home" />
           <section className="vision-band" id="vision" aria-label="Vision">
             <div className="site-shell">
               <p>
@@ -109,7 +109,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="brew-section" id="brew" aria-labelledby="brew-heading">
+        <section className="brew-section glow glow-closing" id="brew" aria-labelledby="brew-heading">
+          <ArrowGlow variant="closing" />
           <div className="site-shell contact-layout">
             <h2 id="brew-heading">Get The Cyber&nbsp;Brew in your inbox</h2>
             <div>
