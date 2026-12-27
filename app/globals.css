@@ -518,30 +518,19 @@ h3 {
   justify-content: space-between;
 }
 
-/* Carries the end of the video into the page: black, then easing to white. */
+/* First line after the video, on the moving blue background. */
 .vision-band {
-  --page-fade: clamp(9rem, 16vw, 14rem);
-  padding: 1.75rem 0 calc(var(--page-fade) + 1.5rem);
-  background: linear-gradient(
-    to top,
-    #ffffff,
-    #f3f3f3 calc(var(--page-fade) * 0.14),
-    #cdcdcd calc(var(--page-fade) * 0.32),
-    #868686 calc(var(--page-fade) * 0.54),
-    #434343 calc(var(--page-fade) * 0.76),
-    #1e1e1e calc(var(--page-fade) * 0.92),
-    var(--color-bg) var(--page-fade)
-  );
+  padding: clamp(4rem, 9vw, 7.5rem) 0 1.5rem;
   color: var(--color-ink);
 }
 
 .vision-band p {
   margin: 0;
-  max-width: 46rem;
+  max-width: 56rem;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
   letter-spacing: -0.02em;
-  line-height: 1.28;
+  line-height: 1.14;
   text-wrap: balance;
 }
 
@@ -1446,24 +1435,17 @@ h3 {
   position: absolute;
   inset: 0;
   z-index: -1;
+  pointer-events: none;
+}
+
+.arrow-glow canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  pointer-events: none;
 }
 
 .glow-home {
   --glow-top: #141414;
-}
-
-.glow-home .vision-band {
-  padding: clamp(4rem, 9vw, 7.5rem) 0 1.5rem;
-  background: none;
-}
-
-.glow-home .vision-band p {
-  max-width: 56rem;
-  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
-  line-height: 1.14;
 }
 
 @media (prefers-reduced-motion: reduce) {

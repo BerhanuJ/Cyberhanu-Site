@@ -188,7 +188,7 @@ function start(canvas: HTMLCanvasElement, startsBlack: boolean) {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(uniform("size"), width, height);
     gl.uniform1f(uniform("scale"), scale);
-    const bright = parseFloat(getComputedStyle(canvas.parentElement ?? canvas).paddingBottom);
+    const bright = parseFloat(getComputedStyle(canvas.closest(".glow") ?? canvas).paddingBottom);
     gl.uniform1f(uniform("fade"), Math.max(bright, 1));
     draw();
   };
@@ -255,9 +255,9 @@ function start(canvas: HTMLCanvasElement, startsBlack: boolean) {
   const onRelease = (event: PointerEvent) => {
     if (event.pointerType !== "mouse") pointer = null;
   };
-  const onLost = (event: Event) => {
-    event.preventDefault();
+  const onLost = () => {
     cancelAnimationFrame(frame);
+    views.disconnect();
     canvas.style.visibility = "hidden";
   };
 
@@ -289,22 +289,32 @@ function start(canvas: HTMLCanvasElement, startsBlack: boolean) {
     window.removeEventListener("pointerup", onRelease);
     window.removeEventListener("pointercancel", onRelease);
     document.documentElement.removeEventListener("pointerleave", onLeave);
-    gl.deleteBuffer(corners);
-    gl.deleteProgram(program);
+    // Browsers allow only a few of these at once, so give it back right away.
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
   };
 }
 
 /**
  * Moving blue gradient with small arrows that react to the pointer.
- * Fills its parent, whose bottom padding sets the height of the bright part.
- * It stays still for reduced motion, and the parent's own gradient shows if WebGL is missing.
+ * Fills the .glow element around it, whose bottom padding sets the height of the bright part.
+ * It stays still for reduced motion, and the element's own gradient shows if WebGL is missing.
  */
 export function ArrowGlow({ startsBlack = false }: { startsBlack?: boolean }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const holderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (canvasRef.current) return start(canvasRef.current, startsBlack);
+    const holder = holderRef.current;
+    if (!holder) return;
+    // A new canvas each time, because one that gave up its drawing context can't get it back.
+    const canvas = document.createElement("canvas");
+    holder.append(canvas);
+    const stop = start(canvas, startsBlack);
+    if (!stop) canvas.remove();
+    return () => {
+      stop?.();
+      canvas.remove();
+    };
   }, [startsBlack]);
 
-  return <canvas ref={canvasRef} className="arrow-glow" aria-hidden="true" />;
+  return <div ref={holderRef} className="arrow-glow" aria-hidden="true" />;
 }

@@ -6,7 +6,6 @@ import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
-import { blueLook } from "@/lib/look";
 import { newsletterLink } from "@/lib/site";
 
 export default function Home() {
@@ -37,8 +36,8 @@ export default function Home() {
           </div>
         </section>
 
-        <div className={blueLook ? "glow glow-home" : undefined}>
-          {blueLook ? <ArrowGlow startsBlack /> : null}
+        <div className="glow glow-home">
+          <ArrowGlow startsBlack />
           <section className="vision-band" id="vision" aria-label="Vision">
             <div className="site-shell">
               <p>
