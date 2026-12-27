@@ -3,7 +3,7 @@ import { BrandCarousel } from "@/components/BrandCarousel";
 import { EncryptionBoard } from "@/components/EncryptionBoard";
 import { HeroVideo } from "@/components/HeroVideo";
 import { PageFrame } from "@/components/PageFrame";
-import { PortraitPlaceholder } from "@/components/PlaceholderArt";
+import { Portrait } from "@/components/Portrait";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
 import { newsletterLink } from "@/lib/site";
@@ -50,7 +50,7 @@ export default function Home() {
 
         <section className="section section-white" id="about" aria-labelledby="about-heading">
           <div className="site-shell about-layout">
-            <PortraitPlaceholder />
+            <Portrait />
             <div className="prose">
               <h2 id="about-heading">
                 Tech&apos;s most important conversations are getting lost in jargon.

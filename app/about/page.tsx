@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { EncryptionBoard } from "@/components/EncryptionBoard";
+import { Portrait } from "@/components/Portrait";
 import { SitePage } from "@/components/SitePage";
-import portrait from "@/public/media/berhanu-jacob.jpg";
 
 export const metadata: Metadata = {
   title: "About | Cyberhanu",
@@ -32,19 +31,7 @@ export default function About() {
     >
       <section className="section section-white" aria-labelledby="story-heading">
         <div className="site-shell about-layout">
-          <figure className="portrait-figure">
-            <Image
-              className="portrait"
-              src={portrait}
-              alt="Berhanu Jacob smiling, in a navy suit, white shirt and red tie"
-              sizes="(max-width: 420px) 90vw, 24rem"
-              placeholder="blur"
-            />
-            <figcaption>
-              <strong>Berhanu Jacob</strong>
-              Cybersecurity Professional &amp; YouTuber
-            </figcaption>
-          </figure>
+          <Portrait />
           <div className="prose">
             <h2 id="story-heading">
               Tech&apos;s most important conversations are getting lost in jargon.
