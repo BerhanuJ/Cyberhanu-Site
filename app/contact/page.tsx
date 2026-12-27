@@ -12,7 +12,7 @@ export default function Contact() {
   return (
     <SitePage
       title="Work with me"
-      intro="Have a question, or a brand that wants to team up? Pick the address that fits and send me a note."
+      intro="Have a question, or a brand that wants to team up? Pick the option that fits and send me a note."
     >
       <section className="section section-white" aria-label="Ways to reach me">
         <div className="site-shell contact-ways">
@@ -20,8 +20,12 @@ export default function Contact() {
             <div key={way.email}>
               <h2>{way.label}</h2>
               <p>{way.detail}</p>
-              <a className="contact-email" href={`mailto:${way.email}`}>
-                {way.email}
+              <a
+                className="btn btn-primary section-link"
+                href={`mailto:${way.email}`}
+                aria-label={`Contact Me: ${way.label}`}
+              >
+                Contact Me
               </a>
             </div>
           ))}

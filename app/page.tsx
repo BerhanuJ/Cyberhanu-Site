@@ -102,7 +102,7 @@ export default function Home() {
             <div>
               <p>Speaking, sponsorships, partnerships and questions are all welcome.</p>
               <Link className="btn btn-primary section-link" href="/contact">
-                Contact me
+                Contact Me
               </Link>
             </div>
           </div>
