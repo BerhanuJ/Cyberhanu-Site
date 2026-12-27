@@ -17,7 +17,7 @@ export default function Contact() {
       <section className="section section-white" aria-label="Ways to reach me">
         <div className="site-shell contact-ways">
           {contactWays.map((way) => (
-            <div key={way.email}>
+            <div key={way.email} data-reveal>
               <h2>{way.label}</h2>
               <p>{way.detail}</p>
               <a
@@ -29,7 +29,7 @@ export default function Contact() {
               </a>
             </div>
           ))}
-          <div className="contact-ways-social">
+          <div className="contact-ways-social" data-reveal>
             <h2>Social</h2>
             <ul className="contact-social">
               {socialLinks.map((link) => (

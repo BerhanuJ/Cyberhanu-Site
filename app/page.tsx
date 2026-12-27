@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowGlow } from "@/components/ArrowGlow";
-import { EncryptionBoard } from "@/components/EncryptionBoard";
 import { HeroVideo } from "@/components/HeroVideo";
 import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
@@ -40,7 +39,7 @@ export default function Home() {
           <ArrowGlow />
           <section className="vision-band" id="vision" aria-label="Vision">
             <div className="site-shell">
-              <p>
+              <p data-reveal>
                 Telling the story of cybersecurity through{" "}
                 <span className="highlight">storytelling and diagrams</span>, one
                 video at a time.
@@ -52,7 +51,7 @@ export default function Home() {
         <section className="section section-white" id="about" aria-labelledby="about-heading">
           <div className="site-shell about-layout">
             <Portrait />
-            <div className="prose">
+            <div className="prose about-panel" data-reveal>
               <h2 id="about-heading">
                 Tech&apos;s most important conversations are getting lost in jargon.
               </h2>
@@ -67,22 +66,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" aria-labelledby="approach-heading">
-          <div className="site-shell approach-layout">
-            <div className="prose">
-              <h2 id="approach-heading">How I break it down</h2>
-              <p>Start with a story, draw it out, then compare it to real life.</p>
-              <Link className="btn btn-primary section-link" href="/about#approach">
-                See how it works
-              </Link>
-            </div>
-            <EncryptionBoard />
-          </div>
-        </section>
-
-        <section className="section section-white" id="watch" aria-labelledby="watch-heading">
+        <section className="section" id="watch" aria-labelledby="watch-heading">
           <div className="site-shell">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <div>
                 <h2 id="watch-heading">Watch</h2>
                 <p className="section-intro">
@@ -93,25 +79,15 @@ export default function Home() {
                 See what&apos;s coming
               </Link>
             </div>
-            <ShortsCarousel />
-          </div>
-        </section>
-
-        <section className="section" id="contact" aria-labelledby="contact-heading">
-          <div className="site-shell contact-layout">
-            <h2 id="contact-heading">Work with me</h2>
-            <div>
-              <p>Speaking, sponsorships, partnerships and questions are all welcome.</p>
-              <Link className="btn btn-primary section-link" href="/contact">
-                Contact Me
-              </Link>
+            <div data-reveal>
+              <ShortsCarousel />
             </div>
           </div>
         </section>
 
         <section className="brew-section glow glow-closing" id="brew" aria-labelledby="brew-heading">
           <ArrowGlow variant="closing" />
-          <div className="site-shell contact-layout">
+          <div className="site-shell contact-layout" data-reveal>
             <h2 id="brew-heading">Get The Cyber&nbsp;Brew in your inbox</h2>
             <div>
               <p>

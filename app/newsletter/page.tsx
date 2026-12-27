@@ -20,7 +20,7 @@ export default function Newsletter() {
       <section className="section section-white" aria-labelledby="sample-heading">
         <div className="site-shell brew-layout">
           <h2 id="sample-heading">Tough terms, explained as you read</h2>
-          <div className="sample-issue">
+          <div className="sample-issue" data-reveal>
             <p className="sample-lead">Hover or tap a term.</p>
             <DefinitionPassage>
               <p className="sample-passage">

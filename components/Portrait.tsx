@@ -3,7 +3,7 @@ import portrait from "@/public/media/berhanu-jacob.jpg";
 
 export function Portrait() {
   return (
-    <figure className="portrait-figure">
+    <figure className="portrait-figure" data-reveal>
       <Image
         className="portrait"
         src={portrait}

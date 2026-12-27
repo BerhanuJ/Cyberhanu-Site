@@ -19,13 +19,15 @@ export default function Blog() {
           <h2 id="posts-heading">Posts</h2>
           <div className="video-grid">
             {posts.map((post, index) => (
-              <article key={index}>
+              <article className="layer-card" key={index} data-reveal>
                 <svg className="format-art post-art" viewBox="0 0 320 180" aria-hidden="true">
                   <path className="art-accent" d="M40 48h150" />
                   <path d="M40 80h240M40 104h240M40 128h160" />
                 </svg>
-                <h3>{post.href ? <Link href={post.href}>{post.title}</Link> : post.title}</h3>
-                {post.summary ? <p>{post.summary}</p> : null}
+                <div className="layer-card-text">
+                  <h3>{post.href ? <Link href={post.href}>{post.title}</Link> : post.title}</h3>
+                  {post.summary ? <p>{post.summary}</p> : null}
+                </div>
               </article>
             ))}
           </div>

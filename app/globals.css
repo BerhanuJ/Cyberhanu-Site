@@ -28,6 +28,7 @@
   --color-field-line: var(--palette-slate);
   --radius-card: 1.25rem;
   --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* Apple devices have Helvetica Neue. Others download Inter, a close match. */
   --font-body: "Helvetica Neue", var(--font-inter), Arial, sans-serif;
 }
@@ -197,6 +198,8 @@ h3 {
   font-weight: 600;
   letter-spacing: -0.03em;
   text-decoration: none;
+  /* Slight upward tilt. */
+  rotate: -5deg;
 }
 
 .nav-desktop {
@@ -262,7 +265,10 @@ h3 {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms var(--ease-out);
 }
 
 .btn-small {
@@ -544,7 +550,6 @@ h3 {
   text-wrap: balance;
 }
 
-.about-layout,
 .approach-layout,
 .club-layout,
 .contact-layout,
@@ -553,13 +558,35 @@ h3 {
   gap: 2.5rem;
 }
 
+/* The photo, with the text panel laid over it. */
 .portrait-figure {
   margin: 0;
-  max-width: 24rem;
+  max-width: 26rem;
+}
+
+.about-panel {
+  --color-button: var(--palette-mist);
+  --color-button-hover: var(--palette-ice);
+  --color-button-ink: var(--palette-navy);
+  --color-focus: var(--palette-mist);
+  position: relative;
+  margin-left: 1.5rem;
+  padding: 2rem 1.5rem;
+  border-radius: 0 0 14px 14px;
+  background: var(--palette-slate);
+  color: var(--palette-mist);
+}
+
+.prose.about-panel p {
+  color: var(--palette-frost);
 }
 
 .portrait-figure figcaption {
-  margin-top: 1rem;
+  position: relative;
+  margin: -3rem 0 0 1.5rem;
+  padding: 1.1rem 1.5rem 1.2rem;
+  border-radius: 14px 14px 0 0;
+  background: #ffffff;
   color: var(--color-ink-muted);
   font-size: 1.1rem;
 }
@@ -573,7 +600,7 @@ h3 {
 
 .portrait {
   display: block;
-  width: 100%;
+  width: calc(100% - 2rem);
   height: auto;
   border-radius: 14px;
 }
@@ -585,6 +612,7 @@ h3 {
   font-size: 1.2rem;
 }
 
+/* The approach list and the drawing (.board) are archived: components/archived/ApproachSection.tsx. */
 .approach-list,
 .video-grid,
 .merch-grid,
@@ -647,6 +675,31 @@ h3 {
 
 .format-art .art-solid {
   fill: var(--color-bg-elevated);
+}
+
+/* Cards with the text laid over the lower part of the artwork. */
+.layer-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.layer-card .format-art {
+  padding-bottom: 1.75rem;
+  margin-bottom: 0;
+  transition: transform 400ms var(--ease-out);
+}
+
+.layer-card-text {
+  position: relative;
+  flex: 1;
+  margin: -1.75rem 0 0 1.5rem;
+  padding: 1.4rem 1.5rem 1.6rem;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px -14px rgba(16, 24, 32, 0.3);
+  transition:
+    box-shadow 400ms var(--ease-out),
+    transform 400ms var(--ease-out);
 }
 
 .post-art {
@@ -1248,6 +1301,112 @@ h3 {
   cursor: pointer;
 }
 
+/* Movement ----------------------------------------------------------------- */
+
+/* Set by components/ScrollReveal.tsx. */
+[data-reveal="waiting"] {
+  opacity: 0;
+  translate: 0 2.5rem;
+}
+
+[data-reveal="shown"] {
+  transition:
+    opacity 700ms ease-out,
+    translate 900ms var(--ease-out);
+}
+
+/* Layers and cards arrive one after another. */
+.about-panel[data-reveal="shown"],
+.layer-card:nth-child(2)[data-reveal="shown"] {
+  transition-delay: 140ms;
+}
+
+.layer-card:nth-child(3)[data-reveal="shown"] {
+  transition-delay: 280ms;
+}
+
+.short-play {
+  transition: scale 250ms var(--ease-out);
+}
+
+.round-button,
+.contact-social a,
+.footer-social a,
+.footer-email {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms var(--ease-out);
+}
+
+/* Only for a mouse: on a touch screen these would stick after a tap. */
+@media (hover: hover) {
+  .btn:hover {
+    box-shadow: 0 10px 22px -10px rgba(16, 24, 32, 0.55);
+    transform: translateY(-2px);
+  }
+
+  .layer-card:hover .format-art {
+    transform: translateY(-4px);
+  }
+
+  .layer-card:hover .layer-card-text {
+    box-shadow: 0 20px 38px -16px rgba(16, 24, 32, 0.42);
+    transform: translateY(-10px);
+  }
+
+  .short-card:hover .short-play {
+    scale: 1.18;
+  }
+}
+
+.btn:active,
+.round-button:active,
+.contact-social a:active,
+.footer-social a:active,
+.footer-email:active {
+  transform: scale(0.96);
+}
+
+.layer-card:active .layer-card-text {
+  transform: translateY(-6px);
+}
+
+.short-card:active .short-play {
+  scale: 0.9;
+}
+
+/* Pages fade into each other. The header is left out, so it stays still. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  z-index: 100;
+  /* Keeps the blurred glass inside the rounded bar. */
+  border-radius: 2.1rem;
+  overflow: clip;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.page-fade),
+::view-transition-new(.page-fade) {
+  animation-duration: 350ms;
+  animation-timing-function: ease;
+}
+
 /* Privacy page and analytics choice ---------------------------------------- */
 
 .policy {
@@ -1377,10 +1536,27 @@ h3 {
     padding: 6.5rem 0;
   }
 
+  /* The panel sits lower than the photo and covers its right edge, clear of the face. */
   .about-layout {
-    grid-template-columns: 0.7fr 1.3fr;
-    gap: 5rem;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 24rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .portrait {
+    width: 100%;
+  }
+
+  .portrait-figure figcaption {
+    margin: 1rem 5.5rem 0 0;
+    padding: 0;
+    background: none;
+  }
+
+  .about-panel {
+    margin: 7rem 0 0 -4.5rem;
+    padding: 4rem;
+    border-radius: 14px;
   }
 
   .video-grid {
@@ -1480,6 +1656,12 @@ main:has(> .glow-closing:last-child) + .site-footer {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
