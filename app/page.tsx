@@ -1,20 +1,16 @@
 import Link from "next/link";
-import { BrandCarousel } from "@/components/BrandCarousel";
+import { ArrowGlow } from "@/components/ArrowGlow";
 import { EncryptionBoard } from "@/components/EncryptionBoard";
 import { HeroVideo } from "@/components/HeroVideo";
-import { PortraitPlaceholder } from "@/components/PlaceholderArt";
+import { PageFrame } from "@/components/PageFrame";
+import { Portrait } from "@/components/Portrait";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
+import { newsletterLink } from "@/lib/site";
 
 export default function Home() {
   return (
-    <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <SiteHeader overDark />
+    <PageFrame overDark>
       <main id="main">
         <section className="hero" id="home" data-under-header aria-labelledby="hero-heading">
           <HeroVideo />
@@ -32,26 +28,30 @@ export default function Home() {
               </h1>
               <div className="hero-actions">
                 <WatchLatestButton />
+                <Link className="btn btn-outline" href={newsletterLink.href}>
+                  {newsletterLink.label}
+                </Link>
               </div>
             </div>
           </div>
         </section>
 
-        <BrandCarousel />
-
-        <section className="vision-band" id="vision" aria-label="Vision">
-          <div className="site-shell">
-            <p>
-              Telling the story of cybersecurity through{" "}
-              <span className="highlight">storytelling and diagrams</span>, one
-              video at a time.
-            </p>
-          </div>
-        </section>
+        <div className="glow glow-home">
+          <ArrowGlow startsBlack />
+          <section className="vision-band" id="vision" aria-label="Vision">
+            <div className="site-shell">
+              <p>
+                Telling the story of cybersecurity through{" "}
+                <span className="highlight">storytelling and diagrams</span>, one
+                video at a time.
+              </p>
+            </div>
+          </section>
+        </div>
 
         <section className="section section-white" id="about" aria-labelledby="about-heading">
           <div className="site-shell about-layout">
-            <PortraitPlaceholder />
+            <Portrait />
             <div className="prose">
               <h2 id="about-heading">
                 Tech&apos;s most important conversations are getting lost in jargon.
@@ -103,7 +103,7 @@ export default function Home() {
             <div>
               <p>Speaking, sponsorships, partnerships and questions are all welcome.</p>
               <Link className="btn btn-primary section-link" href="/contact">
-                Contact me
+                Contact Me
               </Link>
             </div>
           </div>
@@ -124,7 +124,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <SiteFooter />
-    </>
+    </PageFrame>
   );
 }

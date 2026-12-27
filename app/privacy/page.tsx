@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
 import { ConsentReset } from "@/components/ConsentReset";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { PageFrame } from "@/components/PageFrame";
 import { contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy | Cyberhanu",
+  title: "Privacy and Safety Notice | Cyberhanu",
   description: "What this site collects, why, and how to change your choice.",
 };
 
 export default function Privacy() {
   return (
-    <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <SiteHeader />
+    <PageFrame>
       <main id="main" className="section section-white">
         <article className="site-shell prose policy">
-          <h1>Privacy</h1>
+          <h1>Privacy and Safety Notice</h1>
           <p>Last updated December 25, 2026.</p>
 
           <h2>Analytics</h2>
@@ -76,7 +71,6 @@ export default function Privacy() {
           </p>
         </article>
       </main>
-      <SiteFooter />
-    </>
+    </PageFrame>
   );
 }

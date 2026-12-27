@@ -38,6 +38,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Lets Next.js open pages at the top at once, without the smooth scroll.
+      data-scroll-behavior="smooth"
       className={`${familjen.variable} ${fraunces.variable} ${sourceSans.variable} ${gochiHand.variable}`}
     >
       <body>

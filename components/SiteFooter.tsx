@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ConsentReset } from "@/components/ConsentReset";
+import { MenuLink } from "@/components/MenuLink";
 import { SocialIcon } from "@/components/SocialIcon";
 import { contactEmail, navLinks, newsletterLink, socialLinks } from "@/lib/site";
 
@@ -20,7 +20,7 @@ export function SiteFooter() {
             ))}
           </ul>
           <a className="footer-email" href={`mailto:${contactEmail}`}>
-            {contactEmail}
+            Contact Me
           </a>
         </div>
         <nav aria-label="Footer">
@@ -28,7 +28,7 @@ export function SiteFooter() {
           <ul className="footer-links">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href}>{link.label}</Link>
+                <MenuLink href={link.href}>{link.label}</MenuLink>
               </li>
             ))}
           </ul>
@@ -36,15 +36,15 @@ export function SiteFooter() {
         <div>
           <h2>The Cyber Brew</h2>
           <p>The story behind the cybersecurity headlines, in your inbox.</p>
-          <Link className="btn btn-warm footer-join" href={newsletterLink.href}>
-            Join
-          </Link>
+          <MenuLink className="btn btn-warm footer-join" href={newsletterLink.href}>
+            {newsletterLink.label}
+          </MenuLink>
         </div>
       </div>
       <div className="site-shell footer-base">
-        <p>© 2026 Cyberhanu</p>
+        <p>© 2026 Cyberhanu. All rights reserved.</p>
         <p className="footer-legal">
-          <Link href="/privacy">Privacy</Link>
+          <MenuLink href="/privacy">Privacy and Safety Notice</MenuLink>
           <ConsentReset />
         </p>
       </div>
