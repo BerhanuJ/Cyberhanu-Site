@@ -1,31 +1,14 @@
 import type { Metadata } from "next";
-import { Familjen_Grotesk, Fraunces, Gochi_Hand, Source_Sans_3 } from "next/font/google";
+import { Inter } from "next/font/google";
 import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import "./globals.css";
 
-const familjen = Familjen_Grotesk({
+/** Stands in for Helvetica Neue where it isn't installed. Not preloaded, so Apple devices skip the download. */
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-familjen",
+  variable: "--font-inter",
   display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  variable: "--font-source-sans",
-  display: "swap",
-});
-
-const gochiHand = Gochi_Hand({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-gochi",
-  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -40,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // Lets Next.js open pages at the top at once, without the smooth scroll.
       data-scroll-behavior="smooth"
-      className={`${familjen.variable} ${fraunces.variable} ${sourceSans.variable} ${gochiHand.variable}`}
+      className={inter.variable}
     >
       <body>
         {children}

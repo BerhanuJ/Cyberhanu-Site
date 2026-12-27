@@ -22,7 +22,7 @@ export default function Icon() {
           width: "100%",
           height: "100%",
           borderRadius: 20,
-          background: "#141414",
+          background: "#101820",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain img */}
