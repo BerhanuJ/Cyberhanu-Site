@@ -24,8 +24,10 @@ export const socialLinks: { label: SocialNetwork; href: string }[] = [
   { label: "Threads", href: "https://www.threads.com/@cyberhanu" },
 ];
 
+/** The top bar leaves Home out: the name "Cyberhanu" links there. */
+export const homeLink = { href: "/#home", label: "Home" } as const;
+
 export const navLinks = [
-  { href: "/#home", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/watch", label: "Watch" },
   { href: "/blog", label: "Blog" },

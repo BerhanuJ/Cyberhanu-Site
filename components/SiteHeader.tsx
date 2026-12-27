@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { MenuLink } from "@/components/MenuLink";
-import { navLinks, newsletterLink } from "@/lib/site";
+import { homeLink, navLinks, newsletterLink } from "@/lib/site";
 
 /** The dropdown lists the newsletter as a plain link, with Contact last. */
 const menuLinks = [
@@ -39,9 +38,14 @@ export function SiteHeader({ overDark = false }: { overDark?: boolean }) {
   return (
     <header className="site-header" data-solid={solid}>
       <div className="site-shell header-inner">
-        <Link className="wordmark" href="/#home">
+        <MenuLink
+          className="wordmark"
+          href={homeLink.href}
+          aria-label="Cyberhanu, home"
+          onClick={() => setOpen(false)}
+        >
           Cyberhanu
-        </Link>
+        </MenuLink>
         <nav className="nav-desktop" aria-label="Primary">
           {navLinks.map((link) => (
             <MenuLink
@@ -52,10 +56,10 @@ export function SiteHeader({ overDark = false }: { overDark?: boolean }) {
               {link.label}
             </MenuLink>
           ))}
-          <MenuLink className="btn btn-primary btn-small" href={newsletterLink.href}>
-            {newsletterLink.label}
-          </MenuLink>
         </nav>
+        <MenuLink className="btn btn-primary btn-small header-join" href={newsletterLink.href}>
+          {newsletterLink.label}
+        </MenuLink>
         <button
           className="nav-toggle"
           type="button"

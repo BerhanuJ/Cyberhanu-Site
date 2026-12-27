@@ -1,7 +1,7 @@
 import { ConsentReset } from "@/components/ConsentReset";
 import { MenuLink } from "@/components/MenuLink";
 import { SocialIcon } from "@/components/SocialIcon";
-import { contactEmail, navLinks, newsletterLink, socialLinks } from "@/lib/site";
+import { contactEmail, homeLink, navLinks, newsletterLink, socialLinks } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -26,7 +26,7 @@ export function SiteFooter() {
         <nav aria-label="Footer">
           <h2>Explore</h2>
           <ul className="footer-links">
-            {navLinks.map((link) => (
+            {[homeLink, ...navLinks].map((link) => (
               <li key={link.href}>
                 <MenuLink href={link.href}>{link.label}</MenuLink>
               </li>
