@@ -4,9 +4,10 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
+import { QuestionForm } from "@/components/QuestionForm";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
-import { newsletter, newsletterLink, quiz } from "@/lib/site";
+import { canSendQuestions, newsletter, newsletterLink, quiz } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -92,6 +93,16 @@ export default function Home() {
             <div data-reveal>
               <ShortsCarousel />
             </div>
+          </div>
+        </section>
+
+        <section className="question-band" id="ask" aria-labelledby="ask-heading">
+          <div className="site-shell question-layout">
+            <div data-reveal>
+              <h2 id="ask-heading">Got a cybersecurity question?</h2>
+              <p>Send it my way. It might become a future video.</p>
+            </div>
+            <QuestionForm canSend={canSendQuestions()} />
           </div>
         </section>
 
