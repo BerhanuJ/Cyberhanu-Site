@@ -14,7 +14,7 @@ export default function Privacy() {
       <main id="main" className="section section-white">
         <article className="site-shell prose policy">
           <h1>Privacy and Safety Notice</h1>
-          <p>Last updated December 25, 2026.</p>
+          <p>Last updated December 28, 2026.</p>
 
           <h2>Analytics</h2>
           <p>
@@ -63,6 +63,16 @@ export default function Privacy() {
           <p>
             The CyberBrew signup isn&apos;t open yet. The form doesn&apos;t send
             or save your email address.
+          </p>
+
+          <h2>Security hygiene quiz</h2>
+          <p>
+            Your answers and score stay in the page while it&apos;s open. This
+            site doesn&apos;t save them. If you accept analytics, the quiz text
+            is hidden from Microsoft Clarity&apos;s recordings, but Clarity and
+            Google can still see that you visited the page and clicked on it.
+            Emailed results aren&apos;t available yet, and that form
+            doesn&apos;t send or save your email address.
           </p>
 
           <h2>Questions</h2>

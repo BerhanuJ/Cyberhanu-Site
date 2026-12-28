@@ -1827,7 +1827,7 @@ h3 {
   }
 
   .resource-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .video-grid {
@@ -1886,6 +1886,206 @@ h3 {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Security hygiene quiz ----------------------------------------------------- */
+
+/* Home: the question on navy, with the button beside it. */
+.quiz-band {
+  --color-button: var(--palette-royal);
+  --color-button-hover: var(--palette-slate);
+  --color-button-ink: #ffffff;
+  --color-focus: var(--palette-mist);
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  background: var(--palette-navy);
+  color: var(--palette-mist);
+}
+
+.quiz-band-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 4rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quiz-band p {
+  max-width: 34rem;
+  margin: 0.9rem 0 0;
+  color: var(--palette-ice);
+  font-size: 1.2rem;
+}
+
+/* The card laps over the bright end of the page's opening section. */
+.quiz-section {
+  display: flow-root;
+  padding-bottom: 4rem;
+  background: var(--palette-mist);
+}
+
+.quiz-card {
+  position: relative;
+  max-width: 48rem;
+  margin: calc(-1 * clamp(9rem, 17vw, 14rem)) auto 0;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  box-shadow: 0 24px 60px -24px rgba(16, 24, 32, 0.45);
+}
+
+.quiz-card h2 {
+  margin-top: 1.75rem;
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  line-height: 1.22;
+}
+
+.quiz-card h2:focus {
+  outline: none;
+}
+
+.quiz-card h3 {
+  margin-top: 2.75rem;
+}
+
+.quiz-count {
+  margin: 0 0 0.75rem;
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+
+.quiz-bar {
+  display: block;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--palette-frost);
+}
+
+.quiz-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--palette-royal);
+  transition: width 350ms var(--ease-out);
+}
+
+.quiz-options,
+.quiz-fixes,
+.quiz-areas {
+  display: grid;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-options {
+  gap: 0.75rem;
+}
+
+.quiz-options button {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.25rem;
+  border: 1.5px solid var(--palette-slate);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--color-ink);
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.quiz-options button[aria-pressed="true"] {
+  border-color: var(--palette-royal);
+  box-shadow: inset 0 0 0 1.5px var(--palette-royal);
+}
+
+.quiz-options button:active {
+  background: var(--palette-frost);
+}
+
+@media (hover: hover) {
+  .quiz-options button:hover {
+    border-color: var(--palette-royal);
+    background: var(--palette-mist);
+  }
+}
+
+.quiz-score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+}
+
+.quiz-score > div {
+  flex: 1 1 16rem;
+}
+
+.quiz-score h2 {
+  margin-top: 0;
+}
+
+.quiz-score p {
+  margin: 0.5rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.quiz-score .quiz-percent {
+  margin: 0;
+  color: var(--palette-royal);
+  font-size: clamp(4.5rem, 14vw, 7rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.quiz-fixes {
+  gap: 1.25rem;
+}
+
+.quiz-fixes li {
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--palette-royal);
+}
+
+.quiz-fixes p {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.quiz-areas {
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.quiz-areas li {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 3rem;
+  gap: 1rem;
+  align-items: center;
+}
+
+.quiz-areas li > :last-child {
+  text-align: right;
+}
+
+.quiz-note {
+  max-width: 48rem;
+  margin: 1.5rem auto 0;
+  color: var(--color-ink-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 @media (prefers-reduced-motion: reduce) {

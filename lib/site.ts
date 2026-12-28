@@ -40,6 +40,7 @@ export const resourcesLink: NavLink = {
   children: [
     { href: "/blog", label: "Blog" },
     { href: "/newsletter", label: "Newsletter" },
+    { href: "/quiz", label: "Security Quiz" },
   ],
 };
 
@@ -54,6 +55,11 @@ export const newsletter = {
   name: "The CyberBrew",
   description:
     "BJ’s personal tips and tricks, best practices, and the cybersecurity news and advancements worth knowing.",
+} as const;
+
+export const quiz = {
+  question: "How good is your security hygiene?",
+  description: "Answer 10 quick questions and get a score from 0 to 100%, with the fixes to make first.",
 } as const;
 
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;
