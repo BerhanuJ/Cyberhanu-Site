@@ -62,4 +62,7 @@ export const quiz = {
   description: "Answer 10 quick questions and get a score from 0 to 100%, with the fixes to make first.",
 } as const;
 
+/** Emailed results need a Resend key. Set RESEND_API_KEY in Vercel, then redeploy. */
+export const canEmailResults = () => Boolean(process.env.RESEND_API_KEY);
+
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;

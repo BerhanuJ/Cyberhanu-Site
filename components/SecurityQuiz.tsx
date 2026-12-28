@@ -5,10 +5,10 @@ import { QuizResultsForm } from "@/components/QuizResultsForm";
 import { quizQuestions, scoreQuiz, type QuizAnswers } from "@/lib/quiz";
 
 /**
- * One question at a time, then the score. Answers stay in the page: nothing is stored or
- * sent, and the mask attribute keeps the text out of Clarity's session replays.
+ * One question at a time, then the score. Answers stay in the page unless the visitor
+ * asks for the results by email. The mask attribute keeps the text out of Clarity's replays.
  */
-export function SecurityQuiz() {
+export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const heading = useRef<HTMLHeadingElement>(null);
@@ -39,7 +39,7 @@ export function SecurityQuiz() {
           </div>
         </div>
 
-        <QuizResultsForm />
+        <QuizResultsForm answers={answers} canEmail={canEmail} />
 
         {fixes.length > 0 ? (
           <>
