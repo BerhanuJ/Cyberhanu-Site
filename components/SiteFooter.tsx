@@ -2,11 +2,9 @@ import { ConsentReset } from "@/components/ConsentReset";
 import { MenuLink } from "@/components/MenuLink";
 import { SocialIcon } from "@/components/SocialIcon";
 import {
-  contactEmail,
   homeLink,
   legalLinks,
   navLinks,
-  newsletterLink,
   resourcesLink,
   socialLinks,
 } from "@/lib/site";
@@ -28,14 +26,15 @@ export function SiteFooter() {
             </MenuLink>
           </p>
           <p>Cybersecurity, AI and emerging technologies, told as stories.</p>
-          <div className="footer-actions">
-            <MenuLink className="btn btn-warm btn-small" href={newsletterLink.href}>
-              {newsletterLink.label}
-            </MenuLink>
-            <a className="footer-email" href={`mailto:${contactEmail}`}>
-              Contact Me
-            </a>
-          </div>
+          <ul className="footer-social">
+            {socialLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
+                  <SocialIcon network={link.label} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={`Footer, ${column.title}`}>
@@ -57,15 +56,6 @@ export function SiteFooter() {
       </div>
       <div className="site-shell footer-base">
         <p>© 2026 Cyberhanu. All rights reserved.</p>
-        <ul className="footer-social">
-          {socialLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
-                <SocialIcon network={link.label} />
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </footer>
   );
