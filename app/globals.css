@@ -2019,28 +2019,16 @@ h3 {
   align-items: start;
 }
 
-.quiz-eyebrow {
-  margin: 0 0 1rem;
-  color: var(--palette-ice);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .quiz-hero h1 {
   /* Keeps the tilted block on one line. */
   font-size: clamp(1.9rem, 9.8vw, 4.1rem);
+  line-height: 1.14;
   font-weight: 600;
 }
 
-/* Same white, tilted block as the name tag on Home. */
-.quiz-mark {
-  display: table;
-  margin-top: 0.18em;
-  padding: 0.08em 0.24em 0.16em;
-  rotate: -2deg;
-  background: #ffffff;
-  color: var(--palette-navy);
+/* Keeps the label off the letters above it. */
+.quiz-hero .title-label {
+  margin-top: 0.14em;
 }
 
 .quiz-hero .page-intro {
