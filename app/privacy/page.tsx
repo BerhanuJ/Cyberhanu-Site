@@ -61,7 +61,7 @@ export default function Privacy() {
 
           <h2>Newsletter</h2>
           <p>
-            The Cyber Brew signup isn&apos;t open yet. The form doesn&apos;t send
+            The CyberBrew signup isn&apos;t open yet. The form doesn&apos;t send
             or save your email address.
           </p>
 

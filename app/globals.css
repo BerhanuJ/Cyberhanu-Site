@@ -1104,6 +1104,40 @@ h3 {
   font-weight: 600;
 }
 
+/* Home: name and description on the left, the signup on the right. */
+.signup-band {
+  display: grid;
+  gap: 2rem;
+}
+
+.signup-band h2 + p {
+  max-width: 32rem;
+  margin: 1rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 1.2rem;
+}
+
+.signup-band .newsletter-form {
+  margin-top: 0;
+}
+
+.signup-band .newsletter-row input {
+  background: var(--palette-mist);
+  color: var(--palette-navy);
+}
+
+.signup-band .newsletter-row input::placeholder {
+  color: var(--palette-slate);
+}
+
+@media (min-width: 900px) {
+  .signup-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+    align-items: center;
+  }
+}
+
 .sample-issue {
   background: var(--color-bg-elevated);
   border: 1px solid var(--color-line);

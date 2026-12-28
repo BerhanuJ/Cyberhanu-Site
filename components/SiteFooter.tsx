@@ -34,7 +34,7 @@ export function SiteFooter() {
           </ul>
         </nav>
         <div>
-          <h2>The Cyber Brew</h2>
+          <h2>The CyberBrew</h2>
           <p>The story behind the cybersecurity headlines, in your inbox.</p>
           <MenuLink className="btn btn-warm footer-join" href={newsletterLink.href}>
             {newsletterLink.label}

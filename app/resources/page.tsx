@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SitePage } from "@/components/SitePage";
+import { newsletter } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resources | Cyberhanu",
-  description: "The Cyberhanu blog and The Cyber Brew newsletter, in one place.",
+  description: "The Cyberhanu blog and The CyberBrew newsletter, in one place.",
 };
 
 export default function Resources() {
@@ -36,8 +37,7 @@ export default function Resources() {
             <div className="layer-card-text">
               <h2>Newsletter</h2>
               <p>
-                The Cyber Brew is a cybersecurity newsletter for people who want
-                the story behind the headline.
+                {newsletter.name}: {newsletter.description}
               </p>
               <Link className="btn btn-primary section-link" href="/newsletter">
                 Join Newsletter

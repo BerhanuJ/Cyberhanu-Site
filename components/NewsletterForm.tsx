@@ -30,7 +30,7 @@ export function NewsletterForm() {
           required
         />
         <button className="btn btn-warm" type="submit">
-          Subscribe
+          Sign Up
         </button>
       </div>
       <p className="form-note" id="brew-note">

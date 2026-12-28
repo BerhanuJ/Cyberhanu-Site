@@ -50,4 +50,10 @@ export const navLinks: NavLink[] = [
   { href: "/contact", label: "Contact" },
 ];
 
+export const newsletter = {
+  name: "The CyberBrew",
+  description:
+    "BJ’s personal tips and tricks, best practices, and the cybersecurity news and advancements worth knowing.",
+} as const;
+
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;

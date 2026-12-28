@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowGlow } from "@/components/ArrowGlow";
 import { HeroVideo } from "@/components/HeroVideo";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
-import { newsletterLink } from "@/lib/site";
+import { newsletter, newsletterLink } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -87,17 +88,12 @@ export default function Home() {
 
         <section className="brew-section glow glow-closing" id="brew" aria-labelledby="brew-heading">
           <ArrowGlow variant="closing" />
-          <div className="site-shell contact-layout" data-reveal>
-            <h2 id="brew-heading">Get The Cyber&nbsp;Brew in your inbox</h2>
+          <div className="site-shell signup-band" data-reveal>
             <div>
-              <p>
-                A cybersecurity newsletter for people who want the story behind
-                the headline.
-              </p>
-              <Link className="btn btn-primary section-link" href="/newsletter">
-                Join Newsletter
-              </Link>
+              <h2 id="brew-heading">{newsletter.name}</h2>
+              <p>{newsletter.description}</p>
             </div>
+            <NewsletterForm />
           </div>
         </section>
       </main>
