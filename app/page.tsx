@@ -50,20 +50,21 @@ export default function Home() {
         </div>
 
         <section className="section section-white" id="about" aria-labelledby="about-heading">
-          <div className="site-shell about-layout">
-            <Portrait />
-            <div className="prose about-panel" data-reveal>
-              <h2 id="about-heading">
-                Tech&apos;s most important conversations are getting lost in jargon.
-              </h2>
+          <div className="site-shell meet-layout">
+            <div className="prose" data-reveal>
+              <h2 id="about-heading">Meet Berhanu</h2>
               <p>
                 I&apos;m Berhanu Jacob, BJ for short. I work in cybersecurity,
                 and I grew up in Sacramento.
               </p>
-              <Link className="btn btn-primary section-link" href="/about">
-                More about me
+              <p>
+                Tech&apos;s most important conversations are getting lost in jargon.
+              </p>
+              <Link className="btn btn-royal section-link" href="/about">
+                Read My Story
               </Link>
             </div>
+            <Portrait />
           </div>
         </section>
 

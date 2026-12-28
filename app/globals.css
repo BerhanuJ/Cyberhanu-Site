@@ -1657,6 +1657,344 @@ h3 {
   animation-timing-function: ease;
 }
 
+/* Home: Meet Berhanu, and the About page ------------------------------------ */
+
+.btn-royal {
+  background: var(--palette-royal);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.btn-royal:hover {
+  background: var(--palette-navy);
+}
+
+.meet-layout {
+  display: grid;
+  gap: 3rem;
+}
+
+.meet-layout h2 {
+  font-size: clamp(3rem, 8.5vw, 6.25rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* The photo leans, with a royal blue block behind it. */
+.meet-layout .portrait {
+  width: calc(100% - 1.25rem);
+  rotate: 2deg;
+  box-shadow: 1.1rem 1.1rem 0 var(--palette-royal);
+}
+
+.meet-layout .portrait-figure figcaption {
+  width: fit-content;
+  margin: -2.5rem 0 0;
+  padding: 1.1rem 1.5rem 1.2rem;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px -14px rgba(16, 24, 32, 0.45);
+}
+
+/* Words BJ still has to supply. */
+.placeholder {
+  padding: 1.25rem;
+  border: 2px dashed currentColor;
+  border-radius: 12px;
+}
+
+.placeholder-tag {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--palette-navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.section-white .placeholder-tag {
+  background: var(--palette-navy);
+  color: #ffffff;
+}
+
+.note-card {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.note-card .placeholder {
+  margin-top: 1.5rem;
+}
+
+.note-card .placeholder-tag {
+  background: var(--palette-navy);
+  color: #ffffff;
+}
+
+.note-card p {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+.note-card .placeholder p:last-child {
+  margin-bottom: 0;
+}
+
+.note-card .note-sign {
+  margin: 1.5rem 0 0;
+  color: var(--palette-royal);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.center-head {
+  max-width: 46rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.center-head .section-intro {
+  margin-inline: auto;
+}
+
+.center-head .placeholder {
+  margin-top: 1.75rem;
+}
+
+.mission {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.story-section {
+  color-scheme: dark;
+  --color-ink: var(--palette-mist);
+  --color-ink-muted: var(--palette-ice);
+  --color-focus: var(--palette-mist);
+  background: var(--palette-navy);
+  color: var(--color-ink);
+}
+
+.story {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.story-tabs {
+  position: relative;
+  display: flex;
+  gap: 0.6rem;
+  /* Room for the focus ring inside the scrolling row. */
+  margin: 0 -0.5rem 1rem;
+  padding: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.story-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Centers the row when it fits, and still lets it scroll from the start when it doesn't. */
+.story-tabs button:first-child {
+  margin-left: auto;
+}
+
+.story-tabs button:last-child {
+  margin-right: auto;
+}
+
+.story-tabs button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.15rem;
+  border: 1.5px solid var(--palette-ice);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.story-tabs button[aria-selected="true"] {
+  border-color: var(--palette-mist);
+  background: var(--palette-mist);
+  color: var(--palette-navy);
+}
+
+.story-card {
+  --color-button: #ffffff;
+  --color-button-hover: var(--palette-ice);
+  --color-button-ink: var(--palette-navy);
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.story-panels {
+  display: grid;
+}
+
+.story-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 0.75rem;
+}
+
+.story-panel[data-current="true"] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 300ms ease,
+    translate 400ms var(--ease-out);
+}
+
+.story-panel h3 {
+  font-size: clamp(1.8rem, 4.5vw, 2.75rem);
+}
+
+.story-panel p {
+  margin: 0.75rem 0 0;
+  max-width: 38rem;
+  font-size: 1.2rem;
+}
+
+.story-panel .story-when {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.story-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.story-controls .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+.why-grid,
+.follow-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.75rem;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px -14px rgba(16, 24, 32, 0.3);
+}
+
+.why-grid p {
+  margin: 0.6rem 0 1.25rem;
+  color: var(--color-ink-muted);
+  font-size: 1.1rem;
+}
+
+.why-grid a,
+.why-soon {
+  margin-top: auto;
+  font-weight: 700;
+}
+
+.why-grid a {
+  color: var(--palette-royal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.why-soon {
+  color: var(--color-ink-muted);
+}
+
+.follow-grid a {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: 14px;
+  background: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.follow-grid svg {
+  flex: none;
+  color: var(--palette-royal);
+}
+
+@media (hover: hover) {
+  .story-tabs button:not([aria-selected="true"]):hover {
+    background: var(--palette-slate);
+  }
+
+  .follow-grid a:hover {
+    background: var(--palette-royal);
+    color: #ffffff;
+  }
+
+  .follow-grid a:hover svg {
+    color: #ffffff;
+  }
+}
+
+@media (min-width: 700px) {
+  .why-grid,
+  .follow-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .story-card,
+  .note-card {
+    padding: 2.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .meet-layout {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    gap: 4rem;
+    align-items: center;
+  }
+}
+
 /* Privacy page and analytics choice ---------------------------------------- */
 
 .policy {
