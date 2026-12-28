@@ -191,6 +191,7 @@ h3 {
 }
 
 .wordmark {
+  --wordmark-hover: var(--palette-steel);
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -199,7 +200,31 @@ h3 {
   letter-spacing: -0.03em;
   text-decoration: none;
   /* Slight upward tilt. */
+  position: relative;
   rotate: -2deg;
+  transition: color 200ms ease;
+}
+
+.wordmark::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.1rem;
+  left: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 220ms var(--ease-out);
+}
+
+.wordmark:focus-visible {
+  color: var(--wordmark-hover);
+}
+
+.wordmark:focus-visible::after {
+  scale: 1;
 }
 
 .nav-desktop {
@@ -1488,6 +1513,14 @@ h3 {
 
 /* Only for a mouse: on a touch screen these would stick after a tap. */
 @media (hover: hover) {
+  .wordmark:hover {
+    color: var(--wordmark-hover);
+  }
+
+  .wordmark:hover::after {
+    scale: 1;
+  }
+
   .btn:hover {
     box-shadow: 0 10px 22px -10px rgba(16, 24, 32, 0.55);
     transform: translateY(-2px);
