@@ -50,7 +50,7 @@ export default function Resources() {
               <path className="art-accent" d="M138 88l16 16 30-32" />
             </svg>
             <div className="layer-card-text">
-              <h2>Security Quiz</h2>
+              <h2>Security Hygiene Quiz</h2>
               <p>
                 {quiz.question} {quiz.description}
               </p>

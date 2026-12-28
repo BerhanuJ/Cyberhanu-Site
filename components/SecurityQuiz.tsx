@@ -19,7 +19,10 @@ export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
     if (shownStep.current === step) return;
     shownStep.current = step;
     heading.current?.focus({ preventScroll: true });
-    heading.current?.closest(".quiz-card")?.scrollIntoView({ block: "start" });
+    // Leave the page still while the top of the card is in comfortable view.
+    const card = heading.current?.closest(".quiz-card");
+    const top = card?.getBoundingClientRect().top ?? 0;
+    if (top < 90 || top > window.innerHeight * 0.4) card?.scrollIntoView({ block: "start" });
   }, [step]);
 
   const total = quizQuestions.length;
@@ -83,38 +86,52 @@ export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
   }
 
   const current = quizQuestions[step];
+  const chosen = answers[current.id];
   return (
-    <div className="quiz-card" data-clarity-mask="true">
+    <form
+      className="quiz-card"
+      data-clarity-mask="true"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (chosen !== undefined) setStep(step + 1);
+      }}
+    >
+      <div className="quiz-bar quiz-progress" aria-hidden="true">
+        <span style={{ width: `${(step / total) * 100}%` }} />
+      </div>
       <p className="quiz-count">
         Question {step + 1} of {total}
       </p>
-      <div className="quiz-bar" aria-hidden="true">
-        <span style={{ width: `${(step / total) * 100}%` }} />
-      </div>
-      <h2 ref={heading} tabIndex={-1}>
+      <p className="quiz-topic">{current.topic}</p>
+      <h2 id="quiz-question" ref={heading} tabIndex={-1}>
         {current.question}
       </h2>
-      <ul className="quiz-options">
+      <div className="quiz-options" role="radiogroup" aria-labelledby="quiz-question">
         {current.options.map((option, index) => (
-          <li key={option.label}>
-            <button
-              type="button"
-              aria-pressed={answers[current.id] === index}
-              onClick={() => {
-                setAnswers({ ...answers, [current.id]: index });
-                setStep(step + 1);
-              }}
-            >
-              {option.label}
-            </button>
-          </li>
+          <label key={`${current.id}-${index}`}>
+            <input
+              type="radio"
+              name={current.id}
+              checked={chosen === index}
+              onChange={() => setAnswers({ ...answers, [current.id]: index })}
+            />
+            <span>{option.label}</span>
+          </label>
         ))}
-      </ul>
-      {step > 0 ? (
-        <button className="link-button" type="button" onClick={() => setStep(step - 1)}>
-          Previous question
+      </div>
+      <div className="quiz-steps">
+        <button
+          className="btn quiz-back"
+          type="button"
+          disabled={step === 0}
+          onClick={() => setStep(step - 1)}
+        >
+          Back
         </button>
-      ) : null}
-    </div>
+        <button className="btn btn-primary quiz-next" type="submit" disabled={chosen === undefined}>
+          {step === total - 1 ? "See my score" : "Next"}
+        </button>
+      </div>
+    </form>
   );
 }

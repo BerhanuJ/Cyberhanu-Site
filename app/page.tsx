@@ -68,11 +68,8 @@ export default function Home() {
         </section>
 
         <section className="quiz-band" id="quiz" aria-labelledby="quiz-heading">
-          <div className="site-shell quiz-band-inner" data-reveal>
-            <div>
-              <h2 id="quiz-heading">{quiz.question}</h2>
-              <p>{quiz.description}</p>
-            </div>
+          <div className="site-shell quiz-band-inner">
+            <h2 id="quiz-heading">{quiz.question}</h2>
             <Link className="btn btn-primary" href="/quiz">
               Take the quiz
             </Link>

@@ -40,7 +40,7 @@ export const resourcesLink: NavLink = {
   children: [
     { href: "/blog", label: "Blog" },
     { href: "/newsletter", label: "Newsletter" },
-    { href: "/quiz", label: "Security Quiz" },
+    { href: "/quiz", label: "Security Hygiene Quiz" },
   ],
 };
 
