@@ -1,4 +1,3 @@
-import { ConsentReset } from "@/components/ConsentReset";
 import { MenuLink } from "@/components/MenuLink";
 import { SocialIcon } from "@/components/SocialIcon";
 import {
@@ -45,11 +44,6 @@ export function SiteFooter() {
                   <MenuLink href={link.href}>{link.label}</MenuLink>
                 </li>
               ))}
-              {column.links === legalLinks ? (
-                <li>
-                  <ConsentReset />
-                </li>
-              ) : null}
             </ul>
           </nav>
         ))}
