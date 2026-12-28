@@ -603,8 +603,73 @@ h3 {
   line-height: 1.5;
 }
 
-.page-hero .newsletter-form {
-  max-width: 34rem;
+.page-detail {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--palette-ice);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Part of a title on a tilted royal blue label. */
+.title-label {
+  display: inline-block;
+  padding: 0.02em 0.16em 0.08em;
+  rotate: -2deg;
+  background: var(--palette-royal);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* An opening section with a light card beside the title. */
+.page-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.page-hero .page-split h1 {
+  font-size: clamp(2.2rem, 11vw, 3.25rem);
+  line-height: 1.14;
+}
+
+.hero-card {
+  color-scheme: light;
+  --color-ink: var(--palette-navy);
+  --color-ink-muted: var(--palette-slate);
+  --color-button: var(--palette-royal);
+  --color-button-hover: var(--palette-navy);
+  --color-button-ink: #ffffff;
+  --color-focus: var(--palette-royal);
+  --color-field-line: var(--palette-slate);
+  padding: clamp(2rem, 5vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: var(--radius-card);
+  background: var(--palette-mist);
+  box-shadow: 0 28px 60px -24px rgba(16, 24, 32, 0.7);
+  color: var(--color-ink);
+}
+
+.hero-card h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  line-height: 1.2;
+}
+
+@media (min-width: 900px) {
+  .page-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .page-hero .page-split h1 {
+    font-size: clamp(2.9rem, 5.4vw, 4.5rem);
+  }
 }
 
 .section-link {
@@ -1075,25 +1140,14 @@ h3 {
 
 /* Newsletter --------------------------------------------------------------- */
 
-.newsletter-form {
-  margin-top: 1.75rem;
-}
-
 .newsletter-form label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 600;
 }
 
-.newsletter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.newsletter-row input {
-  flex: 1 1 14rem;
-  min-width: 0;
+.newsletter-form input {
+  width: 100%;
   min-height: 3rem;
   border: 1px solid var(--color-field-line);
   border-radius: var(--radius-pill);
@@ -1103,8 +1157,41 @@ h3 {
   color: var(--palette-navy);
 }
 
-.newsletter-row input::placeholder {
+.newsletter-form input::placeholder {
   color: var(--palette-slate);
+}
+
+.newsletter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.65rem;
+}
+
+.newsletter-strip > div {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.newsletter-strip .form-note {
+  flex-basis: 100%;
+}
+
+.newsletter-card {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.newsletter-card input {
+  background: #ffffff;
+}
+
+.newsletter-card .btn {
+  margin-top: 0.25rem;
+}
+
+.newsletter-card .form-note {
+  margin: 0;
 }
 
 .form-note {
@@ -1142,10 +1229,6 @@ h3 {
   max-width: 34rem;
   margin: 0.4rem 0 0;
   line-height: 1.5;
-}
-
-.signup-strip .newsletter-form {
-  margin-top: 0;
 }
 
 /* The placeholder shows the same words, so the label is for screen readers here. */

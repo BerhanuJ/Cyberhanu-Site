@@ -101,7 +101,7 @@ export default function Home() {
               <h2 id="brew-heading">{newsletter.name}</h2>
               <p>{newsletter.description}</p>
             </div>
-            <NewsletterForm placeholder="Email address" />
+            <NewsletterForm layout="strip" />
           </div>
         </section>
       </main>
