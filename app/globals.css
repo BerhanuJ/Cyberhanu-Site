@@ -248,8 +248,17 @@ h3 {
   align-items: center;
 }
 
+/* The one royal blue button in the top bar. On hover it flips, like the name. */
 .site-header .header-join {
+  --color-button: var(--palette-royal);
+  --color-button-ink: #ffffff;
+  --color-button-hover: var(--palette-mist);
   display: none;
+  font-weight: 700;
+}
+
+.site-header .header-join:hover {
+  color: var(--palette-royal);
 }
 
 .nav-item {
