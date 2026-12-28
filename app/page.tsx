@@ -86,14 +86,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="brew-section glow glow-closing" id="brew" aria-labelledby="brew-heading">
-          <ArrowGlow variant="closing" />
-          <div className="site-shell signup-band" data-reveal>
+        <section className="signup-strip" id="brew" aria-labelledby="brew-heading">
+          <div className="site-shell signup-strip-inner">
             <div>
               <h2 id="brew-heading">{newsletter.name}</h2>
               <p>{newsletter.description}</p>
             </div>
-            <NewsletterForm />
+            <NewsletterForm placeholder="Email address" />
           </div>
         </section>
       </main>

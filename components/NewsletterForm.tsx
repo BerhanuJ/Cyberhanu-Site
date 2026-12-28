@@ -2,7 +2,7 @@
 
 import { type FormEvent, useState } from "react";
 
-export function NewsletterForm() {
+export function NewsletterForm({ placeholder = "you@example.com" }: { placeholder?: string }) {
   const [status, setStatus] = useState<string | null>(null);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -10,7 +10,7 @@ export function NewsletterForm() {
     const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
     setStatus(
       email.includes("@")
-        ? "Signups aren't open yet, so your email was not saved. Check back soon."
+        ? "Signups aren’t open yet, so your email was not saved. Check back soon."
         : "Enter an email address, like you@example.com.",
     );
   }
@@ -25,7 +25,7 @@ export function NewsletterForm() {
           type="email"
           autoComplete="email"
           inputMode="email"
-          placeholder="you@example.com"
+          placeholder={placeholder}
           aria-describedby="brew-note"
           required
         />
@@ -33,11 +33,8 @@ export function NewsletterForm() {
           Sign Up
         </button>
       </div>
-      <p className="form-note" id="brew-note">
-        Signups open soon. This form doesn&apos;t save emails yet.
-      </p>
-      <p className="form-status" role="status">
-        {status}
+      <p className="form-note" id="brew-note" role="status">
+        {status ?? "Signups open soon. This form doesn’t save emails yet."}
       </p>
     </form>
   );
