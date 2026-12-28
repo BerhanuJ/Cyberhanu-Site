@@ -57,3 +57,8 @@ export const newsletter = {
 } as const;
 
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;
+
+export const legalLinks: NavLink[] = [
+  { href: "/terms", label: "Terms of Service" },
+  { href: "/privacy", label: "Privacy Policy" },
+];
