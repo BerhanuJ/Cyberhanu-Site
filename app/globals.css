@@ -10,6 +10,13 @@
   --palette-slate: #354b60;
   --palette-royal: #0000ff;
   --palette-ice: #b8d0de;
+
+  /* The jumping buttons' solid black 3D shadow. Black fades into navy, so there it gets a thin pale edge. */
+  --shadow-3d: 5px 5px 0 #000000;
+  --shadow-3d-pressed: 2px 2px 0 #000000;
+  --shadow-3d-on-navy: 5px 5px 0 #000000, 5px 5px 0 1.5px var(--palette-ice);
+  --shadow-3d-on-navy-pressed: 2px 2px 0 #000000, 2px 2px 0 1.5px var(--palette-ice);
+
   --palette-mist: #f0f5f7;
   /* Between ice and mist, for tinted sections. */
   --palette-frost: #dae6ed;
@@ -26,6 +33,7 @@
   --color-button-ink: var(--palette-mist);
   --color-focus: var(--palette-slate);
   --color-field-line: var(--palette-slate);
+  --moving-line-height: clamp(3.25rem, 5vw, 4.25rem);
   --radius-card: 1.25rem;
   --radius-pill: 999px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -460,6 +468,50 @@ h3 {
   background: var(--color-button-hover);
 }
 
+/* Royal blue with a solid 3D shadow and a small jump every 5 seconds. */
+.btn.btn-jump {
+  background: var(--palette-royal);
+  box-shadow: var(--shadow-3d-on-navy);
+  color: #ffffff;
+  font-weight: 700;
+  animation: quiz-nudge 5s linear -1.25s infinite;
+}
+
+/* Holds still for anyone about to press it. */
+.btn.btn-jump:hover,
+.btn.btn-jump:focus-visible,
+.btn.btn-jump:active {
+  animation: none;
+}
+
+.btn.btn-jump:hover {
+  background: var(--palette-slate);
+  box-shadow: var(--shadow-3d-on-navy);
+}
+
+/* Pressing pushes the button down onto its shadow. */
+.btn.btn-jump:active {
+  box-shadow: var(--shadow-3d-on-navy-pressed);
+  transform: translate(3px, 3px);
+}
+
+/* The jump, in the last 0.4 seconds of every 5. */
+@keyframes quiz-nudge {
+  0%,
+  92%,
+  100% {
+    translate: 0 0;
+  }
+
+  94% {
+    translate: 3px 3px;
+  }
+
+  97% {
+    translate: -3px -3px;
+  }
+}
+
 .btn-outline {
   border-color: rgba(240, 245, 247, 0.55);
   color: var(--color-ink);
@@ -476,8 +528,9 @@ h3 {
   position: relative;
   display: grid;
   align-items: end;
-  min-height: 100vh;
-  min-height: 100svh;
+  /* Leaves room for the moving line at the bottom of the first screen. */
+  min-height: calc(100vh - var(--moving-line-height));
+  min-height: calc(100svh - var(--moving-line-height));
   padding: 7rem 0 3rem;
   background: var(--color-bg);
   color: var(--color-ink);
@@ -527,6 +580,60 @@ h3 {
 .hero-copy {
   position: relative;
   z-index: 1;
+}
+
+/* Home: one line that repeats and slides under the video. */
+.moving-line {
+  display: flex;
+  align-items: center;
+  height: var(--moving-line-height);
+  overflow: hidden;
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.moving-line p {
+  display: flex;
+  flex: none;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  animation: moving-line 80s linear infinite;
+}
+
+.moving-line span {
+  display: inline-flex;
+  flex: none;
+  gap: 0.9em;
+  align-items: center;
+  padding-right: 0.9em;
+}
+
+.moving-line svg {
+  width: 0.85em;
+  height: 0.85em;
+  fill: var(--palette-ice);
+}
+
+.moving-line path {
+  fill: none;
+  stroke: var(--palette-ice);
+  stroke-width: 2.75;
+}
+
+@media (hover: hover) {
+  .moving-line:hover p {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes moving-line {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .brew-layout > * {
@@ -1991,6 +2098,7 @@ h3 {
   font-weight: 700;
   /* Still for reduced motion, like every animation here. */
   animation: quiz-nudge 5s linear infinite;
+  box-shadow: var(--shadow-3d);
 }
 
 /* Holds still for anyone about to press it. */
@@ -1998,6 +2106,12 @@ h3 {
 .quiz-band .btn:focus-visible,
 .quiz-band .btn:active {
   animation: none;
+}
+
+/* Pressing pushes the button down onto its shadow. */
+.quiz-band .btn:active {
+  box-shadow: var(--shadow-3d-pressed);
+  transform: translate(3px, 3px);
 }
 
 /* A small jump in the last 0.4 seconds of every 5. */
@@ -2367,19 +2481,6 @@ h3 {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-  }
-}
-
-/* Keeps both hero buttons on one row, so the text doesn't climb over the person. */
-@media (max-width: 479px) {
-  .hero .hero-actions {
-    gap: 0.5rem;
-  }
-
-  .hero .btn {
-    padding-inline: 0.75rem;
-    font-size: min(1em, 3.9vw);
-    white-space: nowrap;
   }
 }
 

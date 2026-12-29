@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowGlow } from "@/components/ArrowGlow";
 import { HeroVideo } from "@/components/HeroVideo";
+import { MovingLine } from "@/components/MovingLine";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
-import { newsletter, newsletterLink, quiz } from "@/lib/site";
+import { newsletter, quiz } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -27,14 +28,13 @@ export default function Home() {
                 </span>
               </h1>
               <div className="hero-actions">
-                <WatchLatestButton />
-                <Link className="btn btn-outline" href={newsletterLink.href}>
-                  {newsletterLink.label}
-                </Link>
+                <WatchLatestButton className="btn btn-jump" />
               </div>
             </div>
           </div>
         </section>
+
+        <MovingLine text="don’t get hacked" />
 
         <div className="glow">
           <ArrowGlow />
