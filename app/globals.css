@@ -33,8 +33,9 @@
   --font-body: "Helvetica Neue", var(--font-inter), Arial, sans-serif;
 }
 
-/* The header, heroes, and vision line sit on navy. */
+/* The header, all of Home, heroes, and vision line sit on navy. */
 .site-header,
+.home,
 .hero,
 .brand-band,
 .vision-band,
@@ -2042,6 +2043,84 @@ h3 {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Home: one color from the video to the footer ------------------------------- */
+
+/*
+ * Every section is navy, buttons are royal blue, and the slim strips are royal blue
+ * with a white button. Section colors come from the tokens at the top of this file.
+ */
+.home {
+  --color-button: var(--palette-royal);
+  --color-button-hover: var(--palette-slate);
+  --color-button-ink: #ffffff;
+  --color-field-line: var(--palette-ice);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.home .section-white {
+  background: var(--color-bg);
+}
+
+.home .glow {
+  background: linear-gradient(
+    to top,
+    var(--palette-navy),
+    var(--palette-royal) calc(var(--glow-fade) * 0.55),
+    #1a26b0 calc(var(--glow-fade) * 0.8),
+    var(--palette-slate) calc(var(--glow-fade) * 1.2),
+    #1b2a3a 78%,
+    var(--palette-navy)
+  );
+}
+
+/* These cards normally end in navy, which would melt into the page. */
+.home .short-card:nth-child(3n + 2) {
+  background: linear-gradient(170deg, var(--palette-slate), #223140);
+}
+
+.home .short-card:nth-child(3n) {
+  background: linear-gradient(170deg, var(--palette-royal), #1a26b0);
+}
+
+/* White strip buttons, so they stand out on royal blue. */
+.home .quiz-band,
+.home .signup-strip {
+  --color-button: #ffffff;
+  --color-button-hover: var(--palette-ice);
+  --color-button-ink: var(--palette-navy);
+  --color-focus: #ffffff;
+  background: var(--palette-royal);
+}
+
+.home .question-band {
+  --color-button: var(--palette-royal);
+  --color-button-hover: var(--palette-slate);
+  --color-focus: var(--palette-mist);
+  background: var(--color-bg);
+}
+
+/* These stay white, so their text stays navy. */
+.home .question-form textarea,
+.home .question-form input,
+.home .meet-layout figcaption {
+  color-scheme: light;
+  --color-ink: var(--palette-navy);
+  --color-ink-muted: var(--palette-slate);
+}
+
+/* Navy would vanish into the page. .btn-royal and .meet-layout come with the About page. */
+.home .btn-royal:hover {
+  background: var(--palette-slate);
+}
+
+@media (max-width: 899px) {
+  .home .portrait-figure figcaption {
+    --color-ink: var(--palette-navy);
+    --color-ink-muted: var(--palette-slate);
+  }
 }
 
 /* Security hygiene quiz ----------------------------------------------------- */
