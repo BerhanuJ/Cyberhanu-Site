@@ -11,13 +11,13 @@ import { newsletter } from "@/lib/site";
 
 export default function Home() {
   return (
-    <PageFrame overDark>
+    <PageFrame>
       <main id="main">
-        <section className="hero" id="home" data-under-header aria-labelledby="hero-heading">
+        <section className="hero" id="home" aria-labelledby="hero-heading">
           <HeroVideo />
           <div className="site-shell">
             <div className="hero-copy">
-              <p className="name-tag">Hi, I&apos;m Berhanu Jacob!</p>
+              <p className="name-tag">Hi, I&apos;m BJ!</p>
               <h1 id="hero-heading">
                 Cybersecurity and AI that actually{" "}
                 <span className="marked">
