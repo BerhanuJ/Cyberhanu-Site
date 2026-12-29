@@ -15,13 +15,9 @@
   --button-face: var(--palette-royal);
   --button-face-hover: #0000d6;
   --button-text: #ffffff;
-  /* The line around the shadow. Only navy surfaces need one, because black fades into them. */
-  --button-edge: transparent;
   --radius-button: 3px;
   --shadow-3d: 5px 5px 0 #000000;
   --shadow-3d-pressed: 2px 2px 0 #000000;
-  --shadow-3d-on-navy: 5px 5px 0 #000000, 5px 5px 0 1.5px var(--palette-ice);
-  --shadow-3d-on-navy-pressed: 2px 2px 0 #000000, 2px 2px 0 1.5px var(--palette-ice);
 
   --palette-mist: #f0f5f7;
   /* Between ice and mist, for tinted sections. */
@@ -68,7 +64,6 @@
   --color-focus: var(--palette-mist);
   --color-field-line: var(--palette-royal);
   --color-glass-line: rgba(184, 208, 222, 0.32);
-  --button-edge: var(--palette-ice);
 }
 
 /* The footer stays black. */
@@ -207,11 +202,7 @@ h3 {
   margin-inline: auto;
   border-radius: var(--radius-button);
   background: var(--palette-navy);
-  /* A solid shadow under the bar. The thin pale line keeps both visible over navy sections. */
-  box-shadow:
-    0 5px 0 #000000,
-    0 0 0 1.5px var(--button-edge),
-    0 5px 0 1.5px var(--button-edge);
+  box-shadow: 0 5px 0 #000000;
   color: var(--color-ink);
 }
 
@@ -485,9 +476,7 @@ h3 {
   --depth: 5px;
   border: 1px solid #000000;
   background: var(--button-face);
-  box-shadow:
-    var(--depth) var(--depth) 0 #000000,
-    var(--depth) var(--depth) 0 1.5px var(--button-edge);
+  box-shadow: var(--depth) var(--depth) 0 #000000;
   color: var(--button-text);
   font-weight: 700;
 }
@@ -504,24 +493,12 @@ h3 {
   --button-text: var(--palette-navy);
 }
 
-/* Black shows on these without the line, also when they sit inside a navy area. */
-.signup-strip,
-.story-card,
-.hero-card,
-.quiz-card,
-.quiz-promo,
-.about-panel {
-  --button-edge: transparent;
-}
-
 /* Only for a mouse: the button lifts off its shadow. */
 @media (hover: hover) {
   .btn:is(.btn-primary, .btn-royal, .btn-jump):hover:not(:disabled) {
     --depth: 7px;
     background: var(--button-face-hover);
-    box-shadow:
-      var(--depth) var(--depth) 0 #000000,
-      var(--depth) var(--depth) 0 1.5px var(--button-edge);
+    box-shadow: var(--depth) var(--depth) 0 #000000;
     transform: translate(-2px, -2px);
   }
 }
@@ -2050,7 +2027,7 @@ h3 {
 
 /* Jumps like the quiz button (quiz-nudge), half a turn apart so they never move together. */
 .meet-layout .btn-royal {
-  box-shadow: var(--shadow-3d-on-navy);
+  box-shadow: var(--shadow-3d);
   animation: quiz-nudge 5s linear -2.5s infinite;
 }
 
@@ -2062,7 +2039,7 @@ h3 {
 
 /* Pressing pushes the button down onto its shadow. */
 .meet-layout .btn-royal:active {
-  box-shadow: var(--shadow-3d-on-navy-pressed);
+  box-shadow: var(--shadow-3d-pressed);
   transform: translate(3px, 3px);
 }
 
