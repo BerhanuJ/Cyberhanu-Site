@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { QuizAreas } from "@/components/QuizAreas";
 import { type Details, QuizDetails } from "@/components/QuizDetails";
 import { quizQuestions, scoreQuiz, type QuizAnswers } from "@/lib/quiz";
 
@@ -118,17 +119,7 @@ export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
         ) : null}
 
         <h3>Your score by area</h3>
-        <ul className="quiz-areas">
-          {areas.map((area) => (
-            <li key={area.id}>
-              <span>{area.topic}</span>
-              <span className="quiz-bar" aria-hidden="true">
-                <span style={{ width: `${area.percent}%` }} />
-              </span>
-              <span>{area.percent}%</span>
-            </li>
-          ))}
-        </ul>
+        <QuizAreas areas={areas} />
 
         <button
           className="btn btn-primary"

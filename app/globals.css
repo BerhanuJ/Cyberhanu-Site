@@ -2578,8 +2578,8 @@ h3 {
 /* Home: one color from the video to the footer ------------------------------- */
 
 /*
- * Every section is navy, buttons are royal blue, and the slim strips are royal blue
- * with a white button. Section colors come from the tokens at the top of this file.
+ * Every section is navy, buttons are royal blue, and the newsletter strip is royal
+ * blue with a white button. Section colors come from the tokens at the top of this file.
  */
 .home {
   --color-button: var(--palette-royal);
@@ -2615,8 +2615,7 @@ h3 {
   background: linear-gradient(170deg, var(--palette-royal), #1a26b0);
 }
 
-/* White strip buttons, so they stand out on royal blue. */
-.home .quiz-band,
+/* A white strip button, so it stands out on royal blue. */
 .home .signup-strip {
   --color-button: #ffffff;
   --color-button-hover: var(--palette-ice);
@@ -2655,31 +2654,123 @@ h3 {
 
 /* Security hygiene quiz ----------------------------------------------------- */
 
-/* Home: a slim strip with the question on the left and the button on the right. */
-.quiz-band {
+/* Home: the invitation on the left, example results on the right. Navy edges join the dark sections around it. */
+.quiz-promo {
+  color-scheme: dark;
+  --color-ink: #ffffff;
+  --color-ink-muted: var(--palette-frost);
   --color-button: var(--palette-royal);
-  --color-button-hover: var(--palette-slate);
+  --color-button-hover: var(--palette-navy);
   --color-button-ink: #ffffff;
   --color-focus: var(--palette-mist);
-  padding: 2.25rem 0;
-  background: var(--palette-navy);
-  color: #ffffff;
+  padding: clamp(5rem, 9vw, 7.5rem) 0;
+  background: linear-gradient(
+    var(--palette-navy),
+    var(--palette-slate) 24%,
+    var(--palette-slate) 76%,
+    var(--palette-navy)
+  );
+  color: var(--color-ink);
 }
 
-.quiz-band-inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 3rem;
+.quiz-promo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
   align-items: center;
-  justify-content: space-between;
 }
 
-.quiz-band h2 {
-  font-size: clamp(1.9rem, 4vw, 2.9rem);
+.quiz-promo h2 {
+  /* Keeps the tilted block on one line. */
+  font-size: clamp(1.4rem, 7.2vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.quiz-promo p {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+}
+
+.quiz-promo .quiz-promo-question {
+  margin-top: 1.75rem;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
-.quiz-band .btn {
+.quiz-example {
+  display: grid;
+  margin: 0;
+}
+
+.quiz-example > div {
+  border-radius: var(--radius-card);
+  background: var(--palette-navy);
+  box-shadow: var(--shadow-3d);
+}
+
+/* Sits over the top right corner of the breakdown. */
+.quiz-example .quiz-example-score {
+  z-index: 1;
+  justify-self: end;
+  margin-bottom: -1.75rem;
+  padding: 1.25rem 1.75rem 1.4rem;
+  border: 1px solid var(--palette-slate);
+  text-align: center;
+}
+
+.quiz-example-score p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.quiz-example-score p + p {
+  color: var(--palette-ice);
+  font-size: clamp(3.5rem, 8vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.quiz-example-areas {
+  padding: 2.75rem clamp(1.25rem, 3vw, 2rem) 1.75rem;
+}
+
+.quiz-example h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.quiz-example .quiz-bar {
+  background: var(--palette-slate);
+}
+
+.quiz-example .quiz-bar span {
+  background: var(--palette-ice);
+}
+
+.quiz-example figcaption {
+  margin-top: 1.25rem;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 900px) {
+  .quiz-promo-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quiz-promo h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+  }
+
+  .quiz-example .quiz-example-score {
+    margin-right: -0.75rem;
+  }
+}
+
+.quiz-promo .btn {
+  margin-top: 2rem;
   min-height: 3.5rem;
   padding-inline: 2rem;
   font-size: 1.15rem;
@@ -2690,14 +2781,14 @@ h3 {
 }
 
 /* Holds still for anyone about to press it. */
-.quiz-band .btn:hover,
-.quiz-band .btn:focus-visible,
-.quiz-band .btn:active {
+.quiz-promo .btn:hover,
+.quiz-promo .btn:focus-visible,
+.quiz-promo .btn:active {
   animation: none;
 }
 
 /* Pressing pushes the button down onto its shadow. */
-.quiz-band .btn:active {
+.quiz-promo .btn:active {
   box-shadow: var(--shadow-3d-pressed);
   transform: translate(3px, 3px);
 }
