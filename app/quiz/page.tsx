@@ -14,11 +14,11 @@ export default function Quiz() {
   const canEmail = canEmailResults();
 
   return (
-    <PageFrame overDark>
+    <PageFrame>
       <main id="main">
         <section className="page-hero glow glow-settle quiz-hero" aria-labelledby="page-heading">
           <ArrowGlow settle />
-          <div className="site-shell quiz-layout" data-under-header>
+          <div className="site-shell quiz-layout">
             <div className="quiz-intro">
               <p className="eyebrow">Free {quizQuestions.length}-question quiz</p>
               <h1 id="page-heading">
