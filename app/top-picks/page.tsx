@@ -13,6 +13,8 @@ import "./top-picks.css";
 export const metadata: Metadata = {
   title: `${topPicks.label} | Cyberhanu`,
   description: topPicks.description,
+  // Kept out of search engines while there are samples.
+  robots: picks.every((pick) => pick.link) ? undefined : { index: false },
 };
 
 const hasPartners = picks.some((pick) => pick.partner);
