@@ -1,13 +1,13 @@
 import Link from "next/link";
 
-/** The strip that ends the blog page and every post. */
-export function BlogClosing() {
+/** The strip to the quiz that ends the blog page, every post and Top Picks. */
+export function BlogClosing({ lead = "Done reading?" }: { lead?: string }) {
   return (
     <section className="section blog-closing" aria-labelledby="closing-heading">
       <div className="site-shell blog-closing-layout">
         <div>
           <h2 id="closing-heading">
-            Done reading? <span className="title-label">Test yourself.</span>
+            {lead} <span className="title-label">Test yourself.</span>
           </h2>
           <p>Take the security hygiene quiz and see how you score.</p>
         </div>

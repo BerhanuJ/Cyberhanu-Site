@@ -22,3 +22,9 @@ Colors and fonts live in `app/globals.css`.
 Set `featured: true` on one post for "Start here", and `pick: 1`, `2` and `3` on three posts for "Top picks". Search, topics, page numbers, reading time and "Keep reading" take care of themselves. A mistake at the top of the file stops the build with a message that names the file.
 
 The `sample-*.md` files are samples. Delete them once there are real posts. Topics are in `lib/blog.ts`.
+
+## Adding a recommendation to Top Picks
+
+Every card on `/top-picks` is an entry in `picks` in `lib/top-picks.ts`: a title, a topic, a short description, who makes it and a link. Set `favorite: true` to show it under Favorites too. Set `partner: true` if BJ is paid for the link; the note about commissions then appears by itself.
+
+The entries without a `link` are samples. Replace them before launch, along with the quote and the promises marked as drafts in `app/top-picks/page.tsx`.
