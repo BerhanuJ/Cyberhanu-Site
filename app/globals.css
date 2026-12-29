@@ -1614,32 +1614,6 @@ h3 {
   clip-path: inset(50%);
 }
 
-.contact-social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
-}
-
-.contact-social a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0.5rem 1.2rem;
-  border: 1px solid var(--color-field-line);
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.contact-social a:hover {
-  background: var(--color-button);
-  color: var(--color-button-ink);
-}
-
 /* Footer ------------------------------------------------------------------- */
 
 .site-footer {
@@ -1775,7 +1749,6 @@ h3 {
 }
 
 .round-button,
-.contact-social a,
 .footer-social a {
   transition:
     background-color 200ms ease,
@@ -1818,7 +1791,6 @@ h3 {
 
 .btn:active,
 .round-button:active,
-.contact-social a:active,
 .footer-social a:active {
   transform: scale(0.96);
 }
@@ -2090,6 +2062,20 @@ h3 {
   color: var(--color-ink);
 }
 
+/* Ends dark, so the footer follows straight on. Goes with ArrowGlow's `settle`. */
+.glow-settle {
+  --glow-fade: clamp(7rem, 11vw, 9rem);
+  background: linear-gradient(
+    to top,
+    var(--palette-navy),
+    var(--palette-royal) calc(var(--glow-fade) * 0.55),
+    #1a26b0 calc(var(--glow-fade) * 0.8),
+    var(--palette-slate) calc(var(--glow-fade) * 1.2),
+    #1b2a3a 78%,
+    var(--palette-navy)
+  );
+}
+
 .arrow-glow {
   position: absolute;
   inset: 0;
@@ -2166,19 +2152,7 @@ h3 {
 .quiz-hero {
   /* Lets the left side stay in view next to long results. */
   overflow: clip;
-  --glow-fade: clamp(7rem, 11vw, 9rem);
   padding-top: 8.5rem;
-  padding-bottom: var(--glow-fade);
-  /* Ends dark, so the footer follows straight on. */
-  background: linear-gradient(
-    to top,
-    var(--palette-navy),
-    var(--palette-royal) calc(var(--glow-fade) * 0.55),
-    #1a26b0 calc(var(--glow-fade) * 0.8),
-    var(--palette-slate) calc(var(--glow-fade) * 1.2),
-    #1b2a3a 78%,
-    var(--palette-navy)
-  );
 }
 
 .quiz-layout {
