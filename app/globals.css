@@ -608,6 +608,11 @@ h3 {
   margin: 1.25rem 0 0;
 }
 
+.page-detail a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .eyebrow {
   margin: 0 0 1rem;
   color: var(--palette-ice);
@@ -1534,51 +1539,79 @@ h3 {
   font-size: 1.2rem;
 }
 
-.contact-ways {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 3rem;
+/* The contact page's form, in the light card beside the title. */
+.contact-form {
+  margin-top: 1.5rem;
 }
 
-.contact-ways-social {
-  grid-column: 1 / -1;
-}
-
-.contact-ways h2 {
-  font-size: 1.9rem;
-}
-
-.contact-ways p {
-  margin: 0.75rem 0 0;
-  max-width: 28rem;
-  color: var(--color-ink-muted);
-  font-size: 1.1rem;
-}
-
-.contact-social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
-}
-
-.contact-social a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0.5rem 1.2rem;
-  border: 1px solid var(--color-field-line);
-  border-radius: var(--radius-pill);
+.contact-form label {
+  display: block;
+  margin-bottom: 0.5rem;
   font-weight: 600;
-  text-decoration: none;
 }
 
-.contact-social a:hover {
-  background: var(--color-button);
-  color: var(--color-button-ink);
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--color-field-line);
+  border-radius: 14px;
+  background-color: #ffffff;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.contact-form select {
+  appearance: none;
+  padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101820' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1.25rem;
+  cursor: pointer;
+}
+
+.contact-form textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.contact-form ::placeholder,
+.contact-form select:has(option[value=""]:checked) {
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+
+.contact-form [aria-invalid="true"] {
+  border-color: var(--palette-royal);
+  box-shadow: inset 0 0 0 1.5px var(--palette-royal);
+}
+
+.contact-form .btn {
+  width: 100%;
+  min-height: 3.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.contact-form .form-note a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Hidden from people. Only bots fill it in. */
+.contact-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* Footer ------------------------------------------------------------------- */
@@ -1716,7 +1749,6 @@ h3 {
 }
 
 .round-button,
-.contact-social a,
 .footer-social a {
   transition:
     background-color 200ms ease,
@@ -1759,7 +1791,6 @@ h3 {
 
 .btn:active,
 .round-button:active,
-.contact-social a:active,
 .footer-social a:active {
   transform: scale(0.96);
 }
@@ -2031,6 +2062,20 @@ h3 {
   color: var(--color-ink);
 }
 
+/* Ends dark, so the footer follows straight on. Goes with ArrowGlow's `settle`. */
+.glow-settle {
+  --glow-fade: clamp(7rem, 11vw, 9rem);
+  background: linear-gradient(
+    to top,
+    var(--palette-navy),
+    var(--palette-royal) calc(var(--glow-fade) * 0.55),
+    #1a26b0 calc(var(--glow-fade) * 0.8),
+    var(--palette-slate) calc(var(--glow-fade) * 1.2),
+    #1b2a3a 78%,
+    var(--palette-navy)
+  );
+}
+
 .arrow-glow {
   position: absolute;
   inset: 0;
@@ -2075,6 +2120,32 @@ h3 {
   padding-inline: 2rem;
   font-size: 1.15rem;
   font-weight: 700;
+  /* Still for reduced motion, like every animation here. */
+  animation: quiz-nudge 5s linear infinite;
+}
+
+/* Holds still for anyone about to press it. */
+.quiz-band .btn:hover,
+.quiz-band .btn:focus-visible,
+.quiz-band .btn:active {
+  animation: none;
+}
+
+/* A small jump in the last 0.4 seconds of every 5. */
+@keyframes quiz-nudge {
+  0%,
+  92%,
+  100% {
+    translate: 0 0;
+  }
+
+  94% {
+    translate: 3px 3px;
+  }
+
+  97% {
+    translate: -3px -3px;
+  }
 }
 
 /* The question on the left, the quiz card on the right. They stack on phones. */
@@ -2082,7 +2153,6 @@ h3 {
   /* Lets the left side stay in view next to long results. */
   overflow: clip;
   padding-top: 8.5rem;
-  padding-bottom: var(--glow-fade);
 }
 
 .quiz-layout {
@@ -2093,7 +2163,7 @@ h3 {
 }
 
 .quiz-hero h1 {
-  /* Keeps the tilted block on one line. */
+  /* Keeps the tilted block to two lines. */
   font-size: clamp(1.9rem, 9.8vw, 4.1rem);
   line-height: 1.14;
   font-weight: 600;
@@ -2277,6 +2347,52 @@ h3 {
   cursor: not-allowed;
 }
 
+/* The name and email step before the score. */
+.quiz-lead {
+  margin: 0.5rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.quiz-details label {
+  display: block;
+  margin: 1.25rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.quiz-details input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-field-line);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.quiz-details [aria-invalid="true"] {
+  border-color: var(--palette-royal);
+  box-shadow: 0 0 0 1px var(--palette-royal);
+}
+
+.quiz-details .form-note,
+.quiz-mail .form-note {
+  margin: 0.5rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.quiz-details #quiz-details-note {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.quiz-details .quiz-next {
+  flex-basis: 14rem;
+}
+
+.quiz-mail + .btn {
+  margin-top: 1rem;
+}
+
 .quiz-score {
   display: flex;
   flex-wrap: wrap;
@@ -2337,13 +2453,9 @@ h3 {
 }
 
 .quiz-note {
-  padding: 1.5rem 0 3rem;
-  background: var(--palette-mist);
-  color: var(--palette-slate);
-}
-
-.quiz-note p {
-  margin-block: 0;
+  margin: 1.25rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
 }
 
 .sr-only {
