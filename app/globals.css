@@ -1989,6 +1989,32 @@ h3 {
   padding-inline: 2rem;
   font-size: 1.15rem;
   font-weight: 700;
+  /* Still for reduced motion, like every animation here. */
+  animation: quiz-nudge 5s linear infinite;
+}
+
+/* Holds still for anyone about to press it. */
+.quiz-band .btn:hover,
+.quiz-band .btn:focus-visible,
+.quiz-band .btn:active {
+  animation: none;
+}
+
+/* A small jump in the last 0.4 seconds of every 5. */
+@keyframes quiz-nudge {
+  0%,
+  92%,
+  100% {
+    translate: 0 0;
+  }
+
+  94% {
+    translate: 3px 3px;
+  }
+
+  97% {
+    translate: -3px -3px;
+  }
 }
 
 /* The question on the left, the quiz card on the right. They stack on phones. */
