@@ -59,9 +59,9 @@ export default function Home() {
                 Meet <span className="meet-name">BJ</span>
               </h2>
               <p>
-                I&apos;m Berhanu Jacob. I grew up in Sacramento and studied health
-                science. Now I work in cybersecurity and make videos that turn
-                confusing tech into plain English.
+                I&apos;m BJ. I grew up in Sacramento and studied health science.
+                Now I work in cybersecurity and make videos that turn confusing
+                tech into plain English.
               </p>
               <Link className="btn btn-royal section-link" href="/about">
                 Read My Story
