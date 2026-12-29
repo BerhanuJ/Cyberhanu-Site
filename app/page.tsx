@@ -12,7 +12,7 @@ import { canSendQuestions, newsletter, newsletterLink, quiz } from "@/lib/site";
 export default function Home() {
   return (
     <PageFrame overDark>
-      <main id="main">
+      <main className="home" id="main">
         <section className="hero" id="home" data-under-header aria-labelledby="hero-heading">
           <HeroVideo />
           <div className="site-shell">
@@ -38,7 +38,7 @@ export default function Home() {
         </section>
 
         <div className="glow">
-          <ArrowGlow />
+          <ArrowGlow settle />
           <section className="vision-band" id="vision" aria-label="Vision">
             <div className="site-shell">
               <p data-reveal>

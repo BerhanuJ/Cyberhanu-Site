@@ -24,6 +24,7 @@ uniform float scale;     // device pixels per CSS pixel
 uniform float fade;      // height of the bright part, in CSS pixels
 uniform vec3 darkColor;  // meets the section at the dark end
 uniform vec3 lightColor; // meets the section at the bright end
+uniform float settle;    // 1 returns to the dark color at the bright end, so the next dark section follows on
 uniform float time;
 uniform vec2 pointer;
 uniform float reach;     // 0 when the pointer is away, 1 when it is over the section
@@ -61,6 +62,7 @@ float segment(vec2 p, vec2 a, vec2 b) {
 // Navy, then blue behind the text, then ice blue easing to the light color. up = distance from the bright end.
 vec3 sky(float up) {
   vec3 color = mix(lightColor, vec3(0.722, 0.816, 0.871), smoothstep(0.0, 0.2, up / fade));
+  color = mix(color, darkColor, settle);
   color = mix(color, vec3(0.0, 0.0, 1.0), smoothstep(0.12, 0.5, up / fade));
   color = mix(color, vec3(0.102, 0.149, 0.690), smoothstep(0.34, 0.76, up / fade));
   color = mix(color, vec3(0.208, 0.294, 0.376), smoothstep(0.75, 1.3, up / fade));
@@ -146,7 +148,7 @@ function createProgram(gl: WebGLRenderingContext) {
 }
 
 /** Runs the background on a canvas and returns a function that stops it. */
-function start(canvas: HTMLCanvasElement) {
+function start(canvas: HTMLCanvasElement, settle: boolean) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
   const program = gl && createProgram(gl);
   if (!gl || !program) return;
@@ -169,6 +171,7 @@ function start(canvas: HTMLCanvasElement) {
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
   gl.uniform3fv(uniform("darkColor"), DARK.map((part) => part / 255));
   gl.uniform3fv(uniform("lightColor"), LIGHT.map((part) => part / 255));
+  gl.uniform1f(uniform("settle"), settle ? 1 : 0);
 
   let quality = 1;
   let frame = 0;
@@ -304,9 +307,10 @@ function start(canvas: HTMLCanvasElement) {
 /**
  * Moving blue gradient with small arrows that react to the pointer.
  * Fills the .glow element around it, whose padding sets the height of the bright part.
+ * With `settle`, it ends in navy instead of near white, for a dark section below.
  * It stays still for reduced motion, and the element's own gradient shows if WebGL is missing.
  */
-export function ArrowGlow() {
+export function ArrowGlow({ settle = false }: { settle?: boolean }) {
   const holderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -315,13 +319,13 @@ export function ArrowGlow() {
     // A new canvas each time, because one that gave up its drawing context can't get it back.
     const canvas = document.createElement("canvas");
     holder.append(canvas);
-    const stop = start(canvas);
+    const stop = start(canvas, settle);
     if (!stop) canvas.remove();
     return () => {
       stop?.();
       canvas.remove();
     };
-  }, []);
+  }, [settle]);
 
   return <div ref={holderRef} className="arrow-glow" aria-hidden="true" />;
 }
