@@ -3,6 +3,7 @@ import { ArrowGlow } from "@/components/ArrowGlow";
 import { FactList } from "@/components/FactList";
 import { HeroVideo } from "@/components/HeroVideo";
 import { MovingLine } from "@/components/MovingLine";
+import { NewsCards } from "@/components/NewsCards";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
@@ -69,6 +70,13 @@ export default function Home() {
             </div>
             <Portrait />
           </div>
+        </section>
+
+        <section className="news" id="news" aria-labelledby="news-heading">
+          <h2 id="news-heading" data-reveal>
+            Real threats, <span className="title-label">real talk</span>
+          </h2>
+          <NewsCards />
         </section>
 
         <section className="section facts" id="facts" aria-labelledby="facts-heading">

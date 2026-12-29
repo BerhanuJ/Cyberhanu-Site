@@ -171,6 +171,7 @@ h3 {
 .section h2,
 .question-band h2,
 .quiz-promo h2,
+.news h2,
 .vision-band p {
   text-transform: lowercase;
 }
@@ -2682,6 +2683,136 @@ h3 {
     --color-ink: var(--palette-navy);
     --color-ink-muted: var(--palette-slate);
   }
+}
+
+/* Home: article links that drift sideways. The slate middle lets the black shadows show. */
+.news {
+  padding: clamp(4rem, 8vw, 6.5rem) 0;
+  background: linear-gradient(
+    var(--palette-navy),
+    var(--palette-slate) 28%,
+    var(--palette-slate) 72%,
+    var(--palette-navy)
+  );
+}
+
+.news h2 {
+  margin: 0;
+  padding: 0 1.25rem;
+  font-size: clamp(2.3rem, 5.6vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.news-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: clamp(1.25rem, 3vw, 2.25rem) 0 0;
+  padding: 1rem 0 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1.5rem;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.news-track::-webkit-scrollbar {
+  display: none;
+}
+
+.news-track li {
+  flex: none;
+  width: min(21.5rem, 82vw);
+  padding-right: 1.5rem;
+}
+
+.news-card {
+  --card-face: var(--palette-royal);
+  --card-ink: #ffffff;
+  position: relative;
+  display: block;
+  padding: 1.4rem 1.4rem 1.25rem;
+  border: 2px solid #000000;
+  border-radius: var(--radius-button);
+  background: var(--card-face);
+  box-shadow: 7px 7px 0 #000000;
+  color: var(--card-ink);
+  text-decoration: none;
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+
+.news-card-1 {
+  --card-face: var(--palette-mist);
+  --card-ink: var(--palette-navy);
+}
+
+.news-card-2 {
+  --card-face: var(--palette-navy);
+}
+
+.news-card-3 {
+  --card-face: var(--palette-ice);
+  --card-ink: var(--palette-navy);
+}
+
+.news-topic {
+  display: inline-block;
+  padding: 0.15em 0.6em;
+  border: 1.5px solid currentcolor;
+  border-radius: var(--radius-button);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.news-card h3 {
+  margin: 0.85rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.news-card p {
+  margin: 0.6rem 0 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.news-meta {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.news-meta time {
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .news-card:hover {
+    box-shadow: 10px 10px 0 #000000;
+    transform: translate(-3px, -3px);
+  }
+
+  .news-card:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
+}
+
+.news-card:active {
+  box-shadow: 3px 3px 0 #000000;
+  transform: translate(4px, 4px);
 }
 
 /* Home: facts, with the key number of each one highlighted. */
