@@ -32,8 +32,8 @@ export default function Quiz() {
         <section className="quiz-note" aria-label="About this quiz">
           <p className="site-shell">
             {canEmail
-              ? "Your answers stay on this page unless you ask for your results by email."
-              : "Your answers stay on this page. They aren’t saved or sent to anyone."}{" "}
+              ? "Your answers are only used to work out your score and email it to you. This site doesn’t save them."
+              : "Your answers and details stay on this page. They aren’t saved or sent to anyone."}{" "}
             The score is a guide to everyday habits, not a full security check.
           </p>
         </section>
