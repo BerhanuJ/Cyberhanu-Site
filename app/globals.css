@@ -11,7 +11,13 @@
   --palette-royal: #0000ff;
   --palette-ice: #b8d0de;
 
-  /* The jumping buttons' solid black 3D shadow. Black fades into navy, so there it gets a thin pale edge. */
+  /* Main buttons: a royal blue box, white text and a solid black shadow. See "Buttons" below. */
+  --button-face: var(--palette-royal);
+  --button-face-hover: #0000d6;
+  --button-text: #ffffff;
+  /* The line around the shadow. Only navy surfaces need one, because black fades into them. */
+  --button-edge: transparent;
+  --radius-button: 4px;
   --shadow-3d: 5px 5px 0 #000000;
   --shadow-3d-pressed: 2px 2px 0 #000000;
   --shadow-3d-on-navy: 5px 5px 0 #000000, 5px 5px 0 1.5px var(--palette-ice);
@@ -61,6 +67,7 @@
   --color-focus: var(--palette-mist);
   --color-field-line: var(--palette-royal);
   --color-glass-line: rgba(184, 208, 222, 0.32);
+  --button-edge: var(--palette-ice);
 }
 
 /* The footer stays black. */
@@ -256,17 +263,8 @@ h3 {
   align-items: center;
 }
 
-/* The one royal blue button in the top bar. On hover it flips, like the name. */
 .site-header .header-join {
-  --color-button: var(--palette-royal);
-  --color-button-ink: #ffffff;
-  --color-button-hover: var(--palette-mist);
   display: none;
-  font-weight: 700;
-}
-
-.site-header .header-join:hover {
-  color: var(--palette-royal);
 }
 
 .nav-item {
@@ -440,7 +438,7 @@ h3 {
   min-height: 3rem;
   padding: 0.65rem 1.4rem;
   border: 1.5px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -457,23 +455,60 @@ h3 {
   padding: 0.4rem 1.1rem;
 }
 
-.btn-primary,
-.btn-warm {
-  background: var(--color-button);
-  color: var(--color-button-ink);
-}
-
-.btn-primary:hover,
-.btn-warm:hover {
-  background: var(--color-button-hover);
-}
-
-/* Royal blue with a solid 3D shadow and a small jump every 5 seconds. */
-.btn.btn-jump {
-  background: var(--palette-royal);
-  box-shadow: var(--shadow-3d-on-navy);
-  color: #ffffff;
+/* Every main button. Its colors come from the --button tokens at the top of this file. */
+.btn:is(.btn-primary, .btn-royal, .btn-jump) {
+  --depth: 5px;
+  border: 1px solid #000000;
+  background: var(--button-face);
+  box-shadow:
+    var(--depth) var(--depth) 0 #000000,
+    var(--depth) var(--depth) 0 1.5px var(--button-edge);
+  color: var(--button-text);
   font-weight: 700;
+}
+
+.btn-small:is(.btn-primary, .btn-royal, .btn-jump) {
+  --depth: 4px;
+}
+
+/* On royal blue the button turns white, so it doesn't vanish. */
+.signup-strip,
+.story-card {
+  --button-face: #ffffff;
+  --button-face-hover: var(--palette-ice);
+  --button-text: var(--palette-navy);
+}
+
+/* Black shows on these without the line, also when they sit inside a navy area. */
+.signup-strip,
+.story-card,
+.hero-card,
+.quiz-card,
+.quiz-promo,
+.about-panel {
+  --button-edge: transparent;
+}
+
+/* Only for a mouse: the button lifts off its shadow. */
+@media (hover: hover) {
+  .btn:is(.btn-primary, .btn-royal, .btn-jump):hover:not(:disabled) {
+    --depth: 7px;
+    background: var(--button-face-hover);
+    box-shadow:
+      var(--depth) var(--depth) 0 #000000,
+      var(--depth) var(--depth) 0 1.5px var(--button-edge);
+    transform: translate(-2px, -2px);
+  }
+}
+
+/* Pressing pushes the button down onto its shadow. */
+.btn:is(.btn-primary, .btn-royal, .btn-jump):active:not(:disabled) {
+  --depth: 2px;
+  transform: translate(3px, 3px);
+}
+
+/* A small jump every 5 seconds, for a few buttons on Home. */
+.btn.btn-jump {
   animation: quiz-nudge 5s linear -1.25s infinite;
 }
 
@@ -482,17 +517,6 @@ h3 {
 .btn.btn-jump:focus-visible,
 .btn.btn-jump:active {
   animation: none;
-}
-
-.btn.btn-jump:hover {
-  background: var(--palette-slate);
-  box-shadow: var(--shadow-3d-on-navy);
-}
-
-/* Pressing pushes the button down onto its shadow. */
-.btn.btn-jump:active {
-  box-shadow: var(--shadow-3d-on-navy-pressed);
-  transform: translate(3px, 3px);
 }
 
 /* The jump, in the last 0.4 seconds of every 5. */
