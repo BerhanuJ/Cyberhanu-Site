@@ -2033,7 +2033,7 @@ h3 {
 }
 
 .quiz-hero h1 {
-  /* Keeps the tilted block on one line. */
+  /* Keeps the tilted block to two lines. */
   font-size: clamp(1.9rem, 9.8vw, 4.1rem);
   line-height: 1.14;
   font-weight: 600;
@@ -2042,6 +2042,7 @@ h3 {
 /* Keeps the label off the letters above it. */
 .quiz-hero .title-label {
   margin-top: 0.14em;
+  white-space: normal;
 }
 
 .quiz-hero .page-intro {

@@ -22,7 +22,7 @@ export default function Quiz() {
             <div className="quiz-intro">
               <p className="eyebrow">Free {quizQuestions.length}-question quiz</p>
               <h1 id="page-heading">
-                How good is your <span className="title-label">security hygiene?</span>
+                Get your <span className="title-label">security hygiene score</span>
               </h1>
               <p className="page-intro">{quiz.description}</p>
             </div>
