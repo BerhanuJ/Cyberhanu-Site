@@ -2049,6 +2049,20 @@ h3 {
   color: var(--color-ink);
 }
 
+/* Ends dark, so the footer follows straight on. Goes with ArrowGlow's `settle`. */
+.glow-settle {
+  --glow-fade: clamp(7rem, 11vw, 9rem);
+  background: linear-gradient(
+    to top,
+    var(--palette-navy),
+    var(--palette-royal) calc(var(--glow-fade) * 0.55),
+    #1a26b0 calc(var(--glow-fade) * 0.8),
+    var(--palette-slate) calc(var(--glow-fade) * 1.2),
+    #1b2a3a 78%,
+    var(--palette-navy)
+  );
+}
+
 .arrow-glow {
   position: absolute;
   inset: 0;
