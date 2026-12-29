@@ -1882,7 +1882,7 @@ h3 {
 
 /* Jumps like the quiz button (quiz-nudge), half a turn apart so they never move together. */
 .meet-layout .btn-royal {
-  box-shadow: var(--shadow-3d-on-navy);
+  box-shadow: var(--shadow-3d);
   animation: quiz-nudge 5s linear -2.5s infinite;
 }
 
@@ -1894,7 +1894,7 @@ h3 {
 
 /* Pressing pushes the button down onto its shadow. */
 .meet-layout .btn-royal:active {
-  box-shadow: var(--shadow-3d-on-navy-pressed);
+  box-shadow: var(--shadow-3d-pressed);
   transform: translate(3px, 3px);
 }
 
