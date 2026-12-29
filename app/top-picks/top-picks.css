@@ -1,0 +1,330 @@
+/* The Top Picks page. Shared pieces (buttons, title label, portrait, strips) are in app/globals.css. */
+
+.picks-page h1,
+.picks-page h2 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* Opening ------------------------------------------------------------------ */
+
+.picks-hero.page-hero {
+  padding-top: 8.5rem;
+  text-align: center;
+}
+
+.picks-hero.page-hero h1 {
+  max-width: none;
+  font-size: clamp(3.25rem, 11vw, 6rem);
+  line-height: 1.1;
+}
+
+.picks-hero .page-intro {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.picks-label {
+  margin: 0 0 0.75rem;
+  color: var(--palette-ice);
+  font-weight: 700;
+}
+
+.picks-why {
+  margin: 1rem 0 0;
+}
+
+.picks-why a {
+  display: inline-block;
+  padding: 0.5rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Topic buttons ------------------------------------------------------------ */
+
+.picks-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.picks-topics a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid #000000;
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  color: var(--palette-navy);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+
+.picks-topics a[aria-current] {
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+@media (hover: hover) {
+  .picks-topics a:not([aria-current]):hover {
+    background: var(--palette-ice);
+  }
+}
+
+/* What a visitor might say, above the cards of a topic. */
+.picks-line {
+  margin: 2.25rem 0 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.25;
+  text-transform: lowercase;
+}
+
+/* Cards -------------------------------------------------------------------- */
+
+.picks-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pick-card {
+  --pick-shadow: #000000;
+  position: relative;
+  display: flex;
+  flex: 0 1 100%;
+  flex-direction: column;
+  max-width: 24rem;
+  border: 1px solid #000000;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 6px 6px 0 var(--pick-shadow);
+  color: var(--palette-navy);
+  animation: pick-in 350ms var(--ease-out) backwards;
+  transition:
+    box-shadow 200ms ease,
+    transform 200ms var(--ease-out);
+}
+
+@keyframes pick-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .pick-card:hover {
+    --pick-shadow: var(--palette-royal);
+    box-shadow: 9px 9px 0 var(--pick-shadow);
+    transform: translate(-3px, -3px);
+  }
+}
+
+.pick-card-top {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 4rem;
+  border-bottom: 1px solid #000000;
+  border-radius: 5px 5px 0 0;
+  background: var(--palette-ice);
+}
+
+.pick-card[data-favorite] .pick-card-top {
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.pick-card svg {
+  width: 1.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pick-card-sample {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px dashed currentColor;
+  border-radius: var(--radius-button);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pick-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 1.25rem 1.4rem;
+}
+
+.pick-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.pick-card p {
+  margin: 0.6rem 0 0;
+  color: var(--palette-slate);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Keeps the last two lines at the bottom, level across a row. */
+.pick-card .pick-card-from {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.pick-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  color: var(--palette-royal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.pick-card-link svg {
+  width: 1.1rem;
+  stroke-width: 2.4;
+}
+
+/* The link covers its card, so any part of it can be pressed. */
+a.pick-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+a.pick-card-link:focus-visible {
+  outline: none;
+}
+
+.pick-card:has(a:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+@media (min-width: 640px) {
+  .pick-card {
+    flex-basis: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (min-width: 1000px) {
+  .pick-card {
+    flex-basis: calc((100% - 4.5rem) / 4);
+  }
+}
+
+/* Why trust this list ------------------------------------------------------ */
+
+.picks-trust {
+  --color-focus: var(--palette-royal);
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  background: var(--palette-frost);
+}
+
+.picks-trust-layout {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.picks-trust .portrait {
+  border: 1px solid #000000;
+  border-radius: 6px;
+  box-shadow: 10px 10px 0 var(--palette-royal);
+}
+
+.picks-trust .portrait-figure figcaption {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  background: none;
+}
+
+.picks-trust h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  text-transform: lowercase;
+}
+
+.picks-trust .placeholder-tag {
+  margin: 0 0 0.75rem;
+  background: var(--palette-navy);
+  color: #ffffff;
+}
+
+.picks-trust blockquote {
+  margin: 0 0 1.75rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.picks-promises {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  font-weight: 700;
+  list-style: none;
+}
+
+.picks-promises li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.picks-promises svg {
+  flex: none;
+  width: 1.3rem;
+  fill: none;
+  stroke: var(--palette-royal);
+  stroke-width: 3.5;
+}
+
+@media (min-width: 900px) {
+  .picks-trust-layout {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 5rem;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pick-card {
+    animation: none;
+    transition: none;
+  }
+}

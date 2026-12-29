@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SitePage } from "@/components/SitePage";
-import { newsletter, quiz } from "@/lib/site";
+import { newsletter, quiz, topPicks } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resources | Cyberhanu",
-  description: "The Cyberhanu blog, The CyberBrew newsletter and the security hygiene quiz, in one place.",
+  description: "The Cyberhanu blog, The CyberBrew newsletter, the security hygiene quiz and BJ’s trusted tools, in one place.",
 };
 
 export default function Resources() {
   return (
     <SitePage
       title="Resources"
-      intro="Cybersecurity and AI stories to read, and a quiz to check your own habits."
+      intro="Cybersecurity and AI stories to read, a quiz to check your own habits, and the tools to fix them."
     >
       <section className="section section-white" aria-label="All resources">
         <div className="site-shell resource-grid">
@@ -56,6 +56,20 @@ export default function Resources() {
               </p>
               <Link className="btn btn-primary section-link" href="/quiz">
                 Take the quiz
+              </Link>
+            </div>
+          </article>
+          <article className="layer-card" data-reveal>
+            <svg className="format-art post-art" viewBox="0 0 320 180" aria-hidden="true">
+              <path className="art-accent" d="M132 60V46a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v14" />
+              <path className="art-solid" d="M92 60h136a8 8 0 0 1 8 8v62a8 8 0 0 1-8 8H92a8 8 0 0 1-8-8V68a8 8 0 0 1 8-8z" />
+              <path d="M84 94h152M150 86h20v18h-20z" />
+            </svg>
+            <div className="layer-card-text">
+              <h2>{topPicks.label}</h2>
+              <p>{topPicks.description}</p>
+              <Link className="btn btn-primary section-link" href={topPicks.href}>
+                See my top picks
               </Link>
             </div>
           </article>

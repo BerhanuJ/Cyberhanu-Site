@@ -31,6 +31,16 @@ export type NavLink = {
   children?: { href: string; label: string }[];
 };
 
+/**
+ * The page with BJ's recommendations. To rename it, change `label` here and the headline in
+ * app/top-picks/page.tsx. The address is the name of that folder.
+ */
+export const topPicks = {
+  href: "/top-picks",
+  label: "Top Picks",
+  description: "The tools, apps and places to learn that BJ trusts for staying safe online.",
+} as const;
+
 export const resourcesLink: NavLink = {
   href: "/resources",
   label: "Resources",
@@ -38,6 +48,7 @@ export const resourcesLink: NavLink = {
     { href: "/blog", label: "Blog" },
     { href: "/newsletter", label: "Newsletter" },
     { href: "/quiz", label: "Security Hygiene Quiz" },
+    { href: topPicks.href, label: topPicks.label },
   ],
 };
 
