@@ -1842,28 +1842,20 @@ h3 {
   gap: 3rem;
 }
 
-/* The highlighted name steps down onto a second line. */
+/* BJ wants "bj" in lowercase here too. */
 .meet-layout h2 {
-  display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 0.18em;
-  justify-content: start;
-  align-items: baseline;
-  font-size: clamp(2.4rem, 12.4vw, 5.4rem);
+  font-size: clamp(3.75rem, 18vw, 7rem);
+  text-transform: lowercase;
+  white-space: nowrap;
   font-weight: 700;
   line-height: 1;
 }
 
 .meet-name {
-  justify-self: start;
+  display: inline-block;
   padding: 0.06em 0.14em 0.1em;
   background: var(--palette-royal);
   color: #ffffff;
-}
-
-.meet-name + .meet-name {
-  grid-column: 2;
-  margin-left: 0.3em;
 }
 
 /* The photo leans, with a royal blue outline and a solid shadow box behind it. */
@@ -2198,7 +2190,7 @@ h3 {
 
   /* Follows the space left beside the photo, so the name never runs under it. */
   .meet-layout h2 {
-    font-size: clamp(3rem, calc((100vw - 31.5rem) / 7.1), 5.4rem);
+    font-size: clamp(5rem, calc((100vw - 31.5rem) / 4.6), 7rem);
   }
 }
 
