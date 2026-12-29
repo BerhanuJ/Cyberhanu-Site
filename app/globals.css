@@ -2021,8 +2021,19 @@ h3 {
 .quiz-hero {
   /* Lets the left side stay in view next to long results. */
   overflow: clip;
+  --glow-fade: clamp(7rem, 11vw, 9rem);
   padding-top: 8.5rem;
   padding-bottom: var(--glow-fade);
+  /* Ends dark, so the footer follows straight on. */
+  background: linear-gradient(
+    to top,
+    var(--palette-navy),
+    var(--palette-royal) calc(var(--glow-fade) * 0.55),
+    #1a26b0 calc(var(--glow-fade) * 0.8),
+    var(--palette-slate) calc(var(--glow-fade) * 1.2),
+    #1b2a3a 78%,
+    var(--palette-navy)
+  );
 }
 
 .quiz-layout {
@@ -2042,7 +2053,6 @@ h3 {
 /* Keeps the label off the letters above it. */
 .quiz-hero .title-label {
   margin-top: 0.14em;
-  white-space: normal;
 }
 
 .quiz-hero .page-intro {
@@ -2324,13 +2334,9 @@ h3 {
 }
 
 .quiz-note {
-  padding: 1.5rem 0 3rem;
-  background: var(--palette-mist);
-  color: var(--palette-slate);
-}
-
-.quiz-note p {
-  margin-block: 0;
+  margin: 1.25rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
 }
 
 .sr-only {
