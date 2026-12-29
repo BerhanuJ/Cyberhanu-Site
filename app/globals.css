@@ -17,7 +17,7 @@
   --button-text: #ffffff;
   /* The line around the shadow. Only navy surfaces need one, because black fades into them. */
   --button-edge: transparent;
-  --radius-button: 4px;
+  --radius-button: 3px;
   --shadow-3d: 5px 5px 0 #000000;
   --shadow-3d-pressed: 2px 2px 0 #000000;
   --shadow-3d-on-navy: 5px 5px 0 #000000, 5px 5px 0 1.5px var(--palette-ice);
@@ -176,18 +176,14 @@ h3 {
   z-index: 40;
   width: min(1168px, calc(100% - 2rem));
   margin-inline: auto;
-  border: 1px solid var(--color-glass-line);
-  border-radius: 2.1rem;
-  background: rgba(16, 24, 32, 0.36);
+  border-radius: var(--radius-button);
+  background: var(--palette-navy);
+  /* A solid shadow under the bar. The thin pale line keeps both visible over navy sections. */
+  box-shadow:
+    0 5px 0 #000000,
+    0 0 0 1.5px var(--button-edge),
+    0 5px 0 1.5px var(--button-edge);
   color: var(--color-ink);
-  transition: background-color 250ms ease;
-  backdrop-filter: blur(18px) saturate(1.4);
-}
-
-/* More solid over light sections and behind the open menu. */
-.site-header[data-solid="true"],
-.site-header:has(.nav-mobile[data-open="true"]) {
-  background: rgba(16, 24, 32, 0.86);
 }
 
 .site-header .site-shell {
@@ -336,7 +332,7 @@ h3 {
   min-width: 15rem;
   margin: 0;
   padding: 0.75rem 0.5rem;
-  border-radius: 14px;
+  border-radius: var(--radius-button);
   background: #ffffff;
   box-shadow: 0 18px 40px -14px rgba(16, 24, 32, 0.55);
   color: var(--color-ink);
@@ -346,7 +342,7 @@ h3 {
 .nav-dropdown a {
   display: block;
   padding: 0.7rem 0.75rem;
-  border-radius: 0.6rem;
+  border-radius: var(--radius-button);
 }
 
 .nav-dropdown a:hover {

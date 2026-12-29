@@ -11,9 +11,9 @@ import { newsletter } from "@/lib/site";
 
 export default function Home() {
   return (
-    <PageFrame overDark>
+    <PageFrame>
       <main id="main">
-        <section className="hero" id="home" data-under-header aria-labelledby="hero-heading">
+        <section className="hero" id="home" aria-labelledby="hero-heading">
           <HeroVideo />
           <div className="site-shell">
             <div className="hero-copy">
