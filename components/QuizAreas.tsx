@@ -5,7 +5,7 @@ export function QuizAreas({ areas }: { areas: ReturnType<typeof scoreQuiz>["area
   return (
     <ul className="quiz-areas">
       {areas.map((area) => (
-        <li key={area.id}>
+        <li key={area.topic}>
           <span>{area.topic}</span>
           <span className="quiz-bar" aria-hidden="true">
             <span style={{ width: `${area.percent}%` }} />

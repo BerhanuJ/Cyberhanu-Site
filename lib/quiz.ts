@@ -2,138 +2,172 @@ export type QuizOption = { label: string; points: number };
 
 export type QuizQuestion = {
   id: string;
-  /** Short name used in the results. */
-  topic: string;
+  /** Short name of the habit, used in the list of fixes. */
+  habit: string;
   question: string;
   options: QuizOption[];
   /** The next step, shown to anyone who didn't get full points. */
   tip: string;
 };
 
+export type QuizTopic = { name: string; questions: QuizQuestion[] };
+
 /**
+ * To swap a topic, change its entry here. The quiz, the results, the email and Home's example follow.
  * Every question is worth 10 points, so ten questions make 100%.
- * The advice follows CISA's Secure Our World, NIST SP 800-63B and the FTC's consumer alerts.
+ * The advice follows CISA's Secure Our World, NIST SP 800-63B and the FTC's consumer advice.
  */
-export const quizQuestions: QuizQuestion[] = [
+export const quizTopics: QuizTopic[] = [
   {
-    id: "passwords",
-    topic: "Passwords",
-    question: "How do you handle your passwords?",
-    options: [
-      { label: "I use the same one, or a few, almost everywhere", points: 0 },
-      { label: "I change a favorite a little for each site", points: 3 },
-      { label: "Most are different, and I remember them or write them down", points: 6 },
-      { label: "Every account has its own, saved in a password manager", points: 10 },
+    name: "Phishing",
+    questions: [
+      {
+        id: "messages",
+        habit: "Links in messages",
+        question: "A text from “your bank” says your account is locked, with a link to fix it. What do you do?",
+        options: [
+          { label: "Tap the link and sign in", points: 0 },
+          { label: "Reply and ask if it’s real", points: 2 },
+          { label: "Check whether the link looks right, then decide", points: 4 },
+          { label: "Leave the link alone and open my bank’s app myself", points: 10 },
+        ],
+        tip: "Don’t use the link in a message you didn’t expect. Open the app, or type the address yourself, and check there.",
+      },
+      {
+        id: "attachments",
+        habit: "Unexpected attachments",
+        question: "An email has an invoice attached for something you don’t remember buying. What do you do?",
+        options: [
+          { label: "Open it to see what it is", points: 0 },
+          { label: "Reply and ask what it’s for", points: 2 },
+          { label: "Open it if the sender’s address looks right", points: 4 },
+          { label: "Leave it closed and check with the company another way", points: 10 },
+        ],
+        tip: "Don’t open files you didn’t expect, even from a name you know. Contact the company through a website or phone number you already trust.",
+      },
     ],
-    tip: "Use a password manager to create and remember a different long password for every account. Start with your email and your bank.",
   },
   {
-    id: "email",
-    topic: "Your main email",
-    question: "What protects your main email account besides a password?",
-    options: [
-      { label: "Nothing, or I’m not sure", points: 0 },
-      { label: "A code sent by text message", points: 6 },
-      { label: "A code or prompt from an app", points: 8 },
-      { label: "A passkey or a security key", points: 10 },
+    name: "Passwords",
+    questions: [
+      {
+        id: "passwords",
+        habit: "Reused passwords",
+        question: "How do you handle your passwords?",
+        options: [
+          { label: "I use the same one, or a few, almost everywhere", points: 0 },
+          { label: "I change a favorite a little for each site", points: 3 },
+          { label: "Most are different, and I remember them or write them down", points: 6 },
+          { label: "Every account has its own, saved in a password manager", points: 10 },
+        ],
+        tip: "Use a password manager to create and remember a different long password for every account. Start with your email and your bank.",
+      },
+      {
+        id: "email",
+        habit: "Two-step verification",
+        question: "What protects your main email account besides a password?",
+        options: [
+          { label: "Nothing, or I’m not sure", points: 0 },
+          { label: "A code sent by text message", points: 6 },
+          { label: "A code or prompt from an app", points: 8 },
+          { label: "A passkey or a security key", points: 10 },
+        ],
+        tip: "Your email can reset most of your other passwords, so protect it first. Turn on two-step verification, and use a passkey or security key if your provider offers one.",
+      },
     ],
-    tip: "Your email can reset most of your other passwords, so protect it first. Turn on two-step verification, and use a passkey or security key if your provider offers one.",
   },
   {
-    id: "accounts",
-    topic: "Your other accounts",
-    question: "Which other accounts have two-step verification turned on?",
-    options: [
-      { label: "None, or I’m not sure", points: 0 },
-      { label: "Only where the site forced me to", points: 3 },
-      { label: "The important ones, like my bank", points: 7 },
-      { label: "Every account that offers it", points: 10 },
+    name: "Downloads",
+    questions: [
+      {
+        id: "downloads",
+        habit: "Where your apps come from",
+        question: "You need a new app or program. Where do you get it?",
+        options: [
+          { label: "Whatever comes up first in a search, ads included", points: 0 },
+          { label: "A site with free downloads", points: 2 },
+          { label: "I search for it and pick a site that looks right", points: 5 },
+          { label: "The official app store, or the maker’s own site", points: 10 },
+        ],
+        tip: "Use your device’s app store, or type the maker’s address yourself. Skip download ads and free copies of paid apps, movies and games, because they often carry malware.",
+      },
+      {
+        id: "popups",
+        habit: "Fake virus warnings",
+        question: "A web page suddenly warns that your computer has a virus. What do you do?",
+        options: [
+          { label: "Call the number on the screen", points: 0 },
+          { label: "Download the cleanup tool it offers", points: 0 },
+          { label: "Close the page and carry on", points: 7 },
+          { label: "Close the page and scan with security software I already have", points: 10 },
+        ],
+        tip: "Never call a number or download a tool from a pop-up. Close the page, then run a scan with security software you already trust.",
+      },
     ],
-    tip: "Turn on two-step verification for your bank, social media and shopping accounts. It helps keep people out even when they have your password.",
   },
   {
-    id: "updates",
-    topic: "Updates",
-    question: "Your phone or computer says an update is ready. What happens?",
-    options: [
-      { label: "I ignore it for as long as I can", points: 0 },
-      { label: "I get to it in a few weeks", points: 4 },
-      { label: "I install it within a few days", points: 8 },
-      { label: "Updates install automatically", points: 10 },
+    name: "Social Engineering",
+    questions: [
+      {
+        id: "calls",
+        habit: "Urgent calls for money",
+        question: "A family member calls in a panic and needs money right now. It sounds just like them. What do you do?",
+        options: [
+          { label: "Send it, because I know that voice", points: 0 },
+          { label: "Ask a few questions, then send it", points: 4 },
+          { label: "Hang up and call them back on the number I already have", points: 10 },
+        ],
+        tip: "AI can copy a voice from a short clip. Hang up and call back on a number you already have, or agree on a family code word ahead of time.",
+      },
+      {
+        id: "codes",
+        habit: "Sharing codes",
+        question: "Your bank’s “fraud team” calls and asks for the code you were just texted. What do you do?",
+        options: [
+          { label: "Read them the code", points: 0 },
+          { label: "Ask them to prove who they are, then share it", points: 2 },
+          { label: "Keep the code to myself, but stay on the call", points: 6 },
+          { label: "Hang up and call the number on the back of my card", points: 10 },
+        ],
+        tip: "Never share a verification code with someone who calls you, whoever they say they are. Hang up, then call the number on your card.",
+      },
     ],
-    tip: "Turn on automatic updates for your phone, computer, browser and apps. Updates close holes that criminals already know about.",
   },
   {
-    id: "messages",
-    topic: "Suspicious messages",
-    question: "A text from “your bank” says your account is locked, with a link to fix it. What do you do?",
-    options: [
-      { label: "Tap the link and sign in", points: 0 },
-      { label: "Reply and ask if it’s real", points: 2 },
-      { label: "Check whether the link looks right, then decide", points: 4 },
-      { label: "Leave the link alone and open my bank’s app myself", points: 10 },
+    name: "Software Updates",
+    questions: [
+      {
+        id: "updates",
+        habit: "Installing updates",
+        question: "Your phone or computer says an update is ready. What happens?",
+        options: [
+          { label: "I ignore it for as long as I can", points: 0 },
+          { label: "I get to it in a few weeks", points: 4 },
+          { label: "I install it within a few days", points: 8 },
+          { label: "Updates install automatically", points: 10 },
+        ],
+        tip: "Turn on automatic updates for your phone, computer, browser and apps. Updates close holes that criminals already know about.",
+      },
+      {
+        id: "old-devices",
+        habit: "Devices that are too old",
+        question: "Do your phone, computer and home router still get updates from their makers?",
+        options: [
+          { label: "I’ve never checked", points: 0 },
+          { label: "Some don’t, and I still use them for everything", points: 2 },
+          { label: "Some don’t, but I keep them away from important accounts", points: 5 },
+          { label: "Yes, and I replace a device when its updates stop", points: 10 },
+        ],
+        tip: "Look up whether your phone, computer and router still get updates. Replace any that don’t, because new holes in them won’t get fixed.",
+      },
     ],
-    tip: "Don’t use the link in a message you didn’t expect. Open the app, or type the address yourself, and check there.",
-  },
-  {
-    id: "calls",
-    topic: "Urgent calls",
-    question: "A family member calls in a panic and needs money right now. It sounds just like them. What do you do?",
-    options: [
-      { label: "Send it, because I know that voice", points: 0 },
-      { label: "Ask a few questions, then send it", points: 4 },
-      { label: "Hang up and call them back on the number I already have", points: 10 },
-    ],
-    tip: "AI can copy a voice from a short clip. Hang up and call back on a number you already have, or agree on a family code word ahead of time.",
-  },
-  {
-    id: "lock",
-    topic: "Lost phone",
-    question: "If you lost your phone today, how protected would it be?",
-    options: [
-      { label: "It has no lock", points: 0 },
-      { label: "It has a simple code, like 1234 or a birthday", points: 3 },
-      { label: "It has a strong code, or face or fingerprint unlock", points: 7 },
-      { label: "It’s locked like that, and I could find or erase it remotely", points: 10 },
-    ],
-    tip: "Use a code of six digits or more that nobody could guess, and turn on Find My iPhone or Find Hub for Android so you can lock or erase a lost phone.",
-  },
-  {
-    id: "backups",
-    topic: "Backups",
-    question: "Your computer or phone dies tonight. What happens to your photos and files?",
-    options: [
-      { label: "They’re gone", points: 0 },
-      { label: "I’d get some back, from an old copy", points: 4 },
-      { label: "They back up automatically to one place", points: 8 },
-      { label: "They back up automatically, and I keep a second copy", points: 10 },
-    ],
-    tip: "Turn on automatic backups, then keep a second copy of what matters somewhere separate, like a drive you unplug.",
-  },
-  {
-    id: "breaches",
-    topic: "Data breaches",
-    question: "A company you use says your data was stolen. What do you do?",
-    options: [
-      { label: "Nothing. It happens all the time", points: 0 },
-      { label: "Change my password on that site", points: 6 },
-      { label: "Change it there and anywhere else I used it, and watch my accounts", points: 10 },
-    ],
-    tip: "Change the stolen password everywhere you used it, then watch your accounts. In the US, you can also freeze your credit for free.",
-  },
-  {
-    id: "ai",
-    topic: "AI tools",
-    question: "What do you share with AI chatbots?",
-    options: [
-      { label: "Anything, including passwords or private documents", points: 0 },
-      { label: "Work or personal details, without thinking much about it", points: 3 },
-      { label: "I leave out most private details", points: 7 },
-      { label: "Nothing private, and I’ve checked the privacy settings. Or I don’t use them", points: 10 },
-    ],
-    tip: "Leave passwords, ID numbers and private work out of chatbots, and check the settings for whether your chats are used for training.",
   },
 ];
+
+/** Every question in order, with the name of its topic. */
+export const quizQuestions = quizTopics.flatMap(({ name, questions }) =>
+  questions.map((item) => ({ ...item, topic: name })),
+);
 
 const levels = [
   {
@@ -160,22 +194,28 @@ const levels = [
 
 export type QuizAnswers = Record<string, number>;
 
-/** Turns the chosen option of every question into a 0 to 100% score. */
+/** Turns the chosen option of every question into a 0 to 100% score, in total and for each topic. */
 export function scoreQuiz(answers: QuizAnswers) {
-  const areas = quizQuestions.map((item) => {
-    const best = Math.max(...item.options.map((option) => option.points));
-    const points = item.options[answers[item.id]]?.points ?? 0;
-    return { ...item, percent: Math.round((points / best) * 100) };
-  });
-  const score = Math.round(areas.reduce((sum, area) => sum + area.percent, 0) / areas.length);
+  const percentOf = (questions: QuizQuestion[]) => {
+    const points = questions.map((item) => item.options[answers[item.id]]?.points ?? 0);
+    return Math.round(points.reduce((sum, value) => sum + value, 0) * (10 / questions.length));
+  };
+  const areas = quizTopics.map(({ name, questions }) => ({
+    topic: name,
+    percent: percentOf(questions),
+  }));
+  const score = percentOf(quizQuestions);
   const level = levels.find((item) => score >= item.from) ?? levels[levels.length - 1];
-  // Weakest first. Equal scores keep the order of the questions, most important first.
-  const fixes = areas.filter((area) => area.percent < 100).sort((a, b) => a.percent - b.percent);
+  // Weakest first. Equal scores keep the order of the questions.
+  const fixes = quizQuestions
+    .map((item) => ({ ...item, percent: percentOf([item]) }))
+    .filter((item) => item.percent < 100)
+    .sort((a, b) => a.percent - b.percent);
   return { score, level, areas, fixes };
 }
 
 /** The made-up visitor behind the example on Home: which option they chose for each question. */
-const exampleChoices = [2, 2, 1, 3, 2, 2, 1, 1, 1, 2];
+const exampleChoices = [2, 3, 2, 1, 3, 2, 1, 2, 3, 2];
 
 export const exampleResults = scoreQuiz(
   Object.fromEntries(quizQuestions.map((item, index) => [item.id, exampleChoices[index]])),

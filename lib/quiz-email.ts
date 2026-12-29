@@ -16,9 +16,9 @@ export function quizResultsEmail(answers: QuizAnswers) {
     `Your security hygiene score: ${score}%`,
     `${level.title}. ${level.summary}`,
     ...(topFixes.length > 0
-      ? ["Fix these first", ...topFixes.map((fix) => `${fix.topic}: ${fix.tip}`)]
+      ? ["Fix these first", ...topFixes.map((fix) => `${fix.habit}: ${fix.tip}`)]
       : []),
-    ["Your score by area", ...areas.map((area) => `${area.topic}: ${area.percent}%`)].join("\n"),
+    ["Your score by topic", ...areas.map((area) => `${area.topic}: ${area.percent}%`)].join("\n"),
     `Take it again: ${quizUrl}`,
     why,
   ].join("\n\n");
@@ -37,12 +37,12 @@ ${
 ${topFixes
   .map(
     (fix) =>
-      `<div style="margin:0 0 16px;padding-left:16px;border-left:4px solid #0000ff"><strong>${fix.topic}</strong><br><span style="color:#354b60">${fix.tip}</span></div>`,
+      `<div style="margin:0 0 16px;padding-left:16px;border-left:4px solid #0000ff"><strong>${fix.habit}</strong><br><span style="color:#354b60">${fix.tip}</span></div>`,
   )
   .join("\n")}`
     : ""
 }
-<h2 style="margin:32px 0 8px;font-size:20px">Your score by area</h2>
+<h2 style="margin:32px 0 8px;font-size:20px">Your score by topic</h2>
 <table style="width:100%;border-collapse:collapse">
 ${areas
   .map(

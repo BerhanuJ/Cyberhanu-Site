@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { QuizAreas } from "@/components/QuizAreas";
-import { exampleResults } from "@/lib/quiz";
+import { exampleResults, quizTopics } from "@/lib/quiz";
 import { quiz } from "@/lib/site";
+
+// British English only leaves out the comma before "and", as the rest of the site does.
+const topics = new Intl.ListFormat("en-GB").format(
+  quizTopics.map((topic) => topic.name.toLowerCase()),
+);
 
 /** Home's quiz section: the invitation on the left, example results on the right. */
 export function QuizPromo() {
@@ -14,9 +19,8 @@ export function QuizPromo() {
           </h2>
           <p className="quiz-promo-question">{quiz.question}</p>
           <p>
-            Ten quick questions cover your passwords, accounts, devices, backups and how you handle
-            scams. You’ll get a score from 0 to 100%, a breakdown by topic and the fixes to make
-            first.
+            Ten quick questions cover {topics}. You’ll get a score from 0 to 100%, a breakdown by topic
+            and the fixes to make first.
           </p>
           <Link className="btn btn-primary" href="/quiz">
             Take the quiz
@@ -24,11 +28,11 @@ export function QuizPromo() {
         </div>
         <figure className="quiz-example" data-reveal>
           <div className="quiz-example-score">
-            <p>Example score</p>
+            <p>Your score is</p>
             <p>{exampleResults.score}%</p>
           </div>
           <div className="quiz-example-areas">
-            <h3>Your score by topic</h3>
+            <h3>Here’s how it breaks down</h3>
             <QuizAreas areas={exampleResults.areas} />
             <figcaption>These are example scores. Yours come from your answers.</figcaption>
           </div>
