@@ -16,7 +16,7 @@ export default function Quiz() {
   return (
     <PageFrame overDark>
       <main id="main">
-        <section className="page-hero glow quiz-hero" aria-labelledby="page-heading">
+        <section className="page-hero glow glow-to-footer quiz-hero" aria-labelledby="page-heading">
           <ArrowGlow settle />
           <div className="site-shell quiz-layout" data-under-header>
             <div className="quiz-intro">

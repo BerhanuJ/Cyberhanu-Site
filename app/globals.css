@@ -1945,6 +1945,22 @@ h3 {
   color: var(--color-ink);
 }
 
+/* For a .glow that is the last section: ends dark, so the footer follows straight on.
+   Use it with <ArrowGlow settle />. */
+.glow.glow-to-footer {
+  --glow-fade: clamp(7rem, 11vw, 9rem);
+  padding-bottom: var(--glow-fade);
+  background: linear-gradient(
+    to top,
+    var(--palette-navy),
+    var(--palette-royal) calc(var(--glow-fade) * 0.55),
+    #1a26b0 calc(var(--glow-fade) * 0.8),
+    var(--palette-slate) calc(var(--glow-fade) * 1.2),
+    #1b2a3a 78%,
+    var(--palette-navy)
+  );
+}
+
 .arrow-glow {
   position: absolute;
   inset: 0;
@@ -2021,19 +2037,7 @@ h3 {
 .quiz-hero {
   /* Lets the left side stay in view next to long results. */
   overflow: clip;
-  --glow-fade: clamp(7rem, 11vw, 9rem);
   padding-top: 8.5rem;
-  padding-bottom: var(--glow-fade);
-  /* Ends dark, so the footer follows straight on. */
-  background: linear-gradient(
-    to top,
-    var(--palette-navy),
-    var(--palette-royal) calc(var(--glow-fade) * 0.55),
-    #1a26b0 calc(var(--glow-fade) * 0.8),
-    var(--palette-slate) calc(var(--glow-fade) * 1.2),
-    #1b2a3a 78%,
-    var(--palette-navy)
-  );
 }
 
 .quiz-layout {
