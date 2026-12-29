@@ -1,7 +1,7 @@
 /** Opens the newest YouTube upload. See app/latest-video/route.ts. */
-export function WatchLatestButton() {
+export function WatchLatestButton({ className = "btn btn-primary" }: { className?: string }) {
   return (
-    <a className="btn btn-primary" href="/latest-video" target="_blank" rel="noopener noreferrer">
+    <a className={className} href="/latest-video" target="_blank" rel="noopener noreferrer">
       Watch Latest Video
     </a>
   );
