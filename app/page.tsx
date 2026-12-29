@@ -6,7 +6,7 @@ import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
-import { newsletter, newsletterLink } from "@/lib/site";
+import { newsletter, newsletterLink, quiz } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -65,6 +65,15 @@ export default function Home() {
               </Link>
             </div>
             <Portrait />
+          </div>
+        </section>
+
+        <section className="quiz-band" id="quiz" aria-labelledby="quiz-heading">
+          <div className="site-shell quiz-band-inner">
+            <h2 id="quiz-heading">{quiz.question}</h2>
+            <Link className="btn btn-primary" href="/quiz">
+              Take the quiz
+            </Link>
           </div>
         </section>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ConsentReset } from "@/components/ConsentReset";
 import { PageFrame } from "@/components/PageFrame";
-import { contactEmail } from "@/lib/site";
+import { canEmailResults, contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Cyberhanu",
@@ -64,6 +64,36 @@ export default function Privacy() {
             The CyberBrew signup isn&apos;t open yet. The form doesn&apos;t send
             or save your name or email address.
           </p>
+
+          <h2>Security hygiene quiz</h2>
+          <p>
+            Your answers and score stay in the page while it&apos;s open. This
+            site doesn&apos;t save them. If you accept analytics, the quiz text
+            is hidden from Microsoft Clarity&apos;s recordings, but Clarity and
+            Google can still see that you visited the page and clicked on it.
+          </p>
+          {canEmailResults() ? (
+            <p>
+              If you ask for your results by email, your address and results go
+              to Resend, the service that delivers the email. Resend keeps a
+              record of emails it sends. This site doesn&apos;t keep your
+              address, and asking for your results doesn&apos;t sign you up for
+              the newsletter. Resend explains how it handles data in its{" "}
+              <a
+                href="https://resend.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                privacy policy
+              </a>
+              .
+            </p>
+          ) : (
+            <p>
+              Emailed results aren&apos;t available yet. That form doesn&apos;t
+              send or save your email address.
+            </p>
+          )}
 
           <h2>Questions</h2>
           <p>

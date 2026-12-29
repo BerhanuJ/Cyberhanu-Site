@@ -40,6 +40,7 @@ export const resourcesLink: NavLink = {
   children: [
     { href: "/blog", label: "Blog" },
     { href: "/newsletter", label: "Newsletter" },
+    { href: "/quiz", label: "Security Hygiene Quiz" },
   ],
 };
 
@@ -55,6 +56,14 @@ export const newsletter = {
   description:
     "BJ’s personal tips and tricks, best practices, and the cybersecurity news and advancements worth knowing.",
 } as const;
+
+export const quiz = {
+  question: "How good is your security hygiene?",
+  description: "Answer 10 quick questions and get a score from 0 to 100%, with the fixes to make first.",
+} as const;
+
+/** Emailed results need a Resend key. Set RESEND_API_KEY in Vercel, then redeploy. */
+export const canEmailResults = () => Boolean(process.env.RESEND_API_KEY);
 
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;
 
