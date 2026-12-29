@@ -1904,21 +1904,61 @@ h3 {
 }
 
 .meet-layout {
+  --meet-shadow: var(--palette-ice);
   display: grid;
   gap: 3rem;
 }
 
+/* The highlighted name steps down onto a second line. */
 .meet-layout h2 {
-  font-size: clamp(3rem, 8.5vw, 6.25rem);
-  font-weight: 600;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 0.18em;
+  justify-content: start;
+  align-items: baseline;
+  font-size: clamp(2.5rem, 13vw, 5.4rem);
+  font-weight: 700;
   line-height: 1;
 }
 
-/* The photo leans, with a royal blue block behind it. */
+.meet-name {
+  justify-self: start;
+  padding: 0.06em 0.14em 0.1em;
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.meet-name + .meet-name {
+  grid-column: 2;
+  margin-left: 0.3em;
+}
+
+/* The photo leans, with a royal blue outline and a solid shadow box behind it. */
 .meet-layout .portrait {
-  width: calc(100% - 1.25rem);
+  width: calc(100% - 1.75rem);
+  margin-left: 0.3rem;
   rotate: 2deg;
-  box-shadow: 1.1rem 1.1rem 0 var(--palette-royal);
+  box-shadow:
+    0 0 0 5px var(--palette-royal),
+    1.2rem 1.2rem 0 5px var(--meet-shadow);
+}
+
+/* Jumps like the quiz button (quiz-nudge), half a turn apart so they never move together. */
+.meet-layout .btn-royal {
+  box-shadow: 6px 6px 0 var(--meet-shadow);
+  animation: quiz-nudge 5s linear -2.5s infinite;
+}
+
+.meet-layout .btn-royal:hover,
+.meet-layout .btn-royal:focus-visible,
+.meet-layout .btn-royal:active {
+  animation: none;
+}
+
+/* Pressing pushes the button down onto its shadow. */
+.meet-layout .btn-royal:active {
+  box-shadow: 2px 2px 0 var(--meet-shadow);
+  transform: translate(4px, 4px);
 }
 
 .meet-layout .portrait-figure figcaption {

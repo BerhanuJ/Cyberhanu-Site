@@ -56,13 +56,13 @@ export default function Home() {
         <section className="section section-white" id="about" aria-labelledby="about-heading">
           <div className="site-shell meet-layout">
             <div className="prose" data-reveal>
-              <h2 id="about-heading">Meet Berhanu</h2>
+              <h2 id="about-heading">
+                Meet <span className="meet-name">Berhanu</span>{" "}
+                <span className="meet-name">Jacob</span>
+              </h2>
               <p>
-                I&apos;m Berhanu Jacob, BJ for short. I work in cybersecurity,
-                and I grew up in Sacramento.
-              </p>
-              <p>
-                Tech&apos;s most important conversations are getting lost in jargon.
+                Call me BJ. I work in cybersecurity and grew up in Sacramento. I
+                make videos that cut through the jargon.
               </p>
               <Link className="btn btn-royal section-link" href="/about">
                 Read My Story
