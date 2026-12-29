@@ -5,6 +5,7 @@ import { MovingLine } from "@/components/MovingLine";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
+import { QuizPromo } from "@/components/QuizPromo";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
 import { newsletter } from "@/lib/site";
@@ -66,6 +67,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <QuizPromo />
 
         <section className="section" id="watch" aria-labelledby="watch-heading">
           <div className="site-shell">

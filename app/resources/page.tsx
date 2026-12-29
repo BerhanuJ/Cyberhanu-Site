@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SitePage } from "@/components/SitePage";
-import { newsletter } from "@/lib/site";
+import { newsletter, quiz } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resources | Cyberhanu",
-  description: "The Cyberhanu blog and The CyberBrew newsletter, in one place.",
+  description: "The Cyberhanu blog, The CyberBrew newsletter and the security hygiene quiz, in one place.",
 };
 
 export default function Resources() {
   return (
     <SitePage
       title="Resources"
-      intro="Cybersecurity and AI stories to read, on the blog or in your inbox."
+      intro="Cybersecurity and AI stories to read, and a quiz to check your own habits."
     >
       <section className="section section-white" aria-label="All resources">
         <div className="site-shell resource-grid">
@@ -41,6 +41,21 @@ export default function Resources() {
               </p>
               <Link className="btn btn-primary section-link" href="/newsletter">
                 Join Newsletter
+              </Link>
+            </div>
+          </article>
+          <article className="layer-card" data-reveal>
+            <svg className="format-art post-art" viewBox="0 0 320 180" aria-hidden="true">
+              <path className="art-solid" d="M160 34l48 16v36c0 30-20 48-48 60-28-12-48-30-48-60V50z" />
+              <path className="art-accent" d="M138 88l16 16 30-32" />
+            </svg>
+            <div className="layer-card-text">
+              <h2>Security Hygiene Quiz</h2>
+              <p>
+                {quiz.question} {quiz.description}
+              </p>
+              <Link className="btn btn-primary section-link" href="/quiz">
+                Take the quiz
               </Link>
             </div>
           </article>

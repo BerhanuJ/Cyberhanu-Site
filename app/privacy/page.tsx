@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ConsentReset } from "@/components/ConsentReset";
 import { PageFrame } from "@/components/PageFrame";
-import { contactEmail } from "@/lib/site";
+import { canEmailResults, contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Cyberhanu",
@@ -63,6 +63,42 @@ export default function Privacy() {
           <p>
             The CyberBrew signup isn&apos;t open yet. The form doesn&apos;t send
             or save your name or email address.
+          </p>
+
+          <h2>Security hygiene quiz</h2>
+          <p>
+            Your answers and score stay in the page while it&apos;s open. This
+            site doesn&apos;t save them. If you accept analytics, the quiz text
+            is hidden from Microsoft Clarity&apos;s recordings, but Clarity and
+            Google can still see that you visited the page and clicked on it.
+          </p>
+          {canEmailResults() ? (
+            <p>
+              The quiz asks for your first name and email address before it
+              shows your score. Your address and results go to Resend, the
+              service that delivers the email. Resend keeps a record of emails
+              it sends. Your name stays in the page, and this site doesn&apos;t
+              keep your address. Taking the quiz doesn&apos;t sign you up for
+              the newsletter. Resend explains how it handles data in its{" "}
+              <a
+                href="https://resend.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                privacy policy
+              </a>
+              .
+            </p>
+          ) : (
+            <p>
+              Emailed results aren&apos;t available yet. The name and email
+              fields before your score are optional, and what you enter
+              isn&apos;t sent or saved.
+            </p>
+          )}
+          <p>
+            The quiz also has an optional phone field. It isn&apos;t used yet,
+            so a number entered there isn&apos;t sent or saved.
           </p>
 
           <h2>Questions</h2>

@@ -2001,7 +2001,7 @@ h3 {
   }
 
   .resource-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .video-grid {
@@ -2060,6 +2060,517 @@ h3 {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Security hygiene quiz ----------------------------------------------------- */
+
+/* Home: the invitation on the left, example results on the right. Navy edges join the dark sections around it. */
+.quiz-promo {
+  color-scheme: dark;
+  --color-ink: #ffffff;
+  --color-ink-muted: var(--palette-frost);
+  --color-button: var(--palette-royal);
+  --color-button-hover: var(--palette-navy);
+  --color-button-ink: #ffffff;
+  --color-focus: var(--palette-mist);
+  padding: clamp(5rem, 9vw, 7.5rem) 0;
+  background: linear-gradient(
+    var(--palette-navy),
+    var(--palette-slate) 24%,
+    var(--palette-slate) 76%,
+    var(--palette-navy)
+  );
+  color: var(--color-ink);
+}
+
+.quiz-promo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.quiz-promo h2 {
+  /* Keeps the tilted block on one line. */
+  font-size: clamp(1.4rem, 7.2vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.quiz-promo p {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+}
+
+.quiz-promo .quiz-promo-question {
+  margin-top: 1.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.quiz-example {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  max-width: 32rem;
+  margin: 0;
+}
+
+.quiz-example > div {
+  border-radius: var(--radius-card);
+  background: var(--palette-navy);
+  box-shadow: var(--shadow-3d);
+}
+
+/* Sits over the top right corner of the breakdown. */
+.quiz-example .quiz-example-score {
+  z-index: 1;
+  justify-self: end;
+  margin-bottom: -1.25rem;
+  padding: 1rem 1.75rem 1.1rem;
+  border: 1px solid var(--palette-slate);
+  text-align: center;
+}
+
+.quiz-example-score p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.quiz-example-score p + p {
+  color: var(--palette-ice);
+  font-size: clamp(3.25rem, 7vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.quiz-example-areas {
+  padding: 2.25rem clamp(1.25rem, 3vw, 2rem) 1.5rem;
+}
+
+.quiz-example h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.quiz-example .quiz-bar {
+  background: var(--palette-slate);
+}
+
+.quiz-example .quiz-bar span {
+  background: var(--palette-ice);
+  /* QuizExample moves the bars itself, in step with the numbers. */
+  transition: none;
+}
+
+.quiz-example figcaption {
+  margin-top: 1.25rem;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 900px) {
+  .quiz-promo-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quiz-promo h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+  }
+
+  .quiz-example .quiz-example-score {
+    margin-right: -0.75rem;
+  }
+
+  .quiz-example {
+    justify-self: end;
+  }
+}
+
+.quiz-promo .btn {
+  margin-top: 2rem;
+  min-height: 3.5rem;
+  padding-inline: 2rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  /* Still for reduced motion, like every animation here. */
+  animation: quiz-nudge 5s linear infinite;
+  box-shadow: var(--shadow-3d);
+}
+
+/* Holds still for anyone about to press it. */
+.quiz-promo .btn:hover,
+.quiz-promo .btn:focus-visible,
+.quiz-promo .btn:active {
+  animation: none;
+}
+
+/* Pressing pushes the button down onto its shadow. */
+.quiz-promo .btn:active {
+  box-shadow: var(--shadow-3d-pressed);
+  transform: translate(3px, 3px);
+}
+
+/* A small jump in the last 0.4 seconds of every 5. */
+@keyframes quiz-nudge {
+  0%,
+  92%,
+  100% {
+    translate: 0 0;
+  }
+
+  94% {
+    translate: 3px 3px;
+  }
+
+  97% {
+    translate: -3px -3px;
+  }
+}
+
+/* The question on the left, the quiz card on the right. They stack on phones. */
+.quiz-hero {
+  /* Lets the left side stay in view next to long results. */
+  overflow: clip;
+  --glow-fade: clamp(7rem, 11vw, 9rem);
+  padding-top: 8.5rem;
+  padding-bottom: var(--glow-fade);
+  /* Ends dark, so the footer follows straight on. */
+  background: linear-gradient(
+    to top,
+    var(--palette-navy),
+    var(--palette-royal) calc(var(--glow-fade) * 0.55),
+    #1a26b0 calc(var(--glow-fade) * 0.8),
+    var(--palette-slate) calc(var(--glow-fade) * 1.2),
+    #1b2a3a 78%,
+    var(--palette-navy)
+  );
+}
+
+.quiz-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.quiz-hero h1 {
+  /* Keeps the tilted block to two lines. */
+  font-size: clamp(1.9rem, 9.8vw, 4.1rem);
+  line-height: 1.14;
+  font-weight: 600;
+}
+
+/* Keeps the label off the letters above it. */
+.quiz-hero .title-label {
+  margin-top: 0.14em;
+}
+
+.quiz-hero .page-intro {
+  margin-top: 1.75rem;
+}
+
+.quiz-card {
+  color-scheme: light;
+  --color-ink: var(--palette-navy);
+  --color-ink-muted: var(--palette-slate);
+  --color-button: var(--palette-slate);
+  --color-button-hover: var(--palette-navy);
+  --color-button-ink: #ffffff;
+  --color-focus: var(--palette-slate);
+  --color-field-line: var(--palette-slate);
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: clamp(2rem, 5vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: var(--radius-card);
+  background: var(--palette-mist);
+  box-shadow: 0 28px 60px -24px rgba(16, 24, 32, 0.7);
+  color: var(--color-ink);
+}
+
+.quiz-card h2 {
+  margin-top: 0.75rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.quiz-card h2:focus {
+  outline: none;
+}
+
+@media (min-width: 900px) {
+  .quiz-hero {
+    padding-top: 10rem;
+  }
+
+  .quiz-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem;
+  }
+
+  .quiz-intro {
+    position: sticky;
+    top: 8rem;
+  }
+
+  .quiz-hero h1 {
+    font-size: clamp(2.85rem, 5.1vw, 3.7rem);
+  }
+}
+
+.quiz-card h3 {
+  margin-top: 2.75rem;
+}
+
+.quiz-count,
+.quiz-topic {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+
+.quiz-topic {
+  color: var(--palette-royal);
+}
+
+.quiz-bar {
+  display: block;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--palette-ice);
+}
+
+/* Along the top edge of the card. */
+.quiz-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  border-radius: 0;
+}
+
+.quiz-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--palette-royal);
+  transition: width 350ms var(--ease-out);
+}
+
+.quiz-options,
+.quiz-fixes,
+.quiz-areas {
+  display: grid;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-options {
+  gap: 0.75rem;
+}
+
+.quiz-options label {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.8rem 1.1rem;
+  border: 1.5px solid var(--palette-slate);
+  border-radius: 14px;
+  background: #ffffff;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.quiz-options input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  accent-color: var(--palette-royal);
+}
+
+.quiz-options label:has(:checked) {
+  border-color: var(--palette-royal);
+  box-shadow: inset 0 0 0 1.5px var(--palette-royal);
+}
+
+.quiz-options label:has(:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.quiz-options input:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .quiz-options label:hover {
+    border-color: var(--palette-royal);
+  }
+}
+
+.quiz-steps {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.quiz-back {
+  border-color: var(--palette-slate);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.quiz-next {
+  --color-button: var(--palette-royal);
+  flex: 0 1 12rem;
+}
+
+.quiz-steps .btn:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* The name and email step before the score. */
+.quiz-lead {
+  margin: 0.5rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.quiz-details label {
+  display: block;
+  margin: 1.25rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.quiz-details input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-field-line);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.quiz-details [aria-invalid="true"] {
+  border-color: var(--palette-royal);
+  box-shadow: 0 0 0 1px var(--palette-royal);
+}
+
+.quiz-details .form-note,
+.quiz-mail .form-note {
+  margin: 0.5rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.quiz-details #quiz-details-note {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.quiz-details .quiz-next {
+  flex-basis: 14rem;
+}
+
+.quiz-mail + .btn {
+  margin-top: 1rem;
+}
+
+.quiz-score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+}
+
+.quiz-score > div {
+  flex: 1 1 16rem;
+}
+
+.quiz-score h2 {
+  margin-top: 0;
+}
+
+.quiz-score p {
+  margin: 0.5rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.quiz-score .quiz-percent {
+  margin: 0;
+  color: var(--palette-royal);
+  font-size: clamp(4.5rem, 14vw, 7rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.quiz-fixes {
+  gap: 1.25rem;
+}
+
+.quiz-fixes li {
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--palette-royal);
+}
+
+.quiz-fixes p {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.quiz-areas {
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.quiz-areas li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 9.5rem) minmax(0, 1fr) 3rem;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* A round marker in front of each topic. */
+.quiz-areas li::before {
+  width: 1.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--palette-ice);
+  content: "";
+}
+
+.quiz-example .quiz-areas li::before {
+  background: var(--palette-slate);
+}
+
+.quiz-areas li > :last-child {
+  text-align: right;
+}
+
+.quiz-note {
+  margin: 1.25rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 @media (prefers-reduced-motion: reduce) {
