@@ -1199,6 +1199,92 @@ h3 {
   color: var(--color-ink-muted);
 }
 
+/* Home: the headline on the left, the question form on the right. They stack on phones. */
+.question-band {
+  --color-button: var(--palette-royal);
+  --color-button-hover: var(--palette-navy);
+  --color-button-ink: #ffffff;
+  --color-focus: var(--palette-royal);
+  padding: clamp(4rem, 9vw, 7rem) 0;
+  background: var(--palette-ice);
+}
+
+.question-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+}
+
+.question-band h2 {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.question-band h2 + p {
+  margin: 1.25rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.question-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.question-form label span {
+  font-weight: 400;
+}
+
+.question-form textarea,
+.question-form input {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid var(--color-field-line);
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.question-form textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.question-form ::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+
+.question-form .btn {
+  min-height: 3.5rem;
+  padding-inline: 2.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.question-form .form-note {
+  color: var(--color-ink);
+}
+
+.question-form .form-note a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 900px) {
+  .question-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+  }
+}
+
 /* Home: a slim strip, name and description on the left, the signup on the right. */
 .signup-strip {
   color-scheme: dark;

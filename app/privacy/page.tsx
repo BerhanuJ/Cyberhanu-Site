@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ConsentReset } from "@/components/ConsentReset";
 import { PageFrame } from "@/components/PageFrame";
-import { canEmailResults, contactEmail } from "@/lib/site";
+import { canEmailResults, canSendQuestions, contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Cyberhanu",
@@ -64,6 +64,31 @@ export default function Privacy() {
             The CyberBrew signup isn&apos;t open yet. The form doesn&apos;t send
             or save your name or email address.
           </p>
+
+          <h2>Cybersecurity questions</h2>
+          {canSendQuestions() ? (
+            <p>
+              A question you send from the home page reaches my inbox by email,
+              with your email address if you add one. It goes through Resend,
+              the service that delivers the email, which keeps a record of
+              emails it sends. I may answer your question in a video or post.
+              Sending one doesn&apos;t sign you up for the newsletter. Resend
+              explains how it handles data in its{" "}
+              <a
+                href="https://resend.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                privacy policy
+              </a>
+              .
+            </p>
+          ) : (
+            <p>
+              The question form on the home page isn&apos;t open yet. It
+              doesn&apos;t send or save your question or email address.
+            </p>
+          )}
 
           <h2>Security hygiene quiz</h2>
           <p>
