@@ -17,7 +17,7 @@ export default function Home() {
           <HeroVideo />
           <div className="site-shell">
             <div className="hero-copy">
-              <p className="name-tag">Hi, I&apos;m Berhanu Jacob!</p>
+              <p className="name-tag">Hi, I&apos;m BJ!</p>
               <h1 id="hero-heading">
                 Cybersecurity and AI that actually{" "}
                 <span className="marked">
