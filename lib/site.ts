@@ -66,3 +66,8 @@ export const quiz = {
 export const canEmailResults = () => Boolean(process.env.RESEND_API_KEY);
 
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;
+
+export const legalLinks: NavLink[] = [
+  { href: "/terms", label: "Terms of Service" },
+  { href: "/privacy", label: "Privacy Policy" },
+];
