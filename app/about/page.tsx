@@ -11,7 +11,7 @@ import { Portrait } from "@/components/Portrait";
 import { SocialIcon } from "@/components/SocialIcon";
 import { StoryTimeline } from "@/components/StoryTimeline";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
-import { aboutPhotos, questions, securityOrder } from "@/lib/about";
+import { aboutPhotos, questions } from "@/lib/about";
 import { newsletter, newsletterLink, socialLinks, type SocialNetwork } from "@/lib/site";
 import { storyMoments } from "@/lib/story";
 import "./about.css";
@@ -200,32 +200,6 @@ export default function About() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        <section className="about-section" aria-labelledby="order-heading">
-          <div className="site-shell">
-            <div className="about-head" data-reveal>
-              <h2 id="order-heading">
-                <span className="keep-case">BJ’s</span>{" "}
-                <span className="title-label">security order</span>
-              </h2>
-              <p>Five habits, in the order to fix them.</p>
-              <DraftTag />
-            </div>
-            <ol className="about-list about-steps">
-              {securityOrder.map((step, index) => (
-                <li key={step.title} data-reveal>
-                  <details name="security-order" open={index === 0}>
-                    <summary>
-                      <span className="about-number">{index + 1}</span>
-                      {step.title}
-                    </summary>
-                    <p>{step.body}</p>
-                  </details>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 

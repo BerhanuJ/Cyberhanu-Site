@@ -401,31 +401,6 @@
   text-underline-offset: 0.25em;
 }
 
-.about-steps details {
-  --color-ink-muted: var(--palette-slate);
-  --color-focus: var(--palette-ice);
-  border-left: 8px solid var(--palette-royal);
-  background: var(--palette-mist);
-  color: var(--palette-navy);
-}
-
-/* Lines up with the title, after the number. */
-.about-steps details > p {
-  padding-left: 4.25rem;
-}
-
-.about-number {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: var(--palette-navy);
-  color: #ffffff;
-  font-size: 1.05rem;
-}
-
 /* Follow along ------------------------------------------------------------- */
 
 .about-follow {
