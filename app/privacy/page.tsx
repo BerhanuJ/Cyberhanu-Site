@@ -4,7 +4,7 @@ import { PageFrame } from "@/components/PageFrame";
 import { canEmailResults, canSendQuestions, contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy and Safety Notice | Cyberhanu",
+  title: "Privacy Policy | Cyberhanu",
   description: "What this site collects, why, and how to change your choice.",
 };
 
@@ -13,7 +13,7 @@ export default function Privacy() {
     <PageFrame>
       <main id="main" className="section section-white">
         <article className="site-shell prose policy">
-          <h1>Privacy and Safety Notice</h1>
+          <h1>Privacy Policy</h1>
           <p>Last updated December 28, 2026.</p>
 
           <h2>Analytics</h2>
@@ -62,7 +62,7 @@ export default function Privacy() {
           <h2>Newsletter</h2>
           <p>
             The CyberBrew signup isn&apos;t open yet. The form doesn&apos;t send
-            or save your email address.
+            or save your name or email address.
           </p>
 
           <h2>Cybersecurity questions</h2>

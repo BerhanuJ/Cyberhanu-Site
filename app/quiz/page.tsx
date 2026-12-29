@@ -20,9 +20,9 @@ export default function Quiz() {
           <ArrowGlow />
           <div className="site-shell quiz-layout" data-under-header>
             <div className="quiz-intro">
-              <p className="quiz-eyebrow">Free {quizQuestions.length}-question quiz</p>
+              <p className="eyebrow">Free {quizQuestions.length}-question quiz</p>
               <h1 id="page-heading">
-                How good is your <span className="quiz-mark">security hygiene?</span>
+                How good is your <span className="title-label">security hygiene?</span>
               </h1>
               <p className="page-intro">{quiz.description}</p>
             </div>

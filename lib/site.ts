@@ -77,3 +77,8 @@ export const canSendQuestions = () =>
   Boolean(process.env.RESEND_API_KEY) && process.env.QUESTIONS_INBOX_READY === "yes";
 
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;
+
+export const legalLinks: NavLink[] = [
+  { href: "/terms", label: "Terms of Service" },
+  { href: "/privacy", label: "Privacy Policy" },
+];
