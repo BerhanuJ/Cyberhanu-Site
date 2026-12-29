@@ -1,0 +1,567 @@
+/* The About page. Shared pieces (buttons, story timeline, placeholders) are in app/globals.css. */
+
+.about-page {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.about-page h1,
+.about-page h2 {
+  font-weight: 700;
+  text-transform: lowercase;
+}
+
+.about-page .keep-case,
+.about-page .meet-name {
+  text-transform: none;
+}
+
+/* Opening ------------------------------------------------------------------ */
+
+.about-hero.glow {
+  padding-bottom: clamp(5rem, 9vw, 7rem);
+}
+
+.about-hero h1 {
+  max-width: none;
+  font-size: clamp(3.75rem, 18vw, 7rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.about-hero figcaption {
+  --color-ink: var(--palette-navy);
+  --color-ink-muted: var(--palette-slate);
+}
+
+/* Shared pieces ------------------------------------------------------------ */
+
+.about-section {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+
+/* A light band between the navy sections, where the black shadows show. */
+.about-light {
+  color-scheme: light;
+  --color-bg: var(--palette-frost);
+  --color-ink: var(--palette-navy);
+  --color-ink-muted: var(--palette-slate);
+  --color-focus: var(--palette-royal);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.about-head {
+  max-width: 46rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.about-head > p {
+  margin: 1rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 1.2rem;
+}
+
+.about-head > .about-draft {
+  color: var(--palette-navy);
+  font-size: 0.9rem;
+}
+
+.about-box {
+  border: 1px solid #000000;
+  border-radius: 6px;
+  background: var(--color-bg-elevated);
+  box-shadow: 8px 8px 0 #000000;
+}
+
+.about-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #000000;
+  border-radius: 6px;
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+/* Pictures ----------------------------------------------------------------- */
+
+.about-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.about-picture[data-shape="portrait"] {
+  aspect-ratio: 4 / 5;
+}
+
+.about-picture[data-shape="landscape"] {
+  aspect-ratio: 4 / 3;
+}
+
+.about-picture-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  border: 2px dashed var(--palette-slate);
+  background: var(--palette-ice);
+  color: var(--palette-navy);
+  text-align: center;
+}
+
+.about-picture-empty svg {
+  margin-bottom: 1rem;
+  fill: none;
+  stroke: var(--palette-slate);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.about-picture-empty .placeholder-tag {
+  background: var(--palette-navy);
+  color: #ffffff;
+}
+
+.about-picture-empty p {
+  max-width: 16rem;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.about-tilt .about-picture {
+  rotate: -2deg;
+  box-shadow:
+    0 0 0 5px var(--palette-royal),
+    1rem 1rem 0 5px #000000;
+}
+
+/* Who is BJ, and the note -------------------------------------------------- */
+
+.about-who {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.about-who .about-tilt {
+  max-width: 24rem;
+  padding: 0.5rem 1.25rem 1.25rem 0.5rem;
+}
+
+.about-bio p {
+  margin: 0 0 1.25rem;
+  color: var(--color-ink-muted);
+  font-size: 1.2rem;
+}
+
+.about-bio .about-role {
+  display: inline-block;
+  margin: 0.25rem 0 0;
+  padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--palette-ice);
+  border-radius: 3px;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.about-note {
+  max-width: 48rem;
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.about-note h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+/* "a note from BJ": the name keeps its capitals. */
+.about-note h2 {
+  text-transform: none;
+}
+
+.about-note h2::first-letter {
+  text-transform: lowercase;
+}
+
+.about-note .placeholder p {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+.about-note summary {
+  width: fit-content;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.about-note summary + p {
+  margin-top: 1rem;
+}
+
+.about-note .placeholder .about-sign {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* How it started ----------------------------------------------------------- */
+
+.about-page .story-card {
+  border: 1px solid #000000;
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 #000000;
+}
+
+.about-page .story-panel h3 {
+  font-weight: 700;
+}
+
+.about-versus {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: center;
+  max-width: 60rem;
+  margin: clamp(3.5rem, 7vw, 5rem) auto 0;
+}
+
+.about-frame {
+  position: relative;
+  width: min(100% - 1rem, 26rem);
+  margin: 0;
+  padding: 0.75rem;
+  rotate: -2deg;
+  background: #ffffff;
+  box-shadow: 10px 10px 0 #000000;
+}
+
+.about-frame:last-child {
+  rotate: 2deg;
+}
+
+.about-corner {
+  position: absolute;
+  top: -1.1rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid #000000;
+  background: var(--palette-ice);
+  color: var(--palette-navy);
+  font-weight: 700;
+}
+
+.about-frame:last-child .about-corner {
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.about-vs {
+  rotate: -6deg;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Why Cyberhanu ------------------------------------------------------------ */
+
+.about-mission .placeholder {
+  margin-top: 1.75rem;
+}
+
+.about-mission .placeholder p {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.about-light .placeholder-tag {
+  background: var(--palette-navy);
+  color: #ffffff;
+}
+
+.about-why,
+.about-follow,
+.about-list {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-why li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.75rem;
+  border: 1px solid #000000;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 6px 6px 0 #000000;
+}
+
+.about-why h3 {
+  margin-top: 1.25rem;
+  font-weight: 700;
+}
+
+.about-why p {
+  margin: 0.6rem 0 1.25rem;
+  color: var(--color-ink-muted);
+  font-size: 1.1rem;
+}
+
+.about-why a {
+  margin-top: auto;
+  color: var(--palette-royal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* Lists that open and close ------------------------------------------------ */
+
+.about-list {
+  gap: 0.9rem;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.about-list details {
+  border: 1px solid #000000;
+  border-radius: 6px;
+  background: var(--color-bg-elevated);
+  box-shadow: 5px 5px 0 #000000;
+}
+
+.about-list summary {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.about-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-list summary::after {
+  content: "";
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-left: auto;
+  border-radius: 50%;
+  background:
+    linear-gradient(#ffffff, #ffffff) center / 0.85rem 2.5px no-repeat,
+    linear-gradient(#ffffff, #ffffff) center / 2.5px 0.85rem no-repeat,
+    var(--palette-royal);
+  transition: rotate 250ms var(--ease-out);
+}
+
+.about-list details[open] summary::after {
+  rotate: 45deg;
+}
+
+.about-list details > p {
+  margin: 0;
+  padding: 0 1.25rem 1.4rem;
+  color: var(--color-ink-muted);
+  font-size: 1.1rem;
+}
+
+.about-list details a {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.about-steps details {
+  --color-ink-muted: var(--palette-slate);
+  --color-focus: var(--palette-ice);
+  border-left: 8px solid var(--palette-royal);
+  background: var(--palette-mist);
+  color: var(--palette-navy);
+}
+
+/* Lines up with the title, after the number. */
+.about-steps details > p {
+  padding-left: 4.25rem;
+}
+
+.about-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--palette-navy);
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+/* Follow along ------------------------------------------------------------- */
+
+.about-follow {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.about-follow a {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #000000;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 5px 5px 0 #000000;
+  color: var(--palette-slate);
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    box-shadow 200ms ease,
+    transform 200ms var(--ease-out);
+}
+
+.about-follow strong {
+  display: block;
+  color: var(--palette-navy);
+  font-size: 1.2rem;
+}
+
+.about-action {
+  margin-left: auto;
+  color: var(--palette-royal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+@media (hover: hover) {
+  .about-follow a:hover {
+    box-shadow: 8px 8px 0 #000000;
+    transform: translate(-3px, -3px);
+  }
+}
+
+/* Closing strips ----------------------------------------------------------- */
+
+.about-closing {
+  --button-face: #ffffff;
+  --button-face-hover: var(--palette-ice);
+  --button-text: var(--palette-navy);
+  --color-focus: #ffffff;
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.about-closing-layout,
+.about-press-layout {
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+}
+
+.about-closing .about-tilt {
+  width: min(100%, 15rem);
+  padding: 0 1rem 1rem 0.5rem;
+}
+
+.about-closing .about-tilt .about-picture {
+  box-shadow: 0.7rem 0.7rem 0 #000000;
+}
+
+.about-closing .title-label {
+  background: #ffffff;
+  color: var(--palette-navy);
+}
+
+.about-closing-layout p,
+.about-press p {
+  margin: 1rem 0 0;
+  font-size: 1.2rem;
+}
+
+.about-press {
+  padding: 2.5rem 0;
+}
+
+.about-press h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+}
+
+@media (min-width: 700px) {
+  .about-why {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-follow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-versus {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .about-press-layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Follows the space left beside the photo, so the name never runs under it. */
+  .about-hero h1 {
+    font-size: clamp(5rem, calc((100vw - 31.5rem) / 4.6), 7rem);
+  }
+
+  .about-who {
+    grid-template-columns: 24rem minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+
+  .about-who h2 {
+    grid-column: 1 / -1;
+  }
+
+  .about-bio {
+    align-self: center;
+  }
+
+  .about-closing-layout {
+    grid-template-columns: 15rem minmax(0, 1fr) auto;
+    gap: 3rem;
+    align-items: center;
+  }
+}
