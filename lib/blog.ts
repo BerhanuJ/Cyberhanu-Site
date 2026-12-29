@@ -21,7 +21,7 @@ export type PostSummary = {
   imageAlt?: string;
   /** The large "Start here" post. */
   featured: boolean;
-  /** 1, 2 or 3 puts the post in "worth a read". */
+  /** 1, 2 or 3 puts the post in "top picks". */
   pick?: number;
   /** Marked as a sample on the page and hidden from search engines. */
   sample: boolean;
