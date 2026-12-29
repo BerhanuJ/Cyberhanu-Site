@@ -1916,7 +1916,7 @@ h3 {
   column-gap: 0.18em;
   justify-content: start;
   align-items: baseline;
-  font-size: clamp(2.5rem, 13vw, 5.4rem);
+  font-size: clamp(2.4rem, 12.4vw, 5.4rem);
   font-weight: 700;
   line-height: 1;
 }
@@ -2261,6 +2261,11 @@ h3 {
     grid-template-columns: minmax(0, 1fr) 25rem;
     gap: 4rem;
     align-items: center;
+  }
+
+  /* Follows the space left beside the photo, so the name never runs under it. */
+  .meet-layout h2 {
+    font-size: clamp(3rem, calc((100vw - 31.5rem) / 7.1), 5.4rem);
   }
 }
 
