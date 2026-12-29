@@ -2123,6 +2123,93 @@ h3 {
   }
 }
 
+/* Home: facts, with the key number of each one highlighted. */
+.facts {
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+
+.facts h2 {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.fact-list {
+  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact {
+  padding: 1.75rem 0;
+}
+
+.fact + .fact {
+  border-top: 1px solid var(--color-line);
+}
+
+.fact p {
+  margin: 0;
+}
+
+.fact-line {
+  display: grid;
+  gap: 1rem;
+}
+
+.fact-key {
+  font-size: clamp(3rem, 6vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+/* The highlight sweeps in from the left when the row eases in. */
+.fact-key span {
+  display: inline-block;
+  padding: 0.02em 0.16em 0.06em;
+  background: linear-gradient(var(--palette-royal), var(--palette-royal)) no-repeat 0 0 / 100% 100%;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.fact[data-reveal="waiting"] .fact-key span {
+  background-size: 0% 100%;
+}
+
+.fact[data-reveal="shown"] .fact-key span {
+  transition: background-size 700ms var(--ease-out) 350ms;
+}
+
+.fact-text {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.fact .fact-source {
+  margin-top: 0.6rem;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+}
+
+.fact-source a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 900px) {
+  .fact-line {
+    grid-template-columns: 28rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .fact .fact-source {
+    margin-left: 29rem;
+  }
+}
+
 /* Security hygiene quiz ----------------------------------------------------- */
 
 /* Home: a slim strip with the question on the left and the button on the right. */

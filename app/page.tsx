@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowGlow } from "@/components/ArrowGlow";
+import { FactList } from "@/components/FactList";
 import { HeroVideo } from "@/components/HeroVideo";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PageFrame } from "@/components/PageFrame";
@@ -65,6 +66,15 @@ export default function Home() {
                 More about me
               </Link>
             </div>
+          </div>
+        </section>
+
+        <section className="section facts" id="facts" aria-labelledby="facts-heading">
+          <div className="site-shell">
+            <h2 id="facts-heading" data-reveal>
+              Cybersecurity by the numbers
+            </h2>
+            <FactList />
           </div>
         </section>
 
