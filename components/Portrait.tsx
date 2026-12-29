@@ -12,7 +12,7 @@ export function Portrait() {
         placeholder="blur"
       />
       <figcaption>
-        <strong>Berhanu Jacob (BJ)</strong>
+        <strong>Berhanu Jacob</strong>
         Cybersecurity Professional &amp; YouTuber
       </figcaption>
     </figure>

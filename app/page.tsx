@@ -56,12 +56,11 @@ export default function Home() {
           <div className="site-shell meet-layout">
             <div className="prose" data-reveal>
               <h2 id="about-heading">
-                Meet <span className="meet-name">Berhanu</span>{" "}
-                <span className="meet-name">Jacob</span>
+                Meet <span className="meet-name">BJ</span>
               </h2>
               <p>
-                Call me BJ. I work in cybersecurity and grew up in Sacramento. I
-                make videos that cut through the jargon.
+                I&apos;m Berhanu Jacob. I work in cybersecurity and grew up in
+                Sacramento. I make videos that cut through the jargon.
               </p>
               <Link className="btn btn-royal section-link" href="/about">
                 Read My Story
