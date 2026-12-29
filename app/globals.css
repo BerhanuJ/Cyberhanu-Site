@@ -461,6 +461,51 @@ h3 {
   background: var(--color-button-hover);
 }
 
+/* Royal blue with a solid 3D shadow and a small jump every 5 seconds. */
+.btn.btn-jump {
+  --jump-shadow: var(--palette-ice);
+  background: var(--palette-royal);
+  box-shadow: 6px 6px 0 var(--jump-shadow);
+  color: #ffffff;
+  font-weight: 700;
+  animation: quiz-nudge 5s linear -1.25s infinite;
+}
+
+/* Holds still for anyone about to press it. */
+.btn.btn-jump:hover,
+.btn.btn-jump:focus-visible,
+.btn.btn-jump:active {
+  animation: none;
+}
+
+.btn.btn-jump:hover {
+  background: var(--palette-slate);
+  box-shadow: 6px 6px 0 var(--jump-shadow);
+}
+
+/* Pressing pushes the button down onto its shadow. */
+.btn.btn-jump:active {
+  box-shadow: 2px 2px 0 var(--jump-shadow);
+  transform: translate(4px, 4px);
+}
+
+/* The jump, in the last 0.4 seconds of every 5. */
+@keyframes quiz-nudge {
+  0%,
+  92%,
+  100% {
+    translate: 0 0;
+  }
+
+  94% {
+    translate: 3px 3px;
+  }
+
+  97% {
+    translate: -3px -3px;
+  }
+}
+
 .btn-outline {
   border-color: rgba(240, 245, 247, 0.55);
   color: var(--color-ink);
@@ -2034,19 +2079,6 @@ h3 {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-  }
-}
-
-/* Keeps both hero buttons on one row, so the text doesn't climb over the person. */
-@media (max-width: 479px) {
-  .hero .hero-actions {
-    gap: 0.5rem;
-  }
-
-  .hero .btn {
-    padding-inline: 0.75rem;
-    font-size: min(1em, 3.9vw);
-    white-space: nowrap;
   }
 }
 

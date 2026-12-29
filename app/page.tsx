@@ -7,7 +7,7 @@ import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
 import { ShortsCarousel } from "@/components/ShortsCarousel";
 import { WatchLatestButton } from "@/components/WatchLatestButton";
-import { newsletter, newsletterLink } from "@/lib/site";
+import { newsletter } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -28,10 +28,7 @@ export default function Home() {
                 </span>
               </h1>
               <div className="hero-actions">
-                <WatchLatestButton />
-                <Link className="btn btn-outline" href={newsletterLink.href}>
-                  {newsletterLink.label}
-                </Link>
+                <WatchLatestButton className="btn btn-jump" />
               </div>
             </div>
           </div>
