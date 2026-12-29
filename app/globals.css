@@ -152,6 +152,34 @@ h3 {
   font-size: 1.45rem;
 }
 
+/* Lowercase headlines --------------------------------------------------------
+   Section and page headlines show in lowercase; write them in normal case in the code. Text,
+   buttons, menus, cards, forms, the legal pages and Home's video headline keep their capitals.
+   Wrap names and abbreviations that need theirs, such as CyberBrew or AI, in .keep-case. */
+
+.page-hero h1,
+.section h2,
+.question-band h2,
+.quiz-promo h2,
+.vision-band p {
+  text-transform: lowercase;
+}
+
+.keep-case,
+.hero-card h2,
+.quiz-card h2,
+.layer-card h2,
+.note-card h2,
+.policy h1,
+.policy h2 {
+  text-transform: none;
+}
+
+/* "a note from BJ": only the first letter changes. */
+.note-card h2::first-letter {
+  text-transform: lowercase;
+}
+
 /* Header ------------------------------------------------------------------- */
 
 .site-header {

@@ -17,7 +17,7 @@ export default function Newsletter() {
       eyebrow="Free newsletter"
       title={
         <>
-          Sign up for the <span className="title-label">CyberBrew</span>
+          Sign up for the <span className="title-label keep-case">CyberBrew</span>
         </>
       }
       intro="Cybersecurity and AI shouldn’t need a translator. This is my newsletter for keeping up with both, minus the jargon."
