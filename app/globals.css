@@ -2113,6 +2113,7 @@ h3 {
 
 .quiz-example {
   display: grid;
+  font-variant-numeric: tabular-nums;
   width: 100%;
   max-width: 32rem;
   margin: 0;
@@ -2163,6 +2164,8 @@ h3 {
 
 .quiz-example .quiz-bar span {
   background: var(--palette-ice);
+  /* QuizExample moves the bars itself, in step with the numbers. */
+  transition: none;
 }
 
 .quiz-example figcaption {
