@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { SitePage } from "@/components/SitePage";
-import { SocialIcon } from "@/components/SocialIcon";
-import { isBusinessInboxReady, openContactTopics, socialLinks } from "@/lib/site";
+import { isBusinessInboxReady, openContactTopics } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact | Cyberhanu",
@@ -35,22 +34,6 @@ export default function Contact() {
           />
         </>
       }
-    >
-      <section className="section section-white" aria-labelledby="social-heading">
-        <div className="site-shell" data-reveal>
-          <h2 id="social-heading">Social</h2>
-          <ul className="contact-social">
-            {socialLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
-                  <SocialIcon network={link.label} />
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </SitePage>
+    />
   );
 }

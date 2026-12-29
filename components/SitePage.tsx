@@ -14,6 +14,7 @@ type Props = {
   action?: ReactNode;
   /** A light card beside the title, or under it on small screens. */
   aside?: ReactNode;
+  /** Without any, the blue opening section runs straight into the footer. */
   children?: ReactNode;
 };
 
@@ -22,8 +23,8 @@ export function SitePage({ title, eyebrow, parent, intro, action, aside, childre
   return (
     <PageFrame overDark>
       <main id="main">
-        <section className="page-hero glow" aria-labelledby="page-heading">
-          <ArrowGlow />
+        <section className={children ? "page-hero glow" : "page-hero glow glow-settle"} aria-labelledby="page-heading">
+          <ArrowGlow settle={!children} />
           {/* The header turns solid once the text has passed, before the bright part. */}
           <div className={aside ? "site-shell page-split" : "site-shell"} data-under-header>
             <div>
