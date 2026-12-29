@@ -173,3 +173,10 @@ export function scoreQuiz(answers: QuizAnswers) {
   const fixes = areas.filter((area) => area.percent < 100).sort((a, b) => a.percent - b.percent);
   return { score, level, areas, fixes };
 }
+
+/** The made-up visitor behind the example on Home: which option they chose for each question. */
+const exampleChoices = [2, 2, 1, 3, 2, 2, 1, 1, 1, 2];
+
+export const exampleResults = scoreQuiz(
+  Object.fromEntries(quizQuestions.map((item, index) => [item.id, exampleChoices[index]])),
+);
