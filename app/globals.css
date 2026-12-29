@@ -1862,7 +1862,7 @@ h3 {
   gap: 3rem;
 }
 
-/* BJ wants "bj" in lowercase here too. */
+/* "meet" is lowercase; .meet-name keeps "BJ" in capitals. */
 .meet-layout h2 {
   font-size: clamp(3.75rem, 18vw, 7rem);
   text-transform: lowercase;
