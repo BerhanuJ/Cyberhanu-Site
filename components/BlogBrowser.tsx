@@ -141,9 +141,9 @@ export function BlogView({
           <div className="site-shell">
             <div className="blog-picks-head" data-reveal>
               <h2 id="picks-heading">
-                Worth a <span className="title-label">read</span>
+                Top <span className="title-label">picks</span>
               </h2>
-              <p>Good ones to start with.</p>
+              <p>Good ones to read next.</p>
             </div>
             <ol className="pick-list">
               {picks.map((post, index) => (
