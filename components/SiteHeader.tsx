@@ -7,7 +7,7 @@ import { homeLink, navLinks, newsletterLink, type NavLink } from "@/lib/site";
 
 /** "page" for the open page, "true" for the page it is nested under. */
 function currentState(link: NavLink, pathname: string) {
-  if (link.href === pathname) return "page";
+  if (link.href === pathname || (link === homeLink && pathname === "/")) return "page";
   return link.children?.some((child) => child.href === pathname) ? "true" : undefined;
 }
 

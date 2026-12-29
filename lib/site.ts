@@ -44,6 +44,7 @@ export const resourcesLink: NavLink = {
 };
 
 export const navLinks: NavLink[] = [
+  homeLink,
   { href: "/about", label: "About" },
   { href: "/watch", label: "Watch" },
   resourcesLink,
