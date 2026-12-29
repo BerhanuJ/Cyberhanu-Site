@@ -1983,8 +1983,7 @@ h3 {
   font-size: 1.1rem;
 }
 
-.why-grid a,
-.why-soon {
+.why-grid a {
   margin-top: auto;
   font-weight: 700;
 }
@@ -1993,10 +1992,6 @@ h3 {
   color: var(--palette-royal);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
-}
-
-.why-soon {
-  color: var(--color-ink-muted);
 }
 
 .follow-grid a {
