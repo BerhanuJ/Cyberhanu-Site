@@ -608,6 +608,11 @@ h3 {
   margin: 1.25rem 0 0;
 }
 
+.page-detail a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .eyebrow {
   margin: 0 0 1rem;
   color: var(--palette-ice);
@@ -1534,25 +1539,79 @@ h3 {
   font-size: 1.2rem;
 }
 
-.contact-ways {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 3rem;
+/* The contact page's form, in the light card beside the title. */
+.contact-form {
+  margin-top: 1.5rem;
 }
 
-.contact-ways-social {
-  grid-column: 1 / -1;
+.contact-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
 }
 
-.contact-ways h2 {
-  font-size: 1.9rem;
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--color-field-line);
+  border-radius: 14px;
+  background-color: #ffffff;
+  color: var(--color-ink);
+  font: inherit;
 }
 
-.contact-ways p {
-  margin: 0.75rem 0 0;
-  max-width: 28rem;
+.contact-form select {
+  appearance: none;
+  padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101820' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1.25rem;
+  cursor: pointer;
+}
+
+.contact-form textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.contact-form ::placeholder,
+.contact-form select:has(option[value=""]:checked) {
   color: var(--color-ink-muted);
+  opacity: 1;
+}
+
+.contact-form [aria-invalid="true"] {
+  border-color: var(--palette-royal);
+  box-shadow: inset 0 0 0 1.5px var(--palette-royal);
+}
+
+.contact-form .btn {
+  width: 100%;
+  min-height: 3.5rem;
   font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.contact-form .form-note a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Hidden from people. Only bots fill it in. */
+.contact-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .contact-social {

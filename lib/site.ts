@@ -3,18 +3,15 @@ import { youtubeUrl } from "@/lib/youtube";
 export const contactEmail = "hello@cyberhanu.com";
 export const businessEmail = "business@cyberhanu.com";
 
-export const contactWays = [
-  {
-    email: contactEmail,
-    label: "General questions",
-    detail: "Questions, speaking inquiries, or something you saw on the channel.",
-  },
-  {
-    email: businessEmail,
-    label: "Brands and partnerships",
-    detail: "For brands and companies: sponsorships, partnerships and working together.",
-  },
+/** The contact form's dropdown. Each topic's messages go to its own inbox. */
+export const contactTopics = [
+  { id: "general", label: "General Questions", email: contactEmail },
+  { id: "sponsorship", label: "Sponsorship & Partnership", email: businessEmail },
 ] as const;
+
+export type ContactTopicId = (typeof contactTopics)[number]["id"];
+
+export const contactLimits = { name: 100, message: 3000 } as const;
 
 export type SocialNetwork = "Instagram" | "YouTube" | "Threads";
 
@@ -75,6 +72,20 @@ export const questionMaxLength = 1000;
  */
 export const canSendQuestions = () =>
   Boolean(process.env.RESEND_API_KEY) && process.env.QUESTIONS_INBOX_READY === "yes";
+
+/**
+ * Once business@ receives mail, set BUSINESS_INBOX_READY to "yes" in Vercel, then redeploy.
+ * Until then, sponsorship messages can't be sent by the form.
+ */
+export const isBusinessInboxReady = () => process.env.BUSINESS_INBOX_READY === "yes";
+
+/** The contact form's topics that can send. All of them need RESEND_API_KEY. */
+export const openContactTopics = (): ContactTopicId[] =>
+  process.env.RESEND_API_KEY
+    ? contactTopics
+        .filter((topic) => topic.email !== businessEmail || isBusinessInboxReady())
+        .map((topic) => topic.id)
+    : [];
 
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;
 
