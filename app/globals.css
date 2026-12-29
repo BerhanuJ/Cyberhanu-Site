@@ -1876,6 +1876,7 @@ h3 {
   padding: 0.06em 0.14em 0.1em;
   background: var(--palette-royal);
   color: #ffffff;
+  text-transform: none;
 }
 
 /* The photo leans, with a royal blue outline and a solid shadow box behind it. */
