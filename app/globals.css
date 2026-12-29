@@ -1985,7 +1985,7 @@ h3 {
   gap: 3rem;
 }
 
-/* BJ wants "bj" in lowercase here too. */
+/* "meet" is lowercase; .meet-name keeps "BJ" in capitals. */
 .meet-layout h2 {
   font-size: clamp(3.75rem, 18vw, 7rem);
   text-transform: lowercase;
@@ -1999,6 +1999,7 @@ h3 {
   padding: 0.06em 0.14em 0.1em;
   background: var(--palette-royal);
   color: #ffffff;
+  text-transform: none;
 }
 
 /* The photo leans, with a royal blue outline and a solid shadow box behind it. */
