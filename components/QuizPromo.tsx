@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { QuizAreas } from "@/components/QuizAreas";
+import { QuizExample } from "@/components/QuizExample";
 import { exampleResults, quizTopics } from "@/lib/quiz";
 import { quiz } from "@/lib/site";
 
@@ -26,17 +26,7 @@ export function QuizPromo() {
             Take the quiz
           </Link>
         </div>
-        <figure className="quiz-example" data-reveal>
-          <div className="quiz-example-score">
-            <p>Your score is</p>
-            <p>{exampleResults.score}%</p>
-          </div>
-          <div className="quiz-example-areas">
-            <h3>Here’s how it breaks down</h3>
-            <QuizAreas areas={exampleResults.areas} />
-            <figcaption>These are example scores. Yours come from your answers.</figcaption>
-          </div>
-        </figure>
+        <QuizExample examples={exampleResults} />
       </div>
     </section>
   );

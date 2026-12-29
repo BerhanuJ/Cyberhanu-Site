@@ -214,9 +214,23 @@ export function scoreQuiz(answers: QuizAnswers) {
   return { score, level, areas, fixes };
 }
 
-/** The made-up visitor behind the example on Home: which option they chose for each question. */
-const exampleChoices = [2, 3, 2, 1, 3, 2, 1, 2, 3, 2];
+/**
+ * The made-up visitors behind the example on Home: which option each one chose, question by question.
+ * Home counts from one to the next, so the scores go up and down. Keep them at two digits, so the
+ * card never changes size.
+ */
+const exampleChoices = [
+  [2, 3, 2, 1, 3, 2, 1, 2, 3, 2],
+  [0, 3, 1, 0, 2, 0, 1, 2, 2, 0],
+  [3, 3, 3, 2, 3, 2, 2, 3, 2, 3],
+  [2, 2, 3, 1, 1, 2, 1, 2, 1, 2],
+  [3, 2, 2, 2, 3, 3, 2, 2, 2, 2],
+  [0, 1, 0, 1, 1, 0, 1, 1, 1, 1],
+];
 
-export const exampleResults = scoreQuiz(
-  Object.fromEntries(quizQuestions.map((item, index) => [item.id, exampleChoices[index]])),
-);
+export const exampleResults = exampleChoices.map((choices) => {
+  const { score, areas } = scoreQuiz(
+    Object.fromEntries(quizQuestions.map((item, index) => [item.id, choices[index]])),
+  );
+  return { score, areas };
+});
