@@ -11,14 +11,14 @@ import { SiteHeader } from "@/components/SiteHeader";
  *
  * Pages fade into each other when a link is followed. The header stays still.
  */
-export function PageFrame({ overDark, children }: { overDark?: boolean; children: ReactNode }) {
+export function PageFrame({ children }: { children: ReactNode }) {
   return (
     <ViewTransition enter="page-fade" exit="page-fade" default="none">
       <div>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <SiteHeader overDark={overDark} />
+        <SiteHeader />
         {children}
         <SiteFooter />
         <ScrollReveal />

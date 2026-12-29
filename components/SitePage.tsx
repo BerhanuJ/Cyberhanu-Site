@@ -21,12 +21,12 @@ type Props = {
 /** Frame for the inner pages: header, a blue opening section, the content and the footer. */
 export function SitePage({ title, eyebrow, parent, intro, action, aside, children }: Props) {
   return (
-    <PageFrame overDark>
+    <PageFrame>
       <main id="main">
         <section className={children ? "page-hero glow" : "page-hero glow glow-settle"} aria-labelledby="page-heading">
           <ArrowGlow settle={!children} />
           {/* The header turns solid once the text has passed, before the bright part. */}
-          <div className={aside ? "site-shell page-split" : "site-shell"} data-under-header>
+          <div className={aside ? "site-shell page-split" : "site-shell"}>
             <div>
               {parent ? (
                 <Link className="page-parent" href={parent.href}>

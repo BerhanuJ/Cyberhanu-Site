@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Fragment, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { Fragment, useState, type KeyboardEvent } from "react";
 import { MenuLink } from "@/components/MenuLink";
 import { homeLink, navLinks, newsletterLink, type NavLink } from "@/lib/site";
 
@@ -18,31 +18,12 @@ function closeOnEscape(event: KeyboardEvent<HTMLElement>) {
   }
 }
 
-function subscribeToScroll(onChange: () => void) {
-  window.addEventListener("scroll", onChange, { passive: true });
-  window.addEventListener("resize", onChange);
-  return () => {
-    window.removeEventListener("scroll", onChange);
-    window.removeEventListener("resize", onChange);
-  };
-}
-
-/** True once the page's dark opening section no longer sits behind the header. */
-function isPastHero() {
-  // Next.js keeps recently visited pages hidden in the document, so use the visible one.
-  const hero = Array.from(document.querySelectorAll("[data-under-header]")).find(
-    (section) => section.getClientRects().length > 0,
-  );
-  return !hero || hero.getBoundingClientRect().bottom < 90;
-}
-
-export function SiteHeader({ overDark = false }: { overDark?: boolean }) {
-  const solid = useSyncExternalStore(subscribeToScroll, isPastHero, () => !overDark);
+export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="site-header" data-solid={solid}>
+    <header className="site-header">
       <div className="site-shell header-inner">
         <MenuLink
           className="wordmark"
