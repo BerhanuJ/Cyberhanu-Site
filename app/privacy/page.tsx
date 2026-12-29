@@ -126,10 +126,11 @@ export default function Privacy() {
           </p>
           {canEmailResults() ? (
             <p>
-              If you ask for your results by email, your address and results go
-              to Resend, the service that delivers the email. Resend keeps a
-              record of emails it sends. This site doesn&apos;t keep your
-              address, and asking for your results doesn&apos;t sign you up for
+              The quiz asks for your first name and email address before it
+              shows your score. Your address and results go to Resend, the
+              service that delivers the email. Resend keeps a record of emails
+              it sends. Your name stays in the page, and this site doesn&apos;t
+              keep your address. Taking the quiz doesn&apos;t sign you up for
               the newsletter. Resend explains how it handles data in its{" "}
               <a
                 href="https://resend.com/legal/privacy-policy"
@@ -142,10 +143,15 @@ export default function Privacy() {
             </p>
           ) : (
             <p>
-              Emailed results aren&apos;t available yet. That form doesn&apos;t
-              send or save your email address.
+              Emailed results aren&apos;t available yet. The name and email
+              fields before your score are optional, and what you enter
+              isn&apos;t sent or saved.
             </p>
           )}
+          <p>
+            The quiz also has an optional phone field. It isn&apos;t used yet,
+            so a number entered there isn&apos;t sent or saved.
+          </p>
 
           <h2>Questions</h2>
           <p>
