@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ConsentReset } from "@/components/ConsentReset";
 import { PageFrame } from "@/components/PageFrame";
-import { canEmailResults, canSendQuestions, contactEmail } from "@/lib/site";
+import { canEmailResults, canSendQuestions, contactEmail, openContactTopics } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Cyberhanu",
@@ -87,6 +87,33 @@ export default function Privacy() {
             <p>
               The question form on the home page isn&apos;t open yet. It
               doesn&apos;t send or save your question or email address.
+            </p>
+          )}
+
+          <h2>Contact form</h2>
+          {openContactTopics().length > 0 ? (
+            <p>
+              A message you send from the Contact page reaches my inbox by
+              email, with your name, email address and the topic you chose. It
+              goes through Resend, the service that delivers the email, which
+              keeps a record of emails it sends. Sending one doesn&apos;t sign
+              you up for the newsletter. Resend explains how it handles data in
+              its{" "}
+              <a
+                href="https://resend.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                privacy policy
+              </a>
+              . If the form can&apos;t send your message, it offers to open it
+              in your own email app instead.
+            </p>
+          ) : (
+            <p>
+              The form on the Contact page isn&apos;t open yet. It doesn&apos;t
+              send or save what you type. It can open your message in your own
+              email app instead.
             </p>
           )}
 

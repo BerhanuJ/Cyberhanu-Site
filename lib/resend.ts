@@ -5,7 +5,7 @@ const recent = new Map<string, number[]>();
 
 /**
  * Counts in this server's memory only, so it slows down repeats but isn't a hard limit.
- * Add Vercel Firewall rate limits on /quiz/results and /questions before the site is public.
+ * Add Vercel Firewall rate limits on /quiz/results, /questions and /contact/send before the site is public.
  */
 export function isOverLimit(key: string, limit: number) {
   const now = Date.now();
