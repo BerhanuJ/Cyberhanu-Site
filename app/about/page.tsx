@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "Meet Berhanu Jacob, the cybersecurity professional and YouTuber behind Cyberhanu.",
 };
 
-const whyCards: { title: string; body: string; link?: { href: string; label: string } }[] = [
+const whyCards: { title: string; body: string; link: { href: string; label: string } }[] = [
   {
     title: "The videos",
     body: "Short and long-form videos on what's happening in cybersecurity and AI.",
@@ -25,8 +25,9 @@ const whyCards: { title: string; body: string; link?: { href: string; label: str
     link: newsletterLink,
   },
   {
-    title: "The security quiz",
+    title: "Security Hygiene Quiz",
     body: "Find out how good your security hygiene is.",
+    link: { href: "/quiz", label: "Take the quiz" },
   },
 ];
 
@@ -98,11 +99,7 @@ export default function About() {
               <li key={card.title} data-reveal>
                 <h3>{card.title}</h3>
                 <p>{card.body}</p>
-                {card.link ? (
-                  <Link href={card.link.href}>{card.link.label}</Link>
-                ) : (
-                  <span className="why-soon">Coming soon</span>
-                )}
+                <Link href={card.link.href}>{card.link.label}</Link>
               </li>
             ))}
           </ul>
