@@ -48,6 +48,7 @@
 .hero,
 .brand-band,
 .vision-band,
+.about-page,
 .page-hero {
   color-scheme: dark;
   --color-bg: var(--palette-navy);
@@ -914,23 +915,6 @@ h3 {
   max-width: 26rem;
 }
 
-.about-panel {
-  --color-button: var(--palette-mist);
-  --color-button-hover: var(--palette-ice);
-  --color-button-ink: var(--palette-navy);
-  --color-focus: var(--palette-mist);
-  position: relative;
-  margin-left: 1.5rem;
-  padding: 2rem 1.5rem;
-  border-radius: 0 0 14px 14px;
-  background: var(--palette-slate);
-  color: var(--palette-mist);
-}
-
-.prose.about-panel p {
-  color: var(--palette-frost);
-}
-
 .portrait-figure figcaption {
   position: relative;
   margin: -3rem 0 0 1.5rem;
@@ -1720,7 +1704,6 @@ h3 {
 }
 
 /* Layers and cards arrive one after another. */
-.about-panel[data-reveal="shown"],
 .layer-card:nth-child(2)[data-reveal="shown"] {
   transition-delay: 140ms;
 }
@@ -1931,63 +1914,6 @@ h3 {
   color: #ffffff;
 }
 
-.note-card {
-  max-width: 48rem;
-  margin-inline: auto;
-  padding: 2rem 1.5rem;
-  border-radius: 14px;
-  background: #ffffff;
-}
-
-.note-card .placeholder {
-  margin-top: 1.5rem;
-}
-
-.note-card .placeholder-tag {
-  background: var(--palette-navy);
-  color: #ffffff;
-}
-
-.note-card p {
-  margin: 0 0 1rem;
-  font-size: 1.2rem;
-}
-
-.note-card .placeholder p:last-child {
-  margin-bottom: 0;
-}
-
-.note-card .note-sign {
-  margin: 1.5rem 0 0;
-  color: var(--palette-royal);
-  font-size: 1.9rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
-.center-head {
-  max-width: 46rem;
-  margin: 0 auto 2.5rem;
-  text-align: center;
-}
-
-.center-head .section-intro {
-  margin-inline: auto;
-}
-
-.center-head .placeholder {
-  margin-top: 1.75rem;
-}
-
-.mission {
-  margin: 0;
-  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  text-wrap: balance;
-}
-
 .story-section {
   color-scheme: dark;
   --color-ink: var(--palette-mist);
@@ -2109,86 +2035,14 @@ h3 {
   pointer-events: none;
 }
 
-.why-grid,
-.follow-grid {
-  display: grid;
-  gap: 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.why-grid li {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 1.75rem;
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 10px 30px -14px rgba(16, 24, 32, 0.3);
-}
-
-.why-grid p {
-  margin: 0.6rem 0 1.25rem;
-  color: var(--color-ink-muted);
-  font-size: 1.1rem;
-}
-
-.why-grid a {
-  margin-top: auto;
-  font-weight: 700;
-}
-
-.why-grid a {
-  color: var(--palette-royal);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-}
-
-.follow-grid a {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  min-height: 4.5rem;
-  padding: 1rem 1.5rem;
-  border-radius: 14px;
-  background: #ffffff;
-  font-size: 1.2rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
-}
-
-.follow-grid svg {
-  flex: none;
-  color: var(--palette-royal);
-}
-
 @media (hover: hover) {
   .story-tabs button:not([aria-selected="true"]):hover {
     background: var(--palette-slate);
   }
-
-  .follow-grid a:hover {
-    background: var(--palette-royal);
-    color: #ffffff;
-  }
-
-  .follow-grid a:hover svg {
-    color: #ffffff;
-  }
 }
 
 @media (min-width: 700px) {
-  .why-grid,
-  .follow-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .story-card,
-  .note-card {
+  .story-card {
     padding: 2.5rem;
   }
 }
@@ -2377,12 +2231,6 @@ h3 {
     margin: 1rem 5.5rem 0 0;
     padding: 0;
     background: none;
-  }
-
-  .about-panel {
-    margin: 7rem 0 0 -4.5rem;
-    padding: 4rem;
-    border-radius: 14px;
   }
 
   .resource-grid {
