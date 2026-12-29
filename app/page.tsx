@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowGlow } from "@/components/ArrowGlow";
 import { HeroVideo } from "@/components/HeroVideo";
+import { MovingLine } from "@/components/MovingLine";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PageFrame } from "@/components/PageFrame";
 import { Portrait } from "@/components/Portrait";
@@ -35,6 +36,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <MovingLine text="don’t get hacked" />
 
         <div className="glow">
           <ArrowGlow />

@@ -26,6 +26,7 @@
   --color-button-ink: var(--palette-mist);
   --color-focus: var(--palette-slate);
   --color-field-line: var(--palette-slate);
+  --moving-line-height: clamp(3.25rem, 5vw, 4.25rem);
   --radius-card: 1.25rem;
   --radius-pill: 999px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -476,8 +477,9 @@ h3 {
   position: relative;
   display: grid;
   align-items: end;
-  min-height: 100vh;
-  min-height: 100svh;
+  /* Leaves room for the moving line at the bottom of the first screen. */
+  min-height: calc(100vh - var(--moving-line-height));
+  min-height: calc(100svh - var(--moving-line-height));
   padding: 7rem 0 3rem;
   background: var(--color-bg);
   color: var(--color-ink);
@@ -527,6 +529,60 @@ h3 {
 .hero-copy {
   position: relative;
   z-index: 1;
+}
+
+/* Home: one line that repeats and slides under the video. */
+.moving-line {
+  display: flex;
+  align-items: center;
+  height: var(--moving-line-height);
+  overflow: hidden;
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.moving-line p {
+  display: flex;
+  flex: none;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  animation: moving-line 80s linear infinite;
+}
+
+.moving-line span {
+  display: inline-flex;
+  flex: none;
+  gap: 0.9em;
+  align-items: center;
+  padding-right: 0.9em;
+}
+
+.moving-line svg {
+  width: 0.85em;
+  height: 0.85em;
+  fill: var(--palette-ice);
+}
+
+.moving-line path {
+  fill: none;
+  stroke: var(--palette-ice);
+  stroke-width: 2.75;
+}
+
+@media (hover: hover) {
+  .moving-line:hover p {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes moving-line {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .brew-layout > * {
