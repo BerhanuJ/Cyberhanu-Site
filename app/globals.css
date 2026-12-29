@@ -2034,6 +2034,20 @@ h3 {
     1.2rem 1.2rem 0 5px var(--meet-shadow);
 }
 
+/* The photo and its name card lift together under a mouse. The figure itself stays put, so
+   the lift can't pull the photo out from under the pointer. */
+.meet-layout .portrait,
+.meet-layout .portrait-figure figcaption {
+  transition: transform 350ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .meet-layout .portrait-figure:hover .portrait,
+  .meet-layout .portrait-figure:hover figcaption {
+    transform: translateY(-10px);
+  }
+}
+
 /* Jumps like the quiz button (quiz-nudge), half a turn apart so they never move together. */
 .meet-layout .btn-royal {
   box-shadow: var(--shadow-3d-on-navy);
