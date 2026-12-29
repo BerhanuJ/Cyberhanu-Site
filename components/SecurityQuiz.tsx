@@ -1,16 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { QuizResultsForm } from "@/components/QuizResultsForm";
+import { type Details, QuizDetails } from "@/components/QuizDetails";
 import { quizQuestions, scoreQuiz, type QuizAnswers } from "@/lib/quiz";
 
+const problems: Record<string, string> = {
+  email: "That email address didn’t work, so your results weren’t sent.",
+  limit: "Too many results have been sent for now, so yours weren’t emailed. Try again later.",
+  failed: "Your results didn’t send. Try again in a minute.",
+};
+
+const noDetails: Details = { name: "", email: "" };
+
 /**
- * One question at a time, then the score. Answers stay in the page unless the visitor
- * asks for the results by email. The mask attribute keeps the text out of Clarity's replays.
+ * One question at a time, then a name and email step, then the score. The score shows
+ * even if the email fails. The name never leaves the page. The mask attribute keeps the text out of Clarity's replays.
  */
 export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>({});
+  const [details, setDetails] = useState(noDetails);
+  const [mail, setMail] = useState<{ text: string; failed?: boolean } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const shownStep = useRef(0);
 
@@ -27,10 +37,52 @@ export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
 
   const total = quizQuestions.length;
 
-  if (step >= total) {
+  async function emailResults() {
+    const email = details.email.trim();
+    setMail({ text: "Emailing your results…" });
+    let error = "failed";
+    try {
+      const response = await fetch("/quiz/results", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, answers }),
+      });
+      const result = (await response.json()) as { sent?: boolean; error?: string };
+      error = result.sent ? "" : (result.error ?? "failed");
+    } catch {
+      // Keeps the "failed" message.
+    }
+    setMail(
+      error
+        ? { text: problems[error] ?? problems.failed, failed: true }
+        : {
+            text: `Your results are on the way to ${email}. If you don’t see them, check your spam folder.`,
+          },
+    );
+  }
+
+  if (step === total) {
+    return (
+      <QuizDetails
+        heading={heading}
+        details={details}
+        onChange={setDetails}
+        canEmail={canEmail}
+        onBack={() => setStep(total - 1)}
+        onDone={() => {
+          setStep(total + 1);
+          if (canEmail) void emailResults();
+        }}
+      />
+    );
+  }
+
+  if (step > total) {
+    const name = details.name.trim();
     const { score, level, areas, fixes } = scoreQuiz(answers);
     return (
       <div className="quiz-card" data-clarity-mask="true">
+        {name ? <p className="quiz-topic">{name}, here’s your score</p> : null}
         <div className="quiz-score">
           <p className="quiz-percent">{score}%</p>
           <div>
@@ -42,7 +94,14 @@ export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
           </div>
         </div>
 
-        <QuizResultsForm answers={answers} canEmail={canEmail} />
+        <div className="quiz-mail" role="status">
+          {mail ? <p className="form-note">{mail.text}</p> : null}
+        </div>
+        {mail?.failed ? (
+          <button className="btn quiz-back" type="button" onClick={() => setStep(total)}>
+            Check my email address
+          </button>
+        ) : null}
 
         {fixes.length > 0 ? (
           <>
@@ -76,6 +135,7 @@ export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
           type="button"
           onClick={() => {
             setAnswers({});
+            setMail(null);
             setStep(0);
           }}
         >
@@ -97,7 +157,7 @@ export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
       }}
     >
       <div className="quiz-bar quiz-progress" aria-hidden="true">
-        <span style={{ width: `${(step / total) * 100}%` }} />
+        <span style={{ width: `${(step / (total + 1)) * 100}%` }} />
       </div>
       <p className="quiz-count">
         Question {step + 1} of {total}
@@ -129,7 +189,7 @@ export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
           Back
         </button>
         <button className="btn btn-primary quiz-next" type="submit" disabled={chosen === undefined}>
-          {step === total - 1 ? "See my score" : "Next"}
+          Next
         </button>
       </div>
     </form>

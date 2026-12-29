@@ -2134,14 +2134,51 @@ h3 {
   padding-inline: 2rem;
   font-size: 1.15rem;
   font-weight: 700;
+  /* Still for reduced motion, like every animation here. */
+  animation: quiz-nudge 5s linear infinite;
+}
+
+/* Holds still for anyone about to press it. */
+.quiz-band .btn:hover,
+.quiz-band .btn:focus-visible,
+.quiz-band .btn:active {
+  animation: none;
+}
+
+/* A small jump in the last 0.4 seconds of every 5. */
+@keyframes quiz-nudge {
+  0%,
+  92%,
+  100% {
+    translate: 0 0;
+  }
+
+  94% {
+    translate: 3px 3px;
+  }
+
+  97% {
+    translate: -3px -3px;
+  }
 }
 
 /* The question on the left, the quiz card on the right. They stack on phones. */
 .quiz-hero {
   /* Lets the left side stay in view next to long results. */
   overflow: clip;
+  --glow-fade: clamp(7rem, 11vw, 9rem);
   padding-top: 8.5rem;
   padding-bottom: var(--glow-fade);
+  /* Ends dark, so the footer follows straight on. */
+  background: linear-gradient(
+    to top,
+    var(--palette-navy),
+    var(--palette-royal) calc(var(--glow-fade) * 0.55),
+    #1a26b0 calc(var(--glow-fade) * 0.8),
+    var(--palette-slate) calc(var(--glow-fade) * 1.2),
+    #1b2a3a 78%,
+    var(--palette-navy)
+  );
 }
 
 .quiz-layout {
@@ -2152,7 +2189,7 @@ h3 {
 }
 
 .quiz-hero h1 {
-  /* Keeps the tilted block on one line. */
+  /* Keeps the tilted block to two lines. */
   font-size: clamp(1.9rem, 9.8vw, 4.1rem);
   line-height: 1.14;
   font-weight: 600;
@@ -2336,6 +2373,52 @@ h3 {
   cursor: not-allowed;
 }
 
+/* The name and email step before the score. */
+.quiz-lead {
+  margin: 0.5rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.quiz-details label {
+  display: block;
+  margin: 1.25rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.quiz-details input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-field-line);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.quiz-details [aria-invalid="true"] {
+  border-color: var(--palette-royal);
+  box-shadow: 0 0 0 1px var(--palette-royal);
+}
+
+.quiz-details .form-note,
+.quiz-mail .form-note {
+  margin: 0.5rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.quiz-details #quiz-details-note {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.quiz-details .quiz-next {
+  flex-basis: 14rem;
+}
+
+.quiz-mail + .btn {
+  margin-top: 1rem;
+}
+
 .quiz-score {
   display: flex;
   flex-wrap: wrap;
@@ -2396,13 +2479,9 @@ h3 {
 }
 
 .quiz-note {
-  padding: 1.5rem 0 3rem;
-  background: var(--palette-mist);
-  color: var(--palette-slate);
-}
-
-.quiz-note p {
-  margin-block: 0;
+  margin: 1.25rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
 }
 
 .sr-only {
