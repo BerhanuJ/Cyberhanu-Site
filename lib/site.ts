@@ -65,6 +65,17 @@ export const quiz = {
 /** Emailed results need a Resend key. Set RESEND_API_KEY in Vercel, then redeploy. */
 export const canEmailResults = () => Boolean(process.env.RESEND_API_KEY);
 
+/** Where questions from the home page's form go. */
+export const questionsEmail = "questions@cyberhanu.com";
+export const questionMaxLength = 1000;
+
+/**
+ * The question form also needs a working questions@ inbox. Once it receives mail, set
+ * QUESTIONS_INBOX_READY to "yes" in Vercel next to RESEND_API_KEY, then redeploy.
+ */
+export const canSendQuestions = () =>
+  Boolean(process.env.RESEND_API_KEY) && process.env.QUESTIONS_INBOX_READY === "yes";
+
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;
 
 export const legalLinks: NavLink[] = [
