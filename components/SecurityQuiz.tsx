@@ -110,7 +110,7 @@ export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
             <ol className="quiz-fixes">
               {fixes.slice(0, 3).map((fix) => (
                 <li key={fix.id}>
-                  <strong>{fix.topic}</strong>
+                  <strong>{fix.habit}</strong>
                   <p>{fix.tip}</p>
                 </li>
               ))}
@@ -118,7 +118,7 @@ export function SecurityQuiz({ canEmail }: { canEmail: boolean }) {
           </>
         ) : null}
 
-        <h3>Your score by area</h3>
+        <h3>Your score by topic</h3>
         <QuizAreas areas={areas} />
 
         <button
