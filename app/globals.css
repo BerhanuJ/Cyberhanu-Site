@@ -10,6 +10,13 @@
   --palette-slate: #354b60;
   --palette-royal: #0000ff;
   --palette-ice: #b8d0de;
+
+  /* The jumping buttons' solid black 3D shadow. Black fades into navy, so there it gets a thin pale edge. */
+  --shadow-3d: 5px 5px 0 #000000;
+  --shadow-3d-pressed: 2px 2px 0 #000000;
+  --shadow-3d-on-navy: 5px 5px 0 #000000, 5px 5px 0 1.5px var(--palette-ice);
+  --shadow-3d-on-navy-pressed: 2px 2px 0 #000000, 2px 2px 0 1.5px var(--palette-ice);
+
   --palette-mist: #f0f5f7;
   /* Between ice and mist, for tinted sections. */
   --palette-frost: #dae6ed;
@@ -26,6 +33,7 @@
   --color-button-ink: var(--palette-mist);
   --color-focus: var(--palette-slate);
   --color-field-line: var(--palette-slate);
+  --moving-line-height: clamp(3.25rem, 5vw, 4.25rem);
   --radius-card: 1.25rem;
   --radius-pill: 999px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -460,6 +468,50 @@ h3 {
   background: var(--color-button-hover);
 }
 
+/* Royal blue with a solid 3D shadow and a small jump every 5 seconds. */
+.btn.btn-jump {
+  background: var(--palette-royal);
+  box-shadow: var(--shadow-3d-on-navy);
+  color: #ffffff;
+  font-weight: 700;
+  animation: quiz-nudge 5s linear -1.25s infinite;
+}
+
+/* Holds still for anyone about to press it. */
+.btn.btn-jump:hover,
+.btn.btn-jump:focus-visible,
+.btn.btn-jump:active {
+  animation: none;
+}
+
+.btn.btn-jump:hover {
+  background: var(--palette-slate);
+  box-shadow: var(--shadow-3d-on-navy);
+}
+
+/* Pressing pushes the button down onto its shadow. */
+.btn.btn-jump:active {
+  box-shadow: var(--shadow-3d-on-navy-pressed);
+  transform: translate(3px, 3px);
+}
+
+/* The jump, in the last 0.4 seconds of every 5. */
+@keyframes quiz-nudge {
+  0%,
+  92%,
+  100% {
+    translate: 0 0;
+  }
+
+  94% {
+    translate: 3px 3px;
+  }
+
+  97% {
+    translate: -3px -3px;
+  }
+}
+
 .btn-outline {
   border-color: rgba(240, 245, 247, 0.55);
   color: var(--color-ink);
@@ -476,8 +528,9 @@ h3 {
   position: relative;
   display: grid;
   align-items: end;
-  min-height: 100vh;
-  min-height: 100svh;
+  /* Leaves room for the moving line at the bottom of the first screen. */
+  min-height: calc(100vh - var(--moving-line-height));
+  min-height: calc(100svh - var(--moving-line-height));
   padding: 7rem 0 3rem;
   background: var(--color-bg);
   color: var(--color-ink);
@@ -527,6 +580,60 @@ h3 {
 .hero-copy {
   position: relative;
   z-index: 1;
+}
+
+/* Home: one line that repeats and slides under the video. */
+.moving-line {
+  display: flex;
+  align-items: center;
+  height: var(--moving-line-height);
+  overflow: hidden;
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.moving-line p {
+  display: flex;
+  flex: none;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  animation: moving-line 80s linear infinite;
+}
+
+.moving-line span {
+  display: inline-flex;
+  flex: none;
+  gap: 0.9em;
+  align-items: center;
+  padding-right: 0.9em;
+}
+
+.moving-line svg {
+  width: 0.85em;
+  height: 0.85em;
+  fill: var(--palette-ice);
+}
+
+.moving-line path {
+  fill: none;
+  stroke: var(--palette-ice);
+  stroke-width: 2.75;
+}
+
+@media (hover: hover) {
+  .moving-line:hover p {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes moving-line {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .brew-layout > * {
@@ -603,8 +710,73 @@ h3 {
   line-height: 1.5;
 }
 
-.page-hero .newsletter-form {
-  max-width: 34rem;
+.page-detail {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--palette-ice);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Part of a title on a tilted royal blue label. */
+.title-label {
+  display: inline-block;
+  padding: 0.02em 0.16em 0.08em;
+  rotate: -2deg;
+  background: var(--palette-royal);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* An opening section with a light card beside the title. */
+.page-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.page-hero .page-split h1 {
+  font-size: clamp(2.2rem, 11vw, 3.25rem);
+  line-height: 1.14;
+}
+
+.hero-card {
+  color-scheme: light;
+  --color-ink: var(--palette-navy);
+  --color-ink-muted: var(--palette-slate);
+  --color-button: var(--palette-royal);
+  --color-button-hover: var(--palette-navy);
+  --color-button-ink: #ffffff;
+  --color-focus: var(--palette-royal);
+  --color-field-line: var(--palette-slate);
+  padding: clamp(2rem, 5vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: var(--radius-card);
+  background: var(--palette-mist);
+  box-shadow: 0 28px 60px -24px rgba(16, 24, 32, 0.7);
+  color: var(--color-ink);
+}
+
+.hero-card h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  line-height: 1.2;
+}
+
+@media (min-width: 900px) {
+  .page-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .page-hero .page-split h1 {
+    font-size: clamp(2.9rem, 5.4vw, 4.5rem);
+  }
 }
 
 .section-link {
@@ -1075,25 +1247,14 @@ h3 {
 
 /* Newsletter --------------------------------------------------------------- */
 
-.newsletter-form {
-  margin-top: 1.75rem;
-}
-
 .newsletter-form label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 600;
 }
 
-.newsletter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.newsletter-row input {
-  flex: 1 1 14rem;
-  min-width: 0;
+.newsletter-form input {
+  width: 100%;
   min-height: 3rem;
   border: 1px solid var(--color-field-line);
   border-radius: var(--radius-pill);
@@ -1103,8 +1264,41 @@ h3 {
   color: var(--palette-navy);
 }
 
-.newsletter-row input::placeholder {
+.newsletter-form input::placeholder {
   color: var(--palette-slate);
+}
+
+.newsletter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.65rem;
+}
+
+.newsletter-strip > div {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.newsletter-strip .form-note {
+  flex-basis: 100%;
+}
+
+.newsletter-card {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.newsletter-card input {
+  background: #ffffff;
+}
+
+.newsletter-card .btn {
+  margin-top: 0.25rem;
+}
+
+.newsletter-card .form-note {
+  margin: 0;
 }
 
 .form-note {
@@ -1142,10 +1336,6 @@ h3 {
   max-width: 34rem;
   margin: 0.4rem 0 0;
   line-height: 1.5;
-}
-
-.signup-strip .newsletter-form {
-  margin-top: 0;
 }
 
 /* The placeholder shows the same words, so the label is for screen readers here. */
@@ -1423,7 +1613,12 @@ h3 {
 
 .footer-grid {
   display: grid;
-  gap: 2.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.75rem 1.5rem;
+}
+
+.footer-intro {
+  grid-column: 1 / -1;
 }
 
 .site-footer p {
@@ -1436,6 +1631,10 @@ h3 {
   font-size: 2.1rem;
   letter-spacing: -0.03em;
   line-height: 1.2;
+}
+
+.footer-brand a {
+  text-decoration: none;
 }
 
 .site-footer h2 {
@@ -1464,7 +1663,7 @@ h3 {
 .site-footer .footer-social {
   display: flex;
   gap: 0.75rem;
-  margin: 1.5rem 0 1rem;
+  margin: 1.5rem 0 0;
 }
 
 .footer-social a {
@@ -1477,28 +1676,11 @@ h3 {
   color: #ffffff;
 }
 
-.footer-social a:hover,
-.footer-email:hover {
+.footer-social a:hover {
   background: rgba(255, 255, 255, 0.2);
 }
 
-.footer-email {
-  display: inline-block;
-  padding: 0.55rem 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.footer-join {
-  margin-top: 0.5rem;
-}
-
-.footer-links a:hover,
-.footer-legal a:hover {
+.footer-links a:hover {
   color: #ffffff;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -1510,22 +1692,9 @@ h3 {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.footer-base {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  justify-content: space-between;
-}
-
 .footer-base p {
   margin: 0;
   max-width: none;
-}
-
-.footer-legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
 }
 
 .link-button {
@@ -1569,8 +1738,7 @@ h3 {
 
 .round-button,
 .contact-social a,
-.footer-social a,
-.footer-email {
+.footer-social a {
   transition:
     background-color 200ms ease,
     color 200ms ease,
@@ -1613,8 +1781,7 @@ h3 {
 .btn:active,
 .round-button:active,
 .contact-social a:active,
-.footer-social a:active,
-.footer-email:active {
+.footer-social a:active {
   transform: scale(0.96);
 }
 
@@ -2041,6 +2208,12 @@ h3 {
   padding-top: 4rem;
 }
 
+.policy-draft {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--palette-royal);
+  background: var(--palette-frost);
+}
+
 .policy h1 {
   font-size: clamp(2.4rem, 5vw, 3.6rem);
 }
@@ -2100,7 +2273,11 @@ h3 {
   }
 
   .footer-grid {
-    grid-template-columns: 1.3fr 0.9fr 1.1fr;
+    grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-intro {
+    grid-column: auto;
   }
 }
 
@@ -2286,19 +2463,6 @@ h3 {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-  }
-}
-
-/* Keeps both hero buttons on one row, so the text doesn't climb over the person. */
-@media (max-width: 479px) {
-  .hero .hero-actions {
-    gap: 0.5rem;
-  }
-
-  .hero .btn {
-    padding-inline: 0.75rem;
-    font-size: min(1em, 3.9vw);
-    white-space: nowrap;
   }
 }
 
