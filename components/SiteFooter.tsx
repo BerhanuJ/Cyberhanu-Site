@@ -9,7 +9,7 @@ import {
 } from "@/lib/site";
 
 const columns = [
-  { title: "Explore", links: navLinks.filter((link) => link !== resourcesLink) },
+  { title: "Explore", links: navLinks.filter((link) => link !== homeLink && link !== resourcesLink) },
   { title: resourcesLink.label, links: resourcesLink.children ?? [] },
   { title: "Legal", links: legalLinks },
 ];
