@@ -28,7 +28,7 @@ export default function Home() {
                 </span>
               </h1>
               <div className="hero-actions">
-                <WatchLatestButton className="btn btn-jump" />
+                <WatchLatestButton className="btn btn-large btn-jump" />
               </div>
             </div>
           </div>
