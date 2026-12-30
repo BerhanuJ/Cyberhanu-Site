@@ -7,8 +7,8 @@ import { homeLink, navLinks, newsletterLink, type NavLink } from "@/lib/site";
 
 /** "page" for the open page, "true" for the page it is nested under. */
 function currentState(link: NavLink, pathname: string) {
-  if (link.href === pathname || (link === homeLink && pathname === "/")) return "page";
-  return link.children?.some((child) => child.href === pathname) ? "true" : undefined;
+  if (link.children?.some((child) => child.href === pathname)) return "true";
+  return link.href === pathname || (link === homeLink && pathname === "/") ? "page" : undefined;
 }
 
 /** Closes an open dropdown on Escape. It is open only while it holds the focus or the mouse. */

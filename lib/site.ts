@@ -43,9 +43,19 @@ export const resourcesLink: NavLink = {
   ],
 };
 
+/** "About" opens My Story, the first page nested under it. */
+export const aboutLink: NavLink = {
+  href: "/about",
+  label: "About",
+  children: [
+    { href: "/about", label: "My Story" },
+    { href: "/projects", label: "Projects" },
+  ],
+};
+
 export const navLinks: NavLink[] = [
   homeLink,
-  { href: "/about", label: "About" },
+  aboutLink,
   { href: "/watch", label: "Watch" },
   resourcesLink,
   { href: "/contact", label: "Contact" },
