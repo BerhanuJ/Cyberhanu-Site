@@ -1,27 +1,11 @@
 import type { Metadata } from "next";
-import { EncryptionBoard } from "@/components/EncryptionBoard";
 import { Portrait } from "@/components/Portrait";
 import { SitePage } from "@/components/SitePage";
 
 export const metadata: Metadata = {
   title: "About | Cyberhanu",
-  description: "Meet Berhanu Jacob and see how Cyberhanu breaks down cybersecurity and AI.",
+  description: "Meet Berhanu Jacob, the cybersecurity professional and YouTuber behind Cyberhanu.",
 };
-
-const approach = [
-  {
-    title: "Start with a story",
-    body: "Every video opens on a real scenario, event or question. The definitions can wait.",
-  },
-  {
-    title: "Draw it out",
-    body: "Whiteboard breakdowns and motion graphics show how the pieces connect, step by step.",
-  },
-  {
-    title: "Compare it to real life",
-    body: "Security layers work like a building's front door, badge desk and locked office.",
-  },
-];
 
 export default function About() {
   return (
@@ -32,7 +16,7 @@ export default function About() {
       <section className="section section-white" aria-labelledby="story-heading">
         <div className="site-shell about-layout">
           <Portrait />
-          <div className="prose">
+          <div className="prose about-panel" data-reveal>
             <h2 id="story-heading">
               Tech&apos;s most important conversations are getting lost in jargon.
             </h2>
@@ -48,23 +32,6 @@ export default function About() {
               holds a BS in Health Science from Sacramento State.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="section" id="approach" aria-labelledby="approach-heading">
-        <div className="site-shell approach-layout">
-          <div>
-            <h2 id="approach-heading">How I break it down</h2>
-            <ul className="approach-list">
-              {approach.map((item) => (
-                <li key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <EncryptionBoard />
         </div>
       </section>
     </SitePage>

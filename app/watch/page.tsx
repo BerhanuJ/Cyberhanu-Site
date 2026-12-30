@@ -52,14 +52,18 @@ export default function Watch() {
           <h2 id="formats-heading">What you&apos;ll find here</h2>
           <div className="video-grid">
             {videoFormats.map((format) => (
-              <article key={format.kind}>
+              <article className="layer-card" key={format.kind} data-reveal>
                 <VideoFormatArt kind={format.kind} />
-                <h3>{format.title}</h3>
-                <p>{format.body}</p>
+                <div className="layer-card-text">
+                  <h3>{format.title}</h3>
+                  <p>{format.body}</p>
+                </div>
               </article>
             ))}
           </div>
-          <ShortsCarousel />
+          <div data-reveal>
+            <ShortsCarousel />
+          </div>
         </div>
       </section>
     </SitePage>

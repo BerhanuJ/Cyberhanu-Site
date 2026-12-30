@@ -24,12 +24,42 @@ export const socialLinks: { label: SocialNetwork; href: string }[] = [
   { label: "Threads", href: "https://www.threads.com/@cyberhanu" },
 ];
 
-export const navLinks = [
-  { href: "/#home", label: "Home" },
+/** The top bar leaves Home out: the name "Cyberhanu" links there. */
+export const homeLink = { href: "/#home", label: "Home" } as const;
+
+export type NavLink = {
+  href: string;
+  label: string;
+  /** Pages nested under this one in the menus. */
+  children?: { href: string; label: string }[];
+};
+
+export const resourcesLink: NavLink = {
+  href: "/resources",
+  label: "Resources",
+  children: [
+    { href: "/blog", label: "Blog" },
+    { href: "/newsletter", label: "Newsletter" },
+  ],
+};
+
+export const navLinks: NavLink[] = [
+  homeLink,
   { href: "/about", label: "About" },
   { href: "/watch", label: "Watch" },
-  { href: "/blog", label: "Blog" },
+  resourcesLink,
   { href: "/contact", label: "Contact" },
-] as const;
+];
+
+export const newsletter = {
+  name: "The CyberBrew",
+  description:
+    "BJ’s personal tips and tricks, best practices, and the cybersecurity news and advancements worth knowing.",
+} as const;
 
 export const newsletterLink = { href: "/newsletter", label: "Join Newsletter" } as const;
+
+export const legalLinks: NavLink[] = [
+  { href: "/terms", label: "Terms of Service" },
+  { href: "/privacy", label: "Privacy Policy" },
+];

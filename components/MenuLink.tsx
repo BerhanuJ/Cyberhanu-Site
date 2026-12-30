@@ -16,7 +16,7 @@ export function MenuLink({ href, onClick, ...props }: Props) {
       href={href}
       onClick={(event) => {
         onClick?.(event);
-        if (href === pathname) window.scrollTo({ top: 0 });
+        if (href.replace("#home", "") === pathname) window.scrollTo({ top: 0 });
       }}
     />
   );
