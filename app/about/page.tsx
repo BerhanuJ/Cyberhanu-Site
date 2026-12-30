@@ -17,7 +17,7 @@ import { storyMoments } from "@/lib/story";
 import "./about.css";
 
 export const metadata: Metadata = {
-  title: "About | Cyberhanu",
+  title: "My Story | Cyberhanu",
   description: "Meet Berhanu Jacob, the cybersecurity professional and YouTuber behind Cyberhanu.",
 };
 
@@ -91,6 +91,7 @@ export default function About() {
           <ArrowGlow settle />
           <div className="site-shell meet-layout">
             <div className="prose">
+              <p className="eyebrow">My Story</p>
               <h1 id="page-heading">
                 Meet <span className="meet-name">BJ</span>
               </h1>
