@@ -1,0 +1,660 @@
+/* The certificates lesson. Shared pieces (buttons, title label, glow) are in app/globals.css. */
+
+.lesson-shell {
+  width: min(1240px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.lesson-hero.page-hero {
+  padding-top: 7.5rem;
+}
+
+.lesson-hero.page-hero h1 {
+  max-width: none;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.14;
+}
+
+.lesson-hero .page-intro {
+  max-width: 60rem;
+  margin-top: 0.9rem;
+}
+
+/* The lesson: one light card. On phones the title comes first, then the diagram and the text. */
+
+.lesson {
+  --red: #b3261a;
+  --edge: 2px solid var(--palette-navy);
+  color-scheme: light;
+  --color-ink: var(--palette-navy);
+  --color-ink-muted: var(--palette-slate);
+  --color-focus: var(--palette-royal);
+  display: grid;
+  grid-template: "head" "stage" "text" "steps" / minmax(0, 1fr);
+  margin-top: 2rem;
+  border: var(--edge);
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  box-shadow: 8px 8px 0 #000000;
+  color: var(--color-ink);
+}
+
+.lesson-head {
+  grid-area: head;
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.lesson-count {
+  margin: 0 0 0.35rem;
+  color: var(--palette-royal);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.lesson-head h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.lesson-head h2:focus {
+  outline: none;
+}
+
+.lesson-text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem;
+}
+
+.lesson-text p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.lesson-key {
+  padding: 0.85rem 1rem;
+  border-left: 5px solid var(--palette-royal);
+  background: var(--palette-mist);
+}
+
+.lesson-key b {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.lesson .btn-outline {
+  border-color: var(--palette-slate);
+}
+
+.lesson .btn-outline:hover {
+  background: var(--palette-mist);
+}
+
+/* The diagram -------------------------------------------------------------- */
+
+.lesson-stage {
+  position: relative;
+  grid-area: stage;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-block: var(--edge);
+  background: var(--palette-frost);
+}
+
+.stage-view {
+  position: relative;
+}
+
+.stage-canvas {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 750 / 840;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage-canvas:active {
+  cursor: grabbing;
+}
+
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-grid {
+  fill: none;
+  stroke: #b3c8d5;
+  stroke-width: 1.25;
+}
+
+.scene-wire,
+.scene-wire-fill,
+.scene-wire-missed {
+  fill: none;
+  stroke: var(--palette-navy);
+  stroke-width: 15;
+}
+
+.scene-wire-fill {
+  stroke: #ffffff;
+  stroke-width: 9;
+  transition: stroke 400ms ease;
+}
+
+.scene-wire-fill.is-secure {
+  stroke: var(--palette-royal);
+}
+
+.scene-wire-missed {
+  stroke: #7d97a8;
+  stroke-width: 4;
+  stroke-dasharray: 12 12;
+}
+
+.scene-name,
+.scene-says,
+.scene-cargo {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  margin: 0;
+  border: var(--edge);
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: center;
+  pointer-events: none;
+}
+
+.scene-name {
+  padding: 0.2rem 0.5rem;
+  translate: -50% 0;
+}
+
+.scene-name span {
+  display: block;
+}
+
+.scene-name[data-place="attacker"] {
+  background: var(--palette-navy);
+  color: #ffffff;
+}
+
+.scene-name[data-beside][data-place="server"] {
+  translate: -105% -50%;
+}
+
+.scene-name[data-beside][data-place="authority"] {
+  translate: 0 -50%;
+}
+
+.scene-says,
+.scene-cargo {
+  z-index: 2;
+  max-width: 8.5rem;
+  padding: 0.35rem 0.6rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #000000;
+  translate: -50% -100%;
+}
+
+.scene-says[data-tone="good"] {
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.scene-says[data-tone="bad"] {
+  background: var(--red);
+  color: #ffffff;
+}
+
+.scene-cargo {
+  z-index: 3;
+  box-shadow: none;
+}
+
+.scene-cargo[data-cargo="locked"] {
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.stage-turn {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 7rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.stage-turn button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: var(--edge);
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  color: inherit;
+  cursor: pointer;
+}
+
+.stage-turn svg {
+  width: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+/* What's happening, and what to press. */
+
+.stage-controls {
+  display: grid;
+  flex: 1;
+  gap: 0.85rem;
+  align-content: start;
+  padding: 1rem 1.25rem 1.35rem;
+  border-top: var(--edge);
+  background: var(--palette-mist);
+}
+
+/* Room for three lines on phones and two on computers, so the buttons don't jump. */
+.stage-note {
+  min-height: 4.2em;
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.stage-actions,
+.stage-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.stage-actions:empty {
+  display: none;
+}
+
+.stage-choice,
+.stage-switches button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.95rem;
+  border: var(--edge);
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stage-choice[aria-pressed="true"] {
+  background: var(--palette-navy);
+  color: #ffffff;
+}
+
+.stage-quiet {
+  padding-inline: 0.25rem;
+  border-color: transparent;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.stage-switches i {
+  position: relative;
+  width: 2.4rem;
+  height: 1.35rem;
+  border: var(--edge);
+  border-radius: var(--radius-button);
+  background: var(--palette-ice);
+  transition: background-color 150ms ease;
+}
+
+.stage-switches i::after {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: 0.9rem;
+  background: var(--palette-navy);
+  transition: translate 150ms ease;
+}
+
+.stage-switches [aria-checked="true"] i {
+  background: var(--palette-royal);
+}
+
+.stage-switches [aria-checked="true"] i::after {
+  background: #ffffff;
+  translate: 1.05rem 0;
+}
+
+.stage-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 0.9rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  list-style: none;
+}
+
+.stage-checks li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.stage-checks svg {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: var(--edge);
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+}
+
+.stage-checks [data-state="pass"] svg {
+  background: var(--palette-royal);
+}
+
+.stage-checks [data-state="fail"] svg {
+  background: var(--red);
+}
+
+.stage-checks [data-state="fail"] {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* Step 3: the certificate, leaning back like a card in the scene. */
+
+.stage-card {
+  display: grid;
+  place-items: center;
+  aspect-ratio: auto;
+  min-height: 30rem;
+  padding: 1.75rem 1.5rem 2.25rem;
+  background:
+    repeating-linear-gradient(62deg, transparent 0 46px, #c3d5df 46px 47.5px),
+    repeating-linear-gradient(-62deg, transparent 0 46px, #c3d5df 46px 47.5px);
+  cursor: default;
+  perspective: 1100px;
+}
+
+.cert {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  width: min(100%, 31rem);
+  padding: 1.25rem;
+  border: var(--edge);
+  border-top: 14px solid var(--palette-royal);
+  background: #ffffff;
+  box-shadow:
+    -1px 1px 0 var(--palette-navy),
+    -3px 3px 0 var(--palette-ice),
+    -6px 6px 0 var(--palette-ice),
+    -9px 9px 0 var(--palette-ice),
+    -11px 11px 0 var(--palette-navy);
+  transform: rotateX(10deg) rotateY(14deg) rotateZ(-1.5deg);
+}
+
+.cert-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.cert button {
+  display: grid;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--palette-ice);
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: translate 150ms ease;
+}
+
+.cert button span {
+  color: var(--palette-slate);
+  font-size: 0.9rem;
+}
+
+.cert button[aria-pressed="true"] {
+  border-color: var(--palette-navy);
+  background: var(--palette-royal);
+  box-shadow: 4px 4px 0 #000000;
+  color: #ffffff;
+  translate: -3px -3px;
+}
+
+.cert button[aria-pressed="true"] span {
+  color: #ffffff;
+}
+
+.cert-seal {
+  position: absolute;
+  right: 1rem;
+  top: 0.6rem;
+  width: 3rem;
+  fill: var(--palette-ice);
+  stroke: var(--palette-navy);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.cert-seal circle {
+  fill: var(--palette-royal);
+}
+
+.cert-seal .cert-tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 4;
+}
+
+/* The numbered steps ------------------------------------------------------- */
+
+.lesson-steps {
+  grid-area: steps;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.75rem 0.5rem;
+  border-top: var(--edge);
+  list-style: none;
+}
+
+.lesson-steps li {
+  position: relative;
+  flex: 1;
+}
+
+.lesson-steps li + li::before {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--palette-ice);
+}
+
+.lesson-steps button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.lesson-steps button > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: var(--edge);
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  font-weight: 700;
+}
+
+.lesson-steps [data-done] button > span:first-child {
+  background: var(--palette-ice);
+}
+
+.lesson-steps [aria-current] {
+  font-weight: 700;
+}
+
+.lesson-steps [aria-current] > span:first-child,
+.lesson-steps [data-done] [aria-current] > span:first-child {
+  background: var(--palette-royal);
+  color: #ffffff;
+}
+
+.lesson-step-label {
+  display: none;
+}
+
+/* Under the lesson --------------------------------------------------------- */
+
+.lesson-why {
+  margin-top: 5rem;
+}
+
+.lesson-why h2 {
+  font-weight: 700;
+  text-transform: lowercase;
+}
+
+.lesson-why ul {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-why li p {
+  margin: 0.5rem 0 0;
+}
+
+.lesson-why h3 {
+  font-weight: 700;
+}
+
+.lesson-limit {
+  max-width: 46rem;
+  margin: 2.25rem 0 0;
+}
+
+@media (min-width: 641px) {
+  .stage-canvas {
+    aspect-ratio: 1000 / 640;
+  }
+
+  .stage-card {
+    aspect-ratio: auto;
+  }
+
+  .stage-turn {
+    right: 0.75rem;
+    left: auto;
+  }
+
+  .scene-name,
+  .scene-says,
+  .scene-cargo {
+    font-size: 0.95rem;
+  }
+
+  .scene-says,
+  .scene-cargo {
+    max-width: 13rem;
+  }
+
+  .lesson-step-label {
+    display: block;
+  }
+
+  .lesson-why ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stage-note {
+    min-height: 2.8em;
+  }
+}
+
+@media (min-width: 1000px) {
+  .lesson {
+    grid-template: "stage head" auto "stage text" 1fr "steps steps" auto / minmax(0, 1fr) 23.5rem;
+  }
+
+  .lesson-stage {
+    border-block: 0;
+    border-right: var(--edge);
+  }
+
+  .lesson-head {
+    padding: 1.6rem 1.6rem 0.5rem;
+  }
+
+  .lesson-text {
+    padding: 0.75rem 1.6rem 1.75rem;
+  }
+
+  .stage-checks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson * {
+    transition: none;
+  }
+}
