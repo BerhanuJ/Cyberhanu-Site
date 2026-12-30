@@ -8,8 +8,13 @@ import {
   socialLinks,
 } from "@/lib/site";
 
+/** Every page under Explore, with the ones nested under About listed in its place. */
+const exploreLinks = navLinks
+  .filter((link) => link !== homeLink && link !== resourcesLink)
+  .flatMap((link) => link.children ?? [link]);
+
 const columns = [
-  { title: "Explore", links: navLinks.filter((link) => link !== homeLink && link !== resourcesLink) },
+  { title: "Explore", links: exploreLinks },
   { title: resourcesLink.label, links: resourcesLink.children ?? [] },
   { title: "Legal", links: legalLinks },
 ];
